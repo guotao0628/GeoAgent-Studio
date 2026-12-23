@@ -1,0 +1,35 @@
+---
+import { siteMeta } from '../data/site';
+import '../styles/global.css';
+---
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>版权与许可 · GeoAgent Studio</title>
+  </head>
+  <body>
+    <main style="min-height:100vh;padding:120px 24px 80px;background:#f4f1e8;color:#162a38">
+      <article style="width:min(820px,100%);margin:0 auto;padding:42px;border:1px solid rgba(22,42,56,.12);border-radius:24px;background:white;box-shadow:0 24px 80px rgba(7,26,43,.1)">
+        <a href="/" style="color:#2e6b4f;font-weight:800">← GeoAgent Studio</a>
+        <p style="margin-top:42px;color:#2e6b4f;font-weight:800;letter-spacing:.12em">COPYRIGHT & LICENSE</p>
+        <h1 style="font-size:clamp(2.4rem,6vw,4.5rem);line-height:.95;letter-spacing:-.06em">版权与许可</h1>
+        <p><strong>{siteMeta.copyright}</strong></p>
+        <p>本网站为《地理时空大模型导论》及 GeoAgent Studio 的配套官网。作者为王学恭、郭涛、白洁，网站维护者为郭涛，联系邮箱为 <a href={`mailto:${siteMeta.contact}`} style="color:#2e6b4f">{siteMeta.contact}</a>。</p>
+        <h2>软件许可</h2>
+        <p>GeoAgent Studio 源码采用 {siteMeta.license}，具体权利和限制以源码仓库中的 LICENSE、NOTICE 和第三方声明为准。</p>
+        <h2>软件使用确认</h2>
+        <p>GeoAgent Studio 免费提供教学和个人学习使用。软件按“现状”提供，不对适用性、连续可用性、分析结果准确性或特定用途作明示或默示保证。遥感数据、GIS数据、基础模型和第三方服务可能分别受其提供方的许可、使用条款和数据质量约束。</p>
+        <p>桌面端和 CLI 默认优先使用本地教学模板与确定性 GIS 工具；远程大模型接入属于可选功能，需要用户自行配置服务商、密钥和相关费用。使用者应自行核验数据来源、坐标系、分析参数和输出结果，不应将软件输出直接作为涉及安全、法律、公共管理或重大经济决策的唯一依据。</p>
+        <h2>进入官网的同意门</h2>
+        <p>首次进入官网时，访问者需要勾选并同意本页的软件使用确认后才能继续浏览。该同意记录仅保存在当前浏览器本地，不上传服务器；清除浏览器站点数据后需要重新确认。</p>
+        <h2>书稿与网站内容</h2>
+        <p>书稿正文、章节内容、插图、封面、品牌标识和未公开的教学材料不因软件源码采用 Apache License 2.0 而自动获得相同授权。未经权利人许可，不得转载、再发布或用于商业出版。</p>
+        <h2>版本信息</h2>
+        <p>官网版本：{siteMeta.version}<br />更新时间：{siteMeta.updatedAt}<br />当前状态：{siteMeta.stage}<br />图书计划出版：{siteMeta.bookPublication}<br />软件首发平台：Windows x64（安装包、便携包）；Linux 版本后续发布</p>
+      </article>
+    </main>
+  </body>
+</html>
+

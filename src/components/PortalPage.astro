@@ -1,0 +1,27 @@
+---
+import { siteMeta } from '../data/site';
+import '../styles/global.css';
+
+const { lang = 'zh', active = '', title, eyebrow, description } = Astro.props;
+const en = lang === 'en';
+const base = en ? '/en/' : '/';
+const nav = en ? { book: 'The book', software: 'Software', downloads: 'Downloads', docs: 'Docs', updates: 'Updates', resources: 'Resources' } : { book: '本书', software: '配套软件', downloads: '下载中心', docs: '使用文档', updates: '版本迭代', resources: '资源中心' };
+---
+
+<html lang={en ? 'en' : 'zh-CN'}>
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><meta name="theme-color" content="#071A2B" /><title>{title} · GeoAgent Studio</title></head>
+  <body>
+    <div class="portal-page inner-page">
+      <div class="license-gate" id="license-gate" role="dialog" aria-modal="true" aria-labelledby="license-gate-title"><div class="license-gate-card"><span class="eyebrow">{en ? 'BEFORE YOU ENTER' : '进入前请确认'}</span><h1 id="license-gate-title">{en ? 'GeoAgent Studio software notice' : 'GeoAgent Studio 软件使用许可'}</h1><p>{en ? 'By continuing, you acknowledge the software license, the no-warranty notice, and the distinction between software rights and book content rights.' : '继续访问即表示您已阅读并同意软件许可、无担保声明，并理解软件权利与书稿内容版权彼此独立。'}</p><div class="license-gate-summary"><span>Apache License 2.0</span><span>{en ? 'Free teaching software' : '免费教学软件'}</span><span>{en ? 'Remote models optional' : '远程模型可选'}</span></div><label class="license-check"><input id="license-consent" type="checkbox" /><span>{en ? 'I have read and agree to the GeoAgent Studio software license.' : '我已阅读并同意 GeoAgent Studio 软件使用许可。'}</span></label><div class="license-gate-actions"><button id="license-continue" class="button button-primary" disabled>{en ? 'Agree and enter' : '同意并进入官网'}</button><a href="/license/">{en ? 'Read the full license' : '查看完整许可协议'}</a></div></div></div>
+      <header class="portal-nav portal-nav-solid"><div class="container portal-nav-inner"><a class="brand" href={base}><span class="brand-mark">⌁</span><span>GeoAgent Studio<small>GEOSPATIAL FOUNDATION MODELS</small></span></a><nav class="portal-nav-links" aria-label={en ? 'Main navigation' : '主导航'}><a class:list-active={active === 'book'} href={`${base}book/`}>{nav.book}</a><a class:list-active={active === 'software'} href={`${base}software/`}>{nav.software}</a><a class:list-active={active === 'downloads'} href={`${base}downloads/`}>{nav.downloads}</a><a class:list-active={active === 'docs'} href={`${base}docs/`}>{nav.docs}</a><a class:list-active={active === 'updates'} href={`${base}updates/`}>{nav.updates}</a><a class:list-active={active === 'resources'} href={`${base}resources/`}>{nav.resources}</a></nav><div class="portal-nav-actions"><span class="portal-version">v{siteMeta.version}</span><a class="lang-link" href={en ? '/' : '/en/'}>{en ? '中文' : 'EN'}</a></div></div></header>
+      <main><section class="inner-hero"><div class="container"><span class="eyebrow">{eyebrow}</span><h1>{title}</h1><slot name="lead" /></div></section><slot /></main>
+      <footer class="portal-footer"><div class="container portal-footer-inner"><div><a class="brand" href={base}><span class="brand-mark">⌁</span><span>GeoAgent Studio<small>GEOSPATIAL FOUNDATION MODELS</small></span></a><p>{en ? 'A companion portal for the book and its free teaching software.' : '《地理时空大模型导论》与免费教学软件的配套官网。'}</p></div><div><b>{siteMeta.authors.join(' · ')}</b><span>{en ? 'Maintainer' : '维护者'}：{siteMeta.maintainer}</span><a href={`mailto:${siteMeta.contact}`}>{siteMeta.contact}</a></div><div><span>v{siteMeta.version} · {siteMeta.updatedAt}</span><a href={siteMeta.githubOwnerUrl}>GitHub / guotao0628</a><a href="/license/">{en ? 'License and copyright' : '许可与版权'}</a></div></div><div class="container portal-copyright">{siteMeta.copyright} · {en ? 'Book planned for August 2027.' : '本书计划于2027年8月出版。'}</div></footer>
+    </div>
+    <script is:inline>
+      const gate = document.getElementById('license-gate'); const content = document.querySelector('main'); const consent = document.getElementById('license-consent'); const enter = document.getElementById('license-continue'); const consentKey = 'geoagent-studio-license-consent-v1';
+      const closeGate = () => { gate.hidden = true; content.inert = false; document.body.classList.remove('license-locked'); localStorage.setItem(consentKey, 'accepted'); };
+      if (localStorage.getItem(consentKey) === 'accepted') closeGate(); else { document.body.classList.add('license-locked'); content.inert = true; }
+      consent.addEventListener('change', () => { enter.disabled = !consent.checked; }); enter.addEventListener('click', closeGate);
+    </script>
+  </body>
+</html>

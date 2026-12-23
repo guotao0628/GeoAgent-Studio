@@ -1,0 +1,83 @@
+---
+import { siteMeta } from '../data/site';
+import '../styles/global.css';
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const base = en ? '/en/' : '/';
+---
+
+<html lang={en ? 'en' : 'zh-CN'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={en ? 'The companion portal for Introduction to Geospatial Spatiotemporal Foundation Models and GeoAgent Studio.' : '《地理时空大模型导论》与 GeoAgent Studio 配套官网入口。'} />
+    <meta name="theme-color" content="#071A2B" />
+    <title>{en ? 'GeoAgent Studio · Companion Portal' : 'GeoAgent Studio · 配套官网入口'}</title>
+  </head>
+  <body>
+    <div class="portal-page">
+      <div class="license-gate" id="license-gate" role="dialog" aria-modal="true" aria-labelledby="license-gate-title">
+        <div class="license-gate-card">
+          <span class="eyebrow">{en ? 'BEFORE YOU ENTER' : '进入前请确认'}</span>
+          <h1 id="license-gate-title">{en ? 'GeoAgent Studio software notice' : 'GeoAgent Studio 软件使用许可'}</h1>
+          <p>{en ? 'GeoAgent Studio is free teaching software. By continuing, you acknowledge the software license, the no-warranty notice, and the distinction between software rights and book content rights.' : 'GeoAgent Studio 为免费教学软件。继续访问即表示您已阅读并同意软件许可、无担保声明，并理解软件权利与书稿内容版权彼此独立。'}</p>
+          <div class="license-gate-summary"><span>Apache License 2.0</span><span>{en ? 'Free for teaching and personal use' : '免费用于教学与个人学习'}</span><span>{en ? 'Remote models are optional' : '远程大模型为可选接入'}</span></div>
+          <label class="license-check"><input id="license-consent" type="checkbox" /><span>{en ? 'I have read and agree to the GeoAgent Studio software license.' : '我已阅读并同意 GeoAgent Studio 软件使用许可。'}</span></label>
+          <div class="license-gate-actions"><button id="license-continue" class="button button-primary" disabled>{en ? 'Agree and enter' : '同意并进入官网'}</button><a href="/license/">{en ? 'Read the full license' : '查看完整许可协议'}</a></div>
+        </div>
+      </div>
+
+      <header class="portal-nav">
+        <div class="container portal-nav-inner">
+          <a class="brand" href={base} aria-label={en ? 'GeoAgent Studio companion portal' : 'GeoAgent Studio 配套官网入口'}><span class="brand-mark">⌁</span><span>GeoAgent Studio<small>GEOSPATIAL FOUNDATION MODELS</small></span></a>
+          <nav class="portal-nav-links" aria-label={en ? 'Main navigation' : '主导航'}><a href="#book">{en ? 'The book' : '本书'}</a><a href="#software">{en ? 'Software' : '配套软件'}</a><a href="#updates">{en ? 'Updates' : '持续迭代'}</a></nav>
+          <div class="portal-nav-actions"><span class="portal-version">v{siteMeta.version}</span><a class="lang-link" href={en ? '/' : '/en/'}>{en ? '中文' : 'EN'}</a></div>
+        </div>
+      </header>
+
+      <main>
+        <section class="portal-hero">
+          <div class="container portal-hero-grid">
+            <div class="portal-hero-copy">
+              <span class="eyebrow">{en ? 'A book · a workbench · an open learning path' : '一本书 · 一个工作台 · 一条开放学习路径'}</span>
+              <h1>{en ? 'Understand the Earth.<br /><em>Build with it.</em>' : '理解地球，<br /><em>与它一起构建。</em>'}</h1>
+              <p>{en ? 'The companion portal for an undergraduate introduction to remote sensing, GIS, geospatial spatiotemporal foundation models, and geographic agents.' : '面向本科生的《地理时空大模型导论》配套入口，聚焦遥感、GIS、地理时空大模型与地理智能体。'}</p>
+              <div class="portal-hero-meta"><span><b>{siteMeta.bookTitle}</b>{en ? 'planned publication · August 2027' : '计划出版 · 2027年8月'}</span><span><b>{siteMeta.primaryPlatform}</b>{en ? 'first software platform' : '软件首发平台'}</span></div>
+            </div>
+            <div class="portal-orbit" aria-label={en ? 'Portal overview' : '官网内容总览'}><div class="portal-orbit-core"><span>RS</span><strong>GIS</strong><small>AGENT</small></div><div class="portal-orbit-node node-book"><b>01</b>{en ? 'BOOK' : '本书'}</div><div class="portal-orbit-node node-software"><b>02</b>{en ? 'STUDIO' : '软件'}</div><div class="portal-orbit-node node-updates"><b>03</b>{en ? 'UPDATES' : '迭代'}</div><div class="portal-orbit-ring ring-one"></div><div class="portal-orbit-ring ring-two"></div></div>
+          </div>
+        </section>
+
+        <section class="portal-destinations" aria-label={en ? 'Main destinations' : '主要入口'}><div class="container destination-grid"><a class="destination-card destination-book" href="#book"><span class="destination-index">01 / BOOK</span><h2>{en ? 'Read the book' : '了解本书'}</h2><p>{en ? 'Title, contents, publication plan and the learning route from pixels to agents.' : '书名、部分、章节目录、出版计划，以及从像素、坐标走向智能体的学习路线。'}</p><span class="destination-action">{en ? 'Book overview' : '本书介绍'}</span></a><a class="destination-card destination-software" href="#software"><span class="destination-index">02 / STUDIO</span><h2>{en ? 'Use the software' : '使用配套软件'}</h2><p>{en ? 'A Windows desktop workbench and CLI for deterministic GIS tools, offline teaching templates and optional remote models.' : '面向 Windows 的桌面端与 CLI，提供确定性 GIS 工具、离线教学模板和可选远程大模型接入。'}</p><span class="destination-action">{en ? 'Software overview' : '软件介绍'}</span></a><a class="destination-card destination-updates" href="#updates"><span class="destination-index">03 / ROADMAP</span><h2>{en ? 'Follow the iteration' : '跟随持续迭代'}</h2><p>{en ? 'Version notes, teaching resources, release packages and the open-source path for the project.' : '版本说明、教学资源、发布包与软件开源路径，持续记录 GeoAgent Studio 的成长。'}</p><span class="destination-action">{en ? 'Version history' : '版本与路线图'}</span></a></div></section>
+
+        <section class="portal-section" id="book">
+          <div class="container book-header"><div><span class="eyebrow">{en ? '01 · THE BOOK' : '01 · 本书'}</span><h2>{siteMeta.bookTitle}</h2><p class="book-subtitle">{en ? 'Introduction to Geospatial Spatiotemporal Foundation Models' : '地理时空大模型导论'}</p><p>{en ? 'An undergraduate introduction that begins with remote sensing imagery, GIS layers and spatial representation, then moves toward foundation models, multimodality and geographic agents. Every concept returns to a map, a dataset or a reproducible experiment.' : '面向本科生的导论教材，从遥感影像、GIS图层和空间表示出发，逐步进入基础模型、多模态学习与地理智能体。每个概念都回到一张地图、一组数据或一次可复现实验。'}</p></div><div class="book-facts"><div><b>220</b>{en ? 'pages target' : '正文页数目标'}</div><div><b>20万</b>{en ? 'Chinese characters' : '正文字符目标'}</div><div><b>21</b>{en ? 'chapters' : '章'}</div><div><b>2027.08</b>{en ? 'publication plan' : '计划出版'}</div></div></div>
+          <div class="container toc-grid">
+            <details open><summary><span>第一部分</span><b>{en ? 'Foundations' : '地理时空大模型基础'}</b><i>04 {en ? 'chapters' : '章'}</i></summary><ol><li>地理时空数据与空间认知</li><li>遥感影像、GIS图层与时空表示</li><li>深度学习与 Transformer 基础</li><li>地理时空任务与评价方法</li></ol></details>
+            <details><summary><span>第二部分</span><b>{en ? 'Model technology' : '大模型核心技术'}</b><i>08 {en ? 'chapters' : '章'}</i></summary><ol><li>大模型预训练与指令调优</li><li>遥感基础模型</li><li>地球系统与时空基础模型</li><li>视觉语言与多模态学习</li><li>检索增强生成</li><li>高效适配与推理优化</li><li>模型评测与实验设计</li><li>开放模型与工程实践</li></ol></details>
+            <details><summary><span>第三部分</span><b>{en ? 'Geographic agents' : '地理智能体技术'}</b><i>07 {en ? 'chapters' : '章'}</i></summary><ol><li>GeoLLM 与空间推理</li><li>工具调用与确定性 GIS</li><li>任务规划与工作流编排</li><li>记忆、上下文与证据链</li><li>遥感分析智能体</li><li>多智能体协作</li><li>评审、安全与可复现运行</li></ol></details>
+            <details><summary><span>第四部分</span><b>{en ? 'Applications & trust' : '应用与可信地理智能'}</b><i>02 {en ? 'chapters' : '章'}</i></summary><ol><li>教学实验、城市与农业应用</li><li>可信地理智能与未来展望</li></ol></details>
+          </div>
+        </section>
+
+        <section class="portal-section portal-section-dark" id="software"><div class="container portal-detail-grid"><div><span class="eyebrow">{en ? '02 · GEOAGENT STUDIO' : '02 · GEOAGENT STUDIO'}</span><h2>{en ? 'Free teaching software that keeps the map and the reasoning visible.' : '免费教学软件，让地图与推理过程始终可见。'}</h2><p>{en ? 'The desktop client handles maps, layers, interaction and review. The CLI handles batch runs, replay and automation. Both use one command protocol and produce inspectable evidence.' : '桌面端负责地图、图层、交互与审阅；CLI负责批量运行、实验复现与自动化。两者共用命令协议，并输出可检查的实验证据。'}</p><a class="button button-primary" href="/license/">{en ? 'View software license' : '查看软件许可'}</a></div><div class="software-facts"><div><b>Windows x64</b>{en ? 'installer + portable package' : '安装包 + 便携包'}</div><div><b>Offline first</b>{en ? 'teaching templates without an API key' : '不依赖 API 密钥的教学模板'}</div><div><b>Optional remote models</b>{en ? 'explicitly configured, never required' : '显式配置，从不强制'}</div><div><b>Linux</b>{en ? 'planned for a later release' : '后续版本发布'}</div></div></div></section>
+
+        <section class="portal-section" id="updates"><div class="container portal-detail-grid"><div><span class="eyebrow">{en ? '03 · CONTINUOUS ITERATION' : '03 · 持续迭代'}</span><h2>{en ? 'A small, clear release path.' : '一条小而清晰的发布路线。'}</h2><p>{en ? 'The project will grow around the book: first a stable teaching baseline, then more remote sensing and GIS tools, richer agent workflows, and a Linux release.' : '项目围绕本书持续成长：先形成稳定的教学基线，再增加遥感与 GIS 工具、更加完整的智能体工作流，并发布 Linux 版本。'}</p></div><div class="update-list"><div><span>0.1.0</span><b>{en ? 'Teaching baseline' : '教学基线'}</b><small>{siteMeta.updatedAt} · Windows installer and portable package planned</small></div><div><span>NEXT</span><b>{en ? 'Remote sensing & GIS expansion' : '遥感与 GIS 能力扩展'}</b><small>{en ? 'More layers, analysis tools, datasets and reproducible experiments' : '增加图层、分析工具、示例数据和可复现实验'}</small></div><div><span>LATER</span><b>{en ? 'Linux release' : 'Linux 版本'}</b><small>{en ? 'Published after the Windows teaching baseline is stable' : 'Windows 教学基线稳定后发布'}</small></div></div></div></section>
+      </main>
+
+      <footer class="portal-footer"><div class="container portal-footer-inner"><div><a class="brand" href={base}><span class="brand-mark">⌁</span><span>GeoAgent Studio<small>GEOSPATIAL FOUNDATION MODELS</small></span></a><p>{en ? 'A focused companion portal for the book and its free teaching software.' : '聚焦本书与免费教学软件的配套官网入口。'}</p></div><div><b>{siteMeta.authors.join(' · ')}</b><span>{en ? 'Maintainer' : '维护者'}：{siteMeta.maintainer}</span><a href={`mailto:${siteMeta.contact}`}>{siteMeta.contact}</a></div><div><span>v{siteMeta.version} · {siteMeta.updatedAt}</span><a href={siteMeta.githubOwnerUrl}>GitHub / guotao0628</a><a href="/license/">{en ? 'License and copyright' : '许可与版权'}</a></div></div><div class="container portal-copyright">{siteMeta.copyright} · {en ? 'Book planned for August 2027.' : '本书计划于2027年8月出版。'}</div></footer>
+    </div>
+    <script is:inline>
+      const gate = document.getElementById('license-gate');
+      const content = document.querySelector('main');
+      const consent = document.getElementById('license-consent');
+      const enter = document.getElementById('license-continue');
+      const consentKey = 'geoagent-studio-license-consent-v1';
+      const closeGate = () => { gate.hidden = true; content.inert = false; document.body.classList.remove('license-locked'); localStorage.setItem(consentKey, 'accepted'); };
+      if (localStorage.getItem(consentKey) === 'accepted') closeGate(); else { document.body.classList.add('license-locked'); content.inert = true; }
+      consent.addEventListener('change', () => { enter.disabled = !consent.checked; });
+      enter.addEventListener('click', closeGate);
+    </script>
+  </body>
+</html>
