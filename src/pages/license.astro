@@ -10,13 +10,13 @@ import '../styles/global.css';
     <title>版权与许可 · GeoAgent Studio</title>
   </head>
   <body>
-    <main style="min-height:100vh;padding:120px 24px 80px;background:#f4f1e8;color:#162a38">
-      <article style="width:min(820px,100%);margin:0 auto;padding:42px;border:1px solid rgba(22,42,56,.12);border-radius:24px;background:white;box-shadow:0 24px 80px rgba(7,26,43,.1)">
-        <a href="/" style="color:#2e6b4f;font-weight:800">← GeoAgent Studio</a>
+    <main style="min-height:100vh;padding:120px 24px 80px;background:#07111f;color:#d8edf5">
+      <article style="width:min(820px,100%);margin:0 auto;padding:42px;border:1px solid rgba(133,207,235,.17);border-radius:24px;background:#0c1f31;box-shadow:0 24px 80px rgba(0,0,0,.32)">
+        <a href={import.meta.env.BASE_URL} style="color:#2e6b4f;font-weight:800">← GeoAgent Studio</a>
         <p style="margin-top:42px;color:#2e6b4f;font-weight:800;letter-spacing:.12em">COPYRIGHT & LICENSE</p>
         <h1 style="font-size:clamp(2.4rem,6vw,4.5rem);line-height:.95;letter-spacing:-.06em">版权与许可</h1>
         <p><strong>{siteMeta.copyright}</strong></p>
-        <p>本网站为《地理时空大模型导论》及 GeoAgent Studio 的配套官网。作者为王学恭、郭涛、白洁，网站维护者为郭涛，联系邮箱为 <a href={`mailto:${siteMeta.contact}`} style="color:#2e6b4f">{siteMeta.contact}</a>。</p>
+        <p>本网站为《地理时空大模型导论》及 GeoAgent Studio 的配套官网。作者为王学恭、郭涛、白洁，出版社为{siteMeta.publisher}，网站维护者为郭涛，联系邮箱为 <a href={`mailto:${siteMeta.contact}`} style="color:#2e6b4f">{siteMeta.contact}</a>。</p>
         <h2>软件许可</h2>
         <p>GeoAgent Studio 源码采用 {siteMeta.license}，具体权利和限制以源码仓库中的 LICENSE、NOTICE 和第三方声明为准。</p>
         <h2>软件使用确认</h2>
@@ -27,7 +27,7 @@ import '../styles/global.css';
         <h2>书稿与网站内容</h2>
         <p>书稿正文、章节内容、插图、封面、品牌标识和未公开的教学材料不因软件源码采用 Apache License 2.0 而自动获得相同授权。未经权利人许可，不得转载、再发布或用于商业出版。</p>
         <h2>版本信息</h2>
-        <p>官网版本：{siteMeta.version}<br />更新时间：{siteMeta.updatedAt}<br />当前状态：{siteMeta.stage}<br />图书计划出版：{siteMeta.bookPublication}<br />软件首发平台：Windows x64（安装包、便携包）；Linux 版本后续发布</p>
+        <p>官网版本：{siteMeta.version}<br />更新时间：{siteMeta.updatedAt}<br />当前状态：{siteMeta.stage}<br />出版社：{siteMeta.publisher}<br />计划提交：{siteMeta.bookSubmission}<br />图书计划出版：{siteMeta.bookPublication}<br />软件首发平台：Windows x64（安装包、便携包）；Linux 版本后续发布</p>
       </article>
     </main>
   </body>

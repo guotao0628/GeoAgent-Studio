@@ -10,13 +10,16 @@ export function GET() {
     status: siteMeta.stage,
     updatedAt: siteMeta.updatedAt,
     authors: siteMeta.authors,
+    publisher: siteMeta.publisher,
     maintainer: siteMeta.maintainer,
     contact: siteMeta.contact,
     bookPublication: siteMeta.bookPublication,
+    bookSubmission: siteMeta.bookSubmission,
     primaryPlatform: siteMeta.primaryPlatform,
     packageFormats: siteMeta.packageFormats,
     linuxStatus: siteMeta.linuxStatus,
     githubOwnerUrl: siteMeta.githubOwnerUrl,
+    githubRepoUrl: siteMeta.githubRepoUrl,
     suggestedRepository: siteMeta.suggestedRepository,
   }, null, 2), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }
