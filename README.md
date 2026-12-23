@@ -1,57 +1,147 @@
-# GeoAgent website
+# GeoAgent Studio 官网
 
-《地理时空大模型导论》及 GeoAgent Studio 的配套官网。
+《地理时空大模型导论》与 GeoAgent Studio 的中英文配套官方网站，集中提供图书介绍、章节目录、软件能力说明、教学资源、版本路线、下载信息与许可声明。
 
-当前仓库只维护官网，不包含桌面端或 CLI 的实现代码。软件相关页面用于产品介绍、教学规划、版本记录和后续下载入口。
+**[访问正式官网](https://guotao0628.github.io/GeoAgent-Studio/)** · **[English](https://guotao0628.github.io/GeoAgent-Studio/en/)** · **[问题反馈](https://github.com/guotao0628/GeoAgent-Studio/issues)**
 
-本网站的技术栈、页面组织模式、构建流程、版本协议、发布边界和许可声明参考：
+[![Build and deploy website](https://github.com/guotao0628/GeoAgent-Studio/actions/workflows/pages.yml/badge.svg)](https://github.com/guotao0628/GeoAgent-Studio/actions/workflows/pages.yml)
 
-`D:\Workbook\OpenBook\1. 智能体系列书稿\4. AI原生软件工程\2. 修订版\配套代码\SpecBuddy Studio`
+## 项目简介
 
-## 技术栈基线
+本仓库用于建设和维护 GeoAgent Studio 公开官网，为读者、教师与地理空间技术学习者提供统一的信息入口。
 
-- Astro 静态站点生成；
-- Vue 交互组件；
-- TypeScript；
-- Node.js 24；
-- pnpm 11；
-- Playwright 浏览器冒烟测试；
-- 静态发布优先，后端能力仅作为本地审阅或健康检查辅助；
-- Apache License 2.0及第三方依赖声明。
+官网围绕三条主线组织内容：
 
-## 网站定位
+1. **本书**：介绍《地理时空大模型导论》的内容定位、四个部分、21 章目录、作者与出版计划；
+2. **配套软件**：说明 GeoAgent Studio 的桌面端、CLI、遥感与 GIS 工具、地理智能体工作流及证据链设计；
+3. **持续迭代**：发布版本记录、教学资源、下载状态、许可协议与后续路线图。
 
-官网采用“入口页 + 三条主线”的组织方式，避免把书稿、软件和版本信息混在一条长页面中：
+> 本仓库只包含官网源码与公开内容，不包含 GeoAgent Studio 桌面端或 CLI 的实现代码。软件安装包、实验数据、完整书稿及内部审阅材料不随静态官网自动发布。
 
-- 本书：书名、内容简介、四个部分和章节目录；
-- 配套软件：GeoAgent Studio 的桌面端、CLI、遥感/GIS工具和教学模式；
-- 持续迭代：版本记录、Windows发布包、Linux后续计划和开源路径。
+## 关于本书
 
-官网主要提供：
+《地理时空大模型导论》面向地理学、地理信息系统、遥感科学与技术等专业本科生，以问题和讨论为主线，从遥感影像、GIS 图层、地理时空数据与空间表示出发，介绍深度学习、Transformer、遥感基础模型、多模态学习、检索增强生成以及地理智能体的核心思想。
 
-- 图书内容简介、目录和出版信息；
-- 章节导读、勘误和拓展阅读；
-- GeoAgent Studio 桌面软件介绍；
-- Windows安装包和便携包下载；
-- Windows为首发平台，Linux版本后续发布；
-- CLI、实验数据和随书代码；
-- 遥感、GIS、大模型和地理智能体技术文章；
-- 中英文站点、RSS、站点地图和版本信息。
-- GitHub Pages 自动构建和发布；
+全书强调地图、数据、工具和证据的贯通，帮助读者理解大模型如何服务于地理分析，并通过配套实验建立可复现、可审阅的学习路径。
 
-首次进入官网需要同意 GeoAgent Studio 软件使用许可。许可同意记录保存在访问者当前浏览器本地，不上传服务器。
+| 部分 | 主要内容 |
+| --- | --- |
+| 第一部分 | 地理时空数据、遥感影像、GIS 图层、数据工程、深度学习与 Transformer 基础 |
+| 第二部分 | 大模型预训练与适配、遥感与地球系统基础模型、多模态学习、时空建模、RAG、评测与推理 |
+| 第三部分 | GeoLLM、空间推理、确定性 GIS 工具调用、任务规划、记忆与证据链、多智能体协作 |
+| 第四部分 | 教学实验、典型应用、可信地理智能与未来展望 |
 
-官网不直接运行模型、不采集本地项目、不上传用户数据，也不把桌面软件源码放入公开静态站点。
+- **作者**：王学恭、郭涛、白洁
+- **出版单位**：中国农业科学技术出版社
+- **计划出版**：2027 年 8 月
 
-## 站点信息
+## 官网栏目
 
-- 作者：王学恭、郭涛、白洁；
-- 维护者：郭涛；
-- 联系邮箱：guotao3s@163.com；
-- 官网版本号：独立于软件版本，沿用 SpecBuddy Studio 的递增发布方式；
-- 建议软件仓库：`GeoAgent-Studio`，GitHub所有者：`guotao0628`；
-- 当前官网版本：0.1.0；
-- 更新时间：2026-12-23；
-- 图书计划出版：2027年8月；
-- 版权与软件许可：见网站版权与许可页面。
+| 栏目 | 内容 |
+| --- | --- |
+| [本书](https://guotao0628.github.io/GeoAgent-Studio/book/) | 图书定位、内容结构、章节目录与出版信息 |
+| [配套软件](https://guotao0628.github.io/GeoAgent-Studio/software/) | 桌面端、CLI、遥感与 GIS 能力、教学模式和平台规划 |
+| [功能与架构](https://guotao0628.github.io/GeoAgent-Studio/features/) | 地理智能体工作流、共享命令协议、证据链与人工审阅 |
+| [实践工作流](https://guotao0628.github.io/GeoAgent-Studio/workflow/) | 数据准备、任务规划、工具执行、结果审阅与实验复现 |
+| [教学资源](https://guotao0628.github.io/GeoAgent-Studio/resources/) | 章节导读、实验数据、随书代码、参考资料与勘误 |
+| [下载中心](https://guotao0628.github.io/GeoAgent-Studio/downloads/) | 软件版本、发布状态、安装说明与校验信息 |
+| [版本记录](https://guotao0628.github.io/GeoAgent-Studio/updates/) | 官网版本、发布说明与后续路线图 |
+| [版权与许可](https://guotao0628.github.io/GeoAgent-Studio/license/) | 网站源码、书稿内容、品牌和软件包的权利边界 |
 
+## GeoAgent Studio 能力方向
+
+官网所介绍的配套软件围绕以下能力进行规划：
+
+- **遥感与 GIS 数据**：栅格与矢量图层、坐标参考系检查、时序对比和地图审阅；
+- **确定性工具调用**：投影、裁剪、统计、变化检测与结果导出；
+- **地理智能体工作流**：任务规划、人工确认、执行检查与实验回放；
+- **可选大模型接入**：远程模型为显式可选项，离线教学模板不依赖 API Key；
+- **桌面端与 CLI**：通过共享命令协议连接可视化审阅、批量执行与可复现实验；
+- **证据链与审阅**：关联输入、参数、工具调用、输出、来源和人工决策。
+
+首发目标平台为 **Windows x64**，计划提供安装包与便携包；Linux 版本列入后续路线图。具体可用状态以官网下载中心和版本记录为准。
+
+## 技术栈
+
+- **Astro**：静态页面生成、路由与站点构建；
+- **Vue 3**：站内搜索、交互演示等局部交互组件；
+- **TypeScript**：内容数据、页面逻辑与构建期接口；
+- **Node.js 24 + pnpm 11**：开发、检查和构建环境；
+- **GitHub Actions + GitHub Pages**：自动检查、构建与发布。
+
+网站采用 **Static First** 模式，公开内容在构建期生成静态 HTML、CSS、JavaScript 与资源文件，不依赖在线数据库或服务器端模型调用。
+
+## 本地开发
+
+环境要求：Node.js 24 或更高版本，pnpm 11。
+
+```bash
+# 安装依赖
+pnpm install --frozen-lockfile
+
+# 启动开发服务器
+pnpm dev
+
+# 执行 Astro 与 TypeScript 检查
+pnpm check
+
+# 构建静态网站
+pnpm build
+
+# 本地预览构建结果
+pnpm preview
+```
+
+构建输出位于 `dist/`。项目支持以下公开构建变量：
+
+| 变量 | 用途 | 示例 |
+| --- | --- | --- |
+| `SITE_BASE` | 网站部署子路径 | `/GeoAgent-Studio/` |
+| `SITE_ORIGIN` | 正式站点来源，不包含路径 | `https://guotao0628.github.io` |
+
+## 项目结构
+
+```text
+.
+├── public/                 # 品牌素材、图片与其他静态资源
+├── src/
+│   ├── components/         # Astro 与 Vue 页面组件
+│   ├── data/               # 图书、栏目、版本、资源与站点元数据
+│   ├── pages/              # 中英文路由、RSS、站点地图与公开 JSON 接口
+│   └── styles/             # 全局样式
+├── .github/workflows/      # GitHub Pages 自动发布工作流
+├── astro.config.mjs        # Astro 与部署路径配置
+└── package.json            # 项目依赖与开发命令
+```
+
+## 自动发布
+
+向 `main` 分支推送提交后，GitHub Actions 会自动执行依赖安装、Astro 检查、静态构建和 GitHub Pages 部署。
+
+工作流使用以下发布参数：
+
+```text
+SITE_BASE=/GeoAgent-Studio/
+SITE_ORIGIN=https://guotao0628.github.io
+```
+
+`dist/` 为构建产物，不需要提交到仓库。发布状态可在 [Actions](https://github.com/guotao0628/GeoAgent-Studio/actions/workflows/pages.yml) 中查看。
+
+## 公开边界与许可
+
+- 官网源码采用 **Apache License 2.0**；
+- 书稿、插图、品牌素材和软件包分别遵循其对应权利声明；
+- 公开页面不暴露 API 密钥、内部路径、未授权数据或私有开发记录；
+- 许可同意记录仅保存在访问者当前浏览器本地，不上传服务器；
+- 软件下载与使用说明以官网许可页面和具体发布包声明为准。
+
+## 维护与联系
+
+- **官网当前版本**：0.1.0（Preview）
+- **维护者**：郭涛
+- **联系邮箱**：guotao3s@163.com
+- **问题反馈**：[GitHub Issues](https://github.com/guotao0628/GeoAgent-Studio/issues)
+
+---
+
+GeoAgent Studio — 让地理时空数据、确定性工具与大模型在可审阅、可复现的工作流中协同。
