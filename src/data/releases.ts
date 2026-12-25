@@ -1,9 +1,9 @@
 export const releases = [
-  { version: 'Core 0.1.0', date: '2026-12-23', status: 'development', title: '研发基线与官网预览', titleEn: 'Development baseline and website preview', notes: ['设计 Project、Dataset、Experiment、Plan、Run、Result、Evidence 等核心对象及任务状态边界。', '明确桌面端、CLI、geoagentd、geoagent-worker 与 GeoAgent Web 的未来分层产品形态。', '书稿与软件均在开发中，当前没有正式安装包、便携包或 CLI 发布。'] },
-];
+  { version: 'Website 0.1.1', date: '2026-12-25', status: 'development', title: '产品优先定位与公开边界', titleEn: 'Product-first positioning and public boundary', notes: ['官网聚焦 GeoAgent Studio 产品宣传与《地理时空大模型导论》配套内容。', '将底层架构、内部协议、实现细节和未公开方案列为商业机密，不在官网展示。', '书稿与软件均在开发中，当前没有正式安装包、便携包或 CLI 发布。'] },
+] as const;
 
 export const roadmap = [
-  { label: 'CORE', title: '完成 GeoAgent Core v0.1.0', titleEn: 'Complete GeoAgent Core v0.1.0', detail: '稳定领域对象、任务状态机、JSONL 命令边界、实验包和证据链。' },
-  { label: 'EDU', title: '交付教育版闭环', titleEn: 'Deliver the Education Edition loop', detail: '实现 Windows 桌面端、CLI、离线模板、教材实验和可复现报告。' },
-  { label: 'ENT', title: '扩展企业版治理能力', titleEn: 'Extend enterprise governance', detail: '增加 geoagentd、Worker、Web 控制台、协作权限、审计和私有化部署。' },
-];
+  { label: 'PRODUCT', title: '完善 GeoAgent Studio 产品宣传', titleEn: 'Refine the GeoAgent Studio product story', detail: '聚焦遥感、GIS、大模型、地理智能体和可审阅结果的产品价值与使用场景。' },
+  { label: 'BOOK', title: '推进配套书稿编写', titleEn: 'Advance the companion manuscript', detail: '持续完善章节结构、教学定位、随书实践和出版计划。' },
+  { label: 'RELEASE', title: '准备未来公开发行', titleEn: 'Prepare for a future public release', detail: '在软件完成内部开发与验收后，再公开安装包、使用说明和具体版本信息。' },
+] as const;

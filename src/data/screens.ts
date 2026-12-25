@@ -7,15 +7,15 @@ export const conceptScreens = [
   },
   {
     image: 'geoagent-agent-orchestration.png',
-    label: 'AGENT ORCHESTRATION',
-    title: '智能体编排',
-    detail: '展示读取图层、选择工具、运行分析、人工确认和结果审阅的完整任务链路。',
+    label: 'GEOGRAPHIC AGENT',
+    title: '地理智能体助手',
+    detail: '展示自然语言提问、分析建议和结果审阅的产品体验方向。',
   },
   {
     image: 'geoagent-llm-result-generation.png',
-    label: 'LLM RESULT',
-    title: '大模型结果生成',
-    detail: '将模型解释、证据、工具调用和生成结果图层放在同一审阅面板中。',
+    label: 'MODEL ASSISTANCE',
+    title: '大模型辅助分析',
+    detail: '将地理理解、分析摘要和可视化发现放在同一审阅界面中。',
   },
   {
     image: 'geoagent-change-detection.png',
@@ -25,8 +25,8 @@ export const conceptScreens = [
   },
   {
     image: 'geoagent-reproducibility-evidence.png',
-    label: 'EVIDENCE & REPLAY',
-    title: '实验复现与证据包',
-    detail: '同时查看实验运行记录、共享 CLI 命令、输入参数、输出结果和来源证明。',
+    label: 'REVIEW & REPORT',
+    title: '结果审阅与成果表达',
+    detail: '同时查看地图、图表、分析摘要和来源说明，辅助教学与研究沟通。',
   },
 ] as const;

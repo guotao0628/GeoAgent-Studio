@@ -4,7 +4,7 @@ import { siteMeta } from '../../data/site';
 export function GET() {
   return new Response(JSON.stringify({
     websiteVersion: siteMeta.version,
-    softwareVersion: `Core ${siteMeta.coreVersion} (development)`,
+    softwareVersion: 'development preview (not released)',
     platform: 'Windows x64',
     packages: [],
     plannedPackages: ['installer', 'portable', 'cli'],

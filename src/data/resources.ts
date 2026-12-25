@@ -6,8 +6,8 @@ export const references = [
 
 export const resourceItems = [
   { label: 'GUIDE', title: '章节导读', detail: '学习目标、关键概念、图表说明和实验任务。' },
-  { label: 'DATA', title: '实验数据', detail: '适合本科教学和个人电脑运行的小型遥感与 GIS 数据集。' },
-  { label: 'CODE', title: '随书代码', detail: '网站公开的示例、命令协议说明和可复现实验样例。' },
+  { label: 'DATA', title: '教学资料', detail: '适合本科教学和个人学习的遥感与 GIS 示例资料规划。' },
+  { label: 'PRACTICE', title: '随书实践', detail: '围绕章节内容、产品概念和地理问题组织的课堂实践规划。' },
   { label: 'ERRATA', title: '勘误记录', detail: '记录书稿、图表、代码和教学材料的修订。' },
 ];
 
