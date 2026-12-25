@@ -14,10 +14,15 @@ const valueCards: Array<[string, string]> = en
 const scenarioCards: Array<[string, string, string]> = en
   ? [['TEACHING', 'Teaching and learning', 'Textbook practice, classroom demonstrations and geospatial AI concepts.'], ['RESEARCH', 'Research and analysis', 'Remote sensing research, GIS analysis, material organization and research communication.'], ['INDUSTRY', 'Future industry use', 'Future directions for natural resources, agriculture, ecology, urban planning and disaster response.']]
   : applicationScenarios.map(([label, title, detail]) => [label, title, detail]);
+const heroBackgrounds = [
+  `${siteBase}images/geoagent-hero-terrain-b.png`,
+  `${siteBase}images/geoagent-hero-network-b.png`,
+  `${siteBase}images/geoagent-hero-layers-b.png`,
+];
 const siteOrigin = import.meta.env.SITE_ORIGIN || siteMeta.siteUrl;
 const canonicalPath = en ? 'en/' : '';
 const canonical = new URL(`${siteBase}${canonicalPath}`, siteOrigin).toString();
-const ogImage = new URL(`${siteBase}images/geoagent-satellite-bg.png`, siteOrigin).toString();
+const ogImage = new URL(heroBackgrounds[0], siteOrigin).toString();
 const structuredData = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', name: 'GeoAgent Studio', url: new URL(siteBase, siteOrigin).toString(), inLanguage: en ? 'en' : 'zh-CN' },
   { '@type': 'Book', name: en ? siteMeta.bookTitleEn : siteMeta.bookTitle, author: (en ? siteMeta.authorsEn : siteMeta.authors).map((name) => ({ '@type': 'Person', name })), publisher: { '@type': 'Organization', name: en ? siteMeta.publisherEn : siteMeta.publisher }, datePublished: '2027-08', inLanguage: en ? 'en' : 'zh-CN' },
@@ -56,6 +61,9 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
 
       <main class="portal-main">
         <section class="portal-hero" aria-labelledby="portal-headline">
+          <div class="portal-hero-background" aria-hidden="true">
+            {heroBackgrounds.map((src, index) => <img class="portal-hero-background-image" src={src} alt="" style={`--hero-delay: ${index === 0 ? 0 : index === 1 ? -16 : -8}s`} loading="eager" decoding="async" />)}
+          </div>
           <div class="container portal-hero-copy">
             <div class="portal-hero-badge"><span>⌁</span>{en ? 'Geospatial AI · Remote Sensing · GIS' : '地理智能 · 遥感 · GIS'}<i>×</i>{en ? 'Development preview' : '研发预告'}</div>
             <div class="development-status"><strong>{en ? 'DEVELOPMENT PREVIEW' : '开发预览'}</strong><span>{en ? 'The book is being written. GeoAgent Studio is in development. No official package is available.' : '书稿正在编写，GeoAgent Studio 正在开发，暂未提供正式安装包。'}</span></div>

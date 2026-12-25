@@ -1,5 +1,5 @@
 export const releases = [
-  { version: 'Website 0.1.3', date: '2026-12-25', status: 'development', title: '专业地理智能产品官网视觉升级', titleEn: 'Professional geospatial product-site visual upgrade', notes: ['重构首页为产品定位、产品价值、应用场景、公开路线和配套书稿的清晰层级。', '采用深海军蓝、地理青绿、遥感天蓝和暖黄状态色，减少开发者控制台式装饰。', '书稿与软件均在开发中，当前没有正式安装包、便携包或 CLI 发布。'] },
+  { version: 'Website 0.1.4', date: '2026-12-25', status: 'development', title: '方案 B 地理时空底图动态轮播', titleEn: 'Scheme B geospatial background rotation', notes: ['新增遥感地形、智能体连接网络和时空图层 3 张首页底图。', '英雄区以 24 秒循环、交叉淡入淡出方式切换，保持标题可读性。', '支持 prefers-reduced-motion 降级；书稿与软件仍在开发中，当前没有正式安装包。'] },
 ] as const;
 
 export const roadmap = [
