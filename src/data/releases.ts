@@ -1,5 +1,5 @@
 export const releases = [
-  { version: 'Website 0.1.2', date: '2026-12-25', status: 'development', title: '产品定位、目标与应用场景', titleEn: 'Product positioning, goals and application scenarios', notes: ['将 GeoAgent Studio 统一定位为面向遥感与 GIS 的地理智能工作台。', '公开产品目标、远景、价值和教学/科研/行业应用场景。', '书稿与软件均在开发中，当前没有正式安装包、便携包或 CLI 发布。'] },
+  { version: 'Website 0.1.3', date: '2026-12-25', status: 'development', title: '专业地理智能产品官网视觉升级', titleEn: 'Professional geospatial product-site visual upgrade', notes: ['重构首页为产品定位、产品价值、应用场景、公开路线和配套书稿的清晰层级。', '采用深海军蓝、地理青绿、遥感天蓝和暖黄状态色，减少开发者控制台式装饰。', '书稿与软件均在开发中，当前没有正式安装包、便携包或 CLI 发布。'] },
 ] as const;
 
 export const roadmap = [

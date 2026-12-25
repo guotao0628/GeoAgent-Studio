@@ -17,7 +17,7 @@ import '../../styles/global.css';
         <p style="margin-top:42px;color:#55e1e5;font-weight:800;letter-spacing:.12em">COPYRIGHT &amp; LICENSE</p>
         <h1 style="font-size:clamp(2.4rem,6vw,4.5rem);line-height:.95;letter-spacing:-.06em">License and copyright</h1>
         <p><strong>{siteMeta.copyright}</strong></p>
-        <p>This website accompanies Introduction to Geospatial Spatiotemporal Foundation Models and GeoAgent Studio. Authors: {siteMeta.authors.join(', ')}. Publisher: {siteMeta.publisher}. Maintainer: 郭涛. Contact: <a href={`mailto:${siteMeta.contact}`} style="color:#55e1e5">{siteMeta.contact}</a>.</p>
+        <p>This website accompanies {siteMeta.bookTitleEn} and GeoAgent Studio. Authors: {siteMeta.authorsEn.join(', ')}. Publisher: {siteMeta.publisherEn}. Maintainer: {siteMeta.maintainerEn}. Contact: <a href={`mailto:${siteMeta.contact}`} style="color:#55e1e5">{siteMeta.contact}</a>.</p>
         <h2>Software license</h2>
         <p>GeoAgent Studio source code uses {siteMeta.license}. Rights and limitations are governed by the LICENSE, NOTICE and third-party notices in the source repository.</p>
         <h2>Use notice</h2>
@@ -27,7 +27,7 @@ import '../../styles/global.css';
         <h2>Public content boundary</h2>
         <p>This website promotes GeoAgent Studio and Introduction to Geospatial Spatiotemporal Foundation Models. Internal architecture, interfaces, data structures, algorithms, unpublished plans, test records and commercial information are confidential and are not licensed or published here.</p>
         <h2>Version</h2>
-        <p>Website version: {siteMeta.version}<br />Updated: {siteMeta.updatedAt}<br />Publisher: {siteMeta.publisher}<br />Planned submission: {siteMeta.bookSubmission}<br />Planned publication: {siteMeta.bookPublication}<br />First platform: Windows x64; Linux later</p>
+        <p>Website version: {siteMeta.version}<br />Updated: {siteMeta.updatedAt}<br />Publisher: {siteMeta.publisherEn}<br />Planned submission: {siteMeta.bookSubmissionEn}<br />Planned publication: {siteMeta.bookPublicationEn}<br />First platform: Windows x64; Linux later</p>
       </article>
     </main>
   </body>

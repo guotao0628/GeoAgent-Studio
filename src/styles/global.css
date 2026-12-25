@@ -487,3 +487,104 @@ body, .portal-page { background: var(--paper); }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
+/* v0.1.3 product-site visual system: calm geospatial blue, restrained mint and clear product hierarchy. */
+:root {
+  --ink: #f4f7f9;
+  --ink-soft: #9db2c4;
+  --deep: #071a2b;
+  --deep-2: #0f3048;
+  --mint: #18b7a0;
+  --mint-soft: #103842;
+  --gold: #f2b544;
+  --paper: #071a2b;
+  --leaf: #72d6bd;
+  --soil: #5cc8ff;
+  --white: #f4f7f9;
+  --line: #1c3b52;
+  --shadow: 0 18px 52px rgba(0, 0, 0, .24);
+}
+
+.portal-page { background: var(--paper); }
+.portal-announcement { color: #b2f3e7; background: rgba(6, 20, 34, .92); border-bottom-color: rgba(92, 200, 255, .12); }
+.portal-nav { background: rgba(7, 26, 43, .78); border-bottom-color: rgba(92, 200, 255, .14); }
+.portal-nav-links { gap: 18px; font-size: .82rem; }
+.portal-nav-actions { gap: 10px; }
+.portal-nav-group > div { border-color: #244862; background: #0b2338; }
+.portal-nav-group > div a:hover { background: #123b52; }
+
+.portal-hero {
+  min-height: 640px;
+  padding: 164px 0 78px;
+  background-image: linear-gradient(90deg, rgba(4, 16, 29, .94) 0%, rgba(6, 28, 44, .82) 48%, rgba(6, 28, 44, .48) 100%), url('/images/geoagent-satellite-bg.png');
+  background-position: center 58%;
+}
+.portal-hero::before { opacity: .16; background-size: 56px 56px; }
+.portal-hero-copy { max-width: 1180px; text-align: left; }
+.portal-hero-copy h1 { margin-left: 0; }
+.portal-hero-copy > p { margin-left: 0; margin-right: 0; max-width: 720px; }
+.portal-hero-badge { margin-left: 0; border-color: rgba(92, 200, 255, .3); background: rgba(15, 48, 72, .54); }
+.portal-hero-subtitle { color: #b8e4f2 !important; }
+.portal-hero-facts, .portal-hero-actions { justify-content: flex-start; }
+.portal-hub { margin-left: 0; filter: drop-shadow(0 0 5px rgba(24, 183, 160, .28)); }
+.development-status { border-color: rgba(242, 181, 68, .34); background: rgba(7, 26, 43, .72); }
+.development-status strong { color: var(--gold); }
+
+.portal-main > #software { order: 1; }
+.portal-main > #values { order: 2; }
+.portal-main > #scenarios { order: 3; }
+.portal-main > #updates { order: 4; }
+.portal-main > #book { order: 5; }
+
+.portal-destinations { padding: 24px 0 34px; background: #071a2b; }
+.destination-grid { max-width: 1180px; gap: 16px; }
+.destination-card, .destination-software, .destination-updates { min-height: 222px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(15, 48, 72, .82); }
+.destination-card + .destination-card { border-left: 1px solid var(--line); padding-left: 24px; }
+.destination-card:hover { border-color: rgba(92, 200, 255, .58); background: #123b52; transform: translateY(-3px); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+.destination-card h2 { margin-top: 28px; }
+.destination-index { color: var(--soil); }
+.destination-action, .destination-software .destination-action { color: var(--mint); }
+
+.portal-section { padding: 96px 0; }
+.portal-section-dark { background: #061422; }
+.portal-section-values { color: var(--white); background: #0a2239; }
+.portal-section-scenarios { color: var(--white); background: linear-gradient(135deg, #0a2239 0%, #0d3047 58%, #103842 100%); }
+.portal-detail-grid { gap: 52px; }
+.section-intro { max-width: 760px; margin-bottom: 34px; }
+.section-intro h2 { max-width: 700px; margin: 13px 0 15px; color: var(--white); font-size: clamp(2.1rem, 4vw, 3.6rem); line-height: 1; letter-spacing: -.06em; }
+.section-intro p { max-width: 700px; margin: 0; color: var(--ink-soft); line-height: 1.8; }
+.value-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.value-card { min-height: 190px; padding: 21px; border: 1px solid rgba(92, 200, 255, .18); border-radius: 16px; background: rgba(15, 48, 72, .72); }
+.value-card > span { display: block; margin-bottom: 24px; color: var(--gold); font-size: 1.15rem; }
+.value-card h3 { margin: 0 0 10px; color: var(--white); font-size: 1.02rem; letter-spacing: -.03em; }
+.value-card p { margin: 0; color: var(--ink-soft); font-size: .82rem; line-height: 1.7; }
+.scenario-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.scenario-card { min-height: 250px; display: flex; flex-direction: column; padding: 27px; border: 1px solid rgba(92, 200, 255, .2); border-radius: 18px; background: rgba(7, 26, 43, .52); }
+.scenario-card:hover { border-color: var(--soil); background: rgba(15, 48, 72, .8); transform: translateY(-3px); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+.scenario-label { color: var(--soil); font-size: .7rem; font-weight: 900; letter-spacing: .12em; }
+.scenario-card h3 { margin: 35px 0 11px; color: var(--white); font-size: 1.35rem; letter-spacing: -.04em; }
+.scenario-card p { margin: 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.75; }
+.scenario-card a { margin-top: auto; padding-top: 24px; color: var(--mint); font-size: .78rem; font-weight: 900; }
+.software-facts div { border-color: rgba(92, 200, 255, .18); background: rgba(15, 48, 72, .54); }
+.software-facts b { color: var(--soil); }
+.update-list > div::before { border-color: var(--soil); }
+.update-list span { color: var(--soil); }
+.portal-footer { background: #061422; }
+
+@media (max-width: 980px) {
+  .value-grid { grid-template-columns: repeat(2, 1fr); }
+  .scenario-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 720px) {
+  .portal-hero { padding: 136px 0 60px; background-position: 58% center; }
+  .portal-hero-copy { text-align: left; }
+  .portal-hero-facts, .portal-hero-actions { justify-content: flex-start; }
+  .portal-destinations { padding-top: 16px; }
+  .destination-card, .destination-software, .destination-updates { min-height: 205px; padding: 22px; }
+  .destination-card + .destination-card { padding-left: 22px; }
+  .portal-section { padding: 76px 0; }
+  .value-grid, .scenario-grid { grid-template-columns: 1fr; }
+  .value-card { min-height: 0; }
+  .scenario-card { min-height: 220px; }
+}
+

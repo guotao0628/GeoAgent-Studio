@@ -17,3 +17,10 @@ export const resourceLinks = [
   { label: 'ARXIV', title: 'GeoLLM 与地理智能体', detail: '按 GeoLLM、geographic agent 和 spatial reasoning 关键词检索。', href: 'https://arxiv.org/search/?query=GeoLLM+geographic+agent&searchtype=all' },
   { label: 'STANDARD', title: 'STAC 地理数据规范', detail: '了解遥感数据目录、资产描述和可复现数据组织方式。', href: 'https://stacspec.org/' },
 ];
+
+export const resourceLinksEn = [
+  { label: 'ARXIV', title: 'Geospatial foundation-model papers', detail: 'Search recent preprints with the geospatial foundation model keyword.', href: 'https://arxiv.org/search/?query=geospatial+foundation+model&searchtype=all' },
+  { label: 'ARXIV', title: 'Remote sensing foundation-model papers', detail: 'Follow research progress with the remote sensing foundation model keyword.', href: 'https://arxiv.org/search/?query=remote+sensing+foundation+model&searchtype=all' },
+  { label: 'ARXIV', title: 'GeoLLM and geographic agents', detail: 'Search for GeoLLM, geographic agent and spatial reasoning research.', href: 'https://arxiv.org/search/?query=GeoLLM+geographic+agent&searchtype=all' },
+  { label: 'STANDARD', title: 'STAC geospatial data standard', detail: 'Explore cataloging, asset descriptions and reproducible organization for remote sensing data.', href: 'https://stacspec.org/' },
+];
