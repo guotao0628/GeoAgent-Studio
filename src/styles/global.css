@@ -175,6 +175,13 @@ button:disabled { cursor: not-allowed; opacity: .62; }
 .portal-announcement + .portal-nav { top: 34px; }
 .development-status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 720px; margin: 22px 0 4px; padding: 10px 13px; border: 1px solid rgba(68,232,194,.28); border-radius: 9px; color: rgba(255,255,255,.74); background: rgba(5,13,25,.46); font-size: .78rem; line-height: 1.55; }
 .development-status strong { color: var(--mint); font-size: .7rem; letter-spacing: .1em; }
+.portal-main { display: flex; flex-direction: column; }
+.portal-main > #software { order: 1; }
+.portal-main > #updates { order: 2; }
+.portal-main > #book { order: 3; }
+.destination-grid .destination-software { order: 1; }
+.destination-grid .destination-updates { order: 2; }
+.destination-grid .destination-book { order: 3; }
 .portal-nav-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
 .portal-nav-links { display: flex; align-items: center; gap: 25px; height: 100%; color: rgba(255,255,255,.72); font-size: .86rem; font-weight: 700; }
 .portal-nav-links > a { display: inline-flex; align-items: center; height: 100%; line-height: 1; }
