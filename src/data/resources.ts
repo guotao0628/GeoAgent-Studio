@@ -5,17 +5,17 @@ export const references = [
 ];
 
 export const resourceItems = [
-  { label: 'GUIDE', title: '章节导读', detail: '学习目标、关键概念、图表说明和实验任务。' },
-  { label: 'DATA', title: '教学资料', detail: '适合本科教学和个人学习的遥感与 GIS 示例资料规划。' },
-  { label: 'PRACTICE', title: '随书实践', detail: '围绕章节内容、产品概念和地理问题组织的课堂实践规划。' },
-  { label: 'ERRATA', title: '勘误记录', detail: '记录书稿、图表、代码和教学材料的修订。' },
+  { label: '导读', title: '章节导读', detail: '学习目标、关键概念、图表说明和实验任务。' },
+  { label: '资料', title: '教学资料', detail: '适合本科教学和个人学习的遥感与 GIS 示例资料规划。' },
+  { label: '实践', title: '随书实践', detail: '围绕章节内容、产品概念和地理问题组织的课堂实践规划。' },
+  { label: '勘误', title: '勘误记录', detail: '记录书稿、图表、代码和教学材料的修订。' },
 ];
 
 export const resourceLinks = [
-  { label: 'ARXIV', title: '地理空间基础模型论文', detail: '按 geospatial foundation model 关键词检索最新预印本。', href: 'https://arxiv.org/search/?query=geospatial+foundation+model&searchtype=all' },
-  { label: 'ARXIV', title: '遥感基础模型论文', detail: '按 remote sensing foundation model 关键词检索研究进展。', href: 'https://arxiv.org/search/?query=remote+sensing+foundation+model&searchtype=all' },
-  { label: 'ARXIV', title: 'GeoLLM 与地理智能体', detail: '按 GeoLLM、geographic agent 和 spatial reasoning 关键词检索。', href: 'https://arxiv.org/search/?query=GeoLLM+geographic+agent&searchtype=all' },
-  { label: 'STANDARD', title: 'STAC 地理数据规范', detail: '了解遥感数据目录、资产描述和可复现数据组织方式。', href: 'https://stacspec.org/' },
+  { label: '论文', title: '地理空间基础模型论文', detail: '按“地理空间基础模型”关键词检索最新预印本。', href: 'https://arxiv.org/search/?query=geospatial+foundation+model&searchtype=all' },
+  { label: '论文', title: '遥感基础模型论文', detail: '按“遥感基础模型”关键词检索研究进展。', href: 'https://arxiv.org/search/?query=remote+sensing+foundation+model&searchtype=all' },
+  { label: '论文', title: 'GeoLLM 与地理智能体', detail: '按 GeoLLM、地理智能体和空间推理关键词检索。', href: 'https://arxiv.org/search/?query=GeoLLM+geographic+agent&searchtype=all' },
+  { label: '规范', title: 'STAC 地理数据规范', detail: '了解遥感数据目录、资产描述和可复现数据组织方式。', href: 'https://stacspec.org/' },
 ];
 
 export const resourceLinksEn = [

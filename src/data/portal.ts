@@ -1,17 +1,17 @@
 export const portalFeatures = [
-  ['地理智能工作台', 'A geospatial intelligence workspace for remote sensing and GIS.'],
-  ['从地理问题出发', 'Turn geospatial questions into an understandable product experience.'],
-  ['遥感与 GIS 融合', 'Connect imagery, layers and spatiotemporal information in a map-first experience.'],
-  ['大模型与地理智能体', 'Explore models and geographic agents for questions, analysis and communication.'],
-  ['可理解、可审阅的成果', 'Present maps, charts and reports so users can inspect findings and context.'],
-  ['教学与科研连接', 'Connect textbook learning, classroom practice and geospatial research.'],
-  ['行业应用方向', 'Prepare public product directions for teams and organizations without exposing internal plans.'],
+  ['地理智能工作台', '面向遥感与 GIS 的地理智能工作台，围绕真实地理问题组织产品体验。'],
+  ['从地理问题出发', '把地理问题转化为更容易理解、分析和沟通的产品体验。'],
+  ['遥感与 GIS 融合', '在地图优先的体验中连接影像、图层和地理时空信息。'],
+  ['大模型与地理智能体', '探索大模型和地理智能体在提问、分析与成果表达中的作用。'],
+  ['可理解、可审阅的成果', '通过地图、图表和报告呈现结果，方便用户检查发现与上下文。'],
+  ['教学与科研连接', '连接书稿学习、课堂实践与地理空间研究。'],
+  ['行业应用方向', '面向团队与组织规划公开产品方向，不披露内部方案。'],
 ] as const;
 
 export const productGoals = [
-  ['POSITION', '地理智能工作台', '以遥感、GIS、大模型和地理智能体为产品基础，服务真实的地理问题。'],
-  ['GOAL', '降低使用门槛', '让教师、学生、研究人员和专业分析人员更容易使用地理空间 AI。'],
-  ['PRINCIPLE', '保留专业判断', 'AI 用于辅助理解、分析和表达，关键结论仍由用户审阅与确认。'],
+  ['定位', '地理智能工作台', '以遥感、GIS、大模型和地理智能体为产品基础，服务真实的地理问题。'],
+  ['目标', '降低使用门槛', '让教师、学生、研究人员和专业分析人员更容易使用地理空间 AI。'],
+  ['原则', '保留专业判断', 'AI 用于辅助理解、分析和表达，关键结论仍由用户审阅与确认。'],
 ] as const;
 
 export const productValues = [
@@ -23,17 +23,17 @@ export const productValues = [
 ] as const;
 
 export const applicationScenarios = [
-  ['TEACHING', '教学与学习', '服务地理、GIS 和遥感课程，支持随书实践、课堂演示和概念学习。'],
-  ['RESEARCH', '科研与专业分析', '面向遥感研究、GIS 分析、资料整理、研究假设探索和成果表达。'],
-  ['INDUSTRY', '行业应用', '面向自然资源、农业生态、城市规划和灾害响应等未来场景进行产品规划。'],
+  ['教学', '教学与学习', '服务地理、GIS 和遥感课程，支持随书实践、课堂演示和概念学习。'],
+  ['科研', '科研与专业分析', '面向遥感研究、GIS 分析、资料整理、研究假设探索和成果表达。'],
+  ['行业', '行业应用', '面向自然资源、农业生态、城市规划和灾害响应等未来场景进行产品规划。'],
 ] as const;
 
 export const productSurfaces = [
-  ['WORKBENCH', 'GeoAgent 工作台', '面向遥感与 GIS 研究的统一工作入口，提供地图、图层、搜索和结果审阅体验。'],
-  ['GEOSPATIAL', '遥感与 GIS', '围绕影像、矢量图层和时空信息组织地理分析场景。'],
-  ['AGENT', '地理智能体', '帮助用户理解地理问题、组织分析思路并表达研究发现。'],
-  ['INSIGHT', '地图与报告', '以地图、图表和报告呈现结果，方便复核、交流和教学。'],
-  ['SCENARIO', '教学与行业', '从随书实验和课堂实践延伸到研究团队与行业应用场景。'],
+  ['工作台', 'GeoAgent 工作台', '面向遥感与 GIS 研究的统一工作入口，提供地图、图层、搜索和结果审阅体验。'],
+  ['地理空间', '遥感与 GIS', '围绕影像、矢量图层和时空信息组织地理分析场景。'],
+  ['智能体', '地理智能体', '帮助用户理解地理问题、组织分析思路并表达研究发现。'],
+  ['洞察', '地图与报告', '以地图、图表和报告呈现结果，方便复核、交流和教学。'],
+  ['场景', '教学与行业', '从随书实验和课堂实践延伸到研究团队与行业应用场景。'],
 ] as const;
 
 export const runtimeModes = [

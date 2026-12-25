@@ -3,13 +3,13 @@ const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const t = (zh: string, english: string) => (en ? english : zh);
 const modules = [
-  ['workbench', 'GeoAgent 工作台', 'Map · Search · Review', 'PRODUCT', '面向遥感与 GIS 研究的统一工作入口，帮助用户查看地理信息、提出问题并审阅结果。', 'A unified entry point for remote sensing and GIS research to explore information, ask questions and review findings.'],
-  ['sensing', '遥感与 GIS', 'Raster · Vector · Time', 'CAPABILITY', '连接影像、图层和时空信息，服务变化分析、空间关系理解和地理表达等场景。', 'Connect imagery, layers and spatiotemporal information for change analysis, spatial understanding and geospatial communication.'],
-  ['agent', '地理智能体', 'Ask · Plan · Assist', 'CAPABILITY', '把自然语言问题转化为可理解、可检查的分析建议，保留用户对研究过程的决定权。', 'Turn natural-language questions into understandable analysis guidance while keeping research decisions with the user.'],
-  ['models', '大模型能力', 'Multimodal · Optional', 'CAPABILITY', '探索大模型在地理理解、知识检索和报告生成中的应用，具体接入方式以后续产品公告为准。', 'Explore models for geospatial understanding, retrieval and report generation; concrete integrations will follow public product announcements.'],
-  ['insight', '结果审阅', 'Map · Chart · Report', 'EXPERIENCE', '以地图、图表和报告呈现分析发现，帮助用户复核结论、引用来源并沟通成果。', 'Present findings through maps, charts and reports so users can review conclusions, sources and outcomes.'],
-  ['education', '教学场景', 'Course · Lab · Practice', 'SCENARIO', '服务《地理时空大模型导论》的课程实践、实验演示和学习路径。', 'Support course practice, demonstrations and learning paths for Introduction to Geospatial Spatiotemporal Foundation Models.'],
-  ['enterprise', '行业场景', 'Team · Research · Share', 'SCENARIO', '面向团队研究、行业应用和私有化需求规划产品能力，详细方案不在官网公开。', 'Plan product directions for team research and industry use; detailed private-deployment plans are not published here.'],
+  ['workbench', 'GeoAgent 工作台', '地图 · 搜索 · 审阅', '产品', '面向遥感与 GIS 研究的统一工作入口，帮助用户查看地理信息、提出问题并审阅结果。', 'A unified entry point for remote sensing and GIS research to explore information, ask questions and review findings.'],
+  ['sensing', '遥感与 GIS', '栅格 · 矢量 · 时间', '能力', '连接影像、图层和时空信息，服务变化分析、空间关系理解和地理表达等场景。', 'Connect imagery, layers and spatiotemporal information for change analysis, spatial understanding and geospatial communication.'],
+  ['agent', '地理智能体', '提问 · 规划 · 辅助', '能力', '把自然语言问题转化为可理解、可检查的分析建议，保留用户对研究过程的决定权。', 'Turn natural-language questions into understandable analysis guidance while keeping research decisions with the user.'],
+  ['models', '大模型能力', '多模态 · 可选', '能力', '探索大模型在地理理解、知识检索和报告生成中的应用，具体接入方式以后续产品公告为准。', 'Explore models for geospatial understanding, retrieval and report generation; concrete integrations will follow public product announcements.'],
+  ['insight', '结果审阅', '地图 · 图表 · 报告', '体验', '以地图、图表和报告呈现分析发现，帮助用户复核结论、引用来源并沟通成果。', 'Present findings through maps, charts and reports so users can review conclusions, sources and outcomes.'],
+  ['education', '教学场景', '课程 · 实验 · 实践', '场景', '服务《地理时空大模型导论》的课程实践、实验演示和学习路径。', 'Support course practice, demonstrations and learning paths for Introduction to Geospatial Spatiotemporal Foundation Models.'],
+  ['enterprise', '行业场景', '团队 · 研究 · 分享', '场景', '面向团队研究、行业应用和私有化需求规划产品能力，详细方案不在官网公开。', 'Plan product directions for team research and industry use; detailed private-deployment plans are not published here.'],
 ] as const;
 ---
 
@@ -17,22 +17,22 @@ const modules = [
   <div class="container">
     <div class="architecture-lead">
       <div>
-        <span class="card-label">GEOAGENT STUDIO · PRODUCT BLUEPRINT</span>
+        <span class="card-label">GEOAGENT STUDIO · 产品蓝图</span>
         <h2>{t('围绕地理问题组织产品体验', 'A product experience organized around geospatial questions')}</h2>
         <p>{t('GeoAgent Studio 聚焦遥感、GIS、大模型和地理智能体的结合，官网公开产品价值、使用场景和概念方向；底层实现方案属于商业机密，不在本页展开。', 'GeoAgent Studio brings together remote sensing, GIS, foundation models and geographic agents. This page presents product value, scenarios and concept direction; implementation details remain confidential.')}</p>
       </div>
-      <div class="architecture-principles"><span>GEOSPATIAL</span><span>INTELLIGENT</span><span>REVIEWABLE</span></div>
+      <div class="architecture-principles"><span>地理空间</span><span>智能辅助</span><span>可审阅</span></div>
     </div>
 
     <div class="architecture-workbench">
       <div class="architecture-canvas">
-        <div class="architecture-canvas-head"><b>GeoAgent Studio / PRODUCT MAP</b><span>Public concept</span></div>
+        <div class="architecture-canvas-head"><b>GeoAgent Studio / 产品地图</b><span>公开概念</span></div>
         <div class="architecture-diagram">
-          <div class="architecture-band architecture-band-wide"><small>01 · PRODUCT EXPERIENCE</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="workbench"><b>GeoAgent 工作台</b><span>Map · Search · Review</span></button><button class="architecture-node" data-architecture-node="agent"><b>地理智能体</b><span>Ask · Plan · Assist</span></button><button class="architecture-node" data-architecture-node="insight"><b>结果审阅</b><span>Map · Chart · Report</span></button></div></div>
+          <div class="architecture-band architecture-band-wide"><small>01 · 产品体验</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="workbench"><b>GeoAgent 工作台</b><span>地图 · 搜索 · 审阅</span></button><button class="architecture-node" data-architecture-node="agent"><b>地理智能体</b><span>提问 · 规划 · 辅助</span></button><button class="architecture-node" data-architecture-node="insight"><b>结果审阅</b><span>地图 · 图表 · 报告</span></button></div></div>
           <div class="architecture-arrow">↓</div>
-          <div class="architecture-band architecture-band-wide"><small>02 · GEOSPATIAL INTELLIGENCE</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="sensing"><b>遥感与 GIS</b><span>Raster · Vector · Time</span></button><button class="architecture-node" data-architecture-node="models"><b>大模型能力</b><span>Multimodal · Optional</span></button></div></div>
+          <div class="architecture-band architecture-band-wide"><small>02 · 地理智能</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="sensing"><b>遥感与 GIS</b><span>栅格 · 矢量 · 时间</span></button><button class="architecture-node" data-architecture-node="models"><b>大模型能力</b><span>多模态 · 可选</span></button></div></div>
           <div class="architecture-arrow">↓</div>
-          <div class="architecture-band architecture-band-wide"><small>03 · APPLICATION SCENARIOS</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="education"><b>教学场景</b><span>Course · Lab · Practice</span></button><button class="architecture-node" data-architecture-node="enterprise"><b>行业场景</b><span>Team · Research · Share</span></button></div></div>
+          <div class="architecture-band architecture-band-wide"><small>03 · 应用场景</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="education"><b>教学场景</b><span>课程 · 实验 · 实践</span></button><button class="architecture-node" data-architecture-node="enterprise"><b>行业场景</b><span>团队 · 研究 · 分享</span></button></div></div>
         </div>
         <p class="architecture-caption">{t('这是产品能力蓝图，仅用于公开宣传；底层架构、接口、数据结构和内部方案不在官网公开。', 'This is a public product blueprint. Internal architecture, interfaces, data structures and implementation plans are not published on the website.')}</p>
       </div>

@@ -52,7 +52,7 @@ function runPlan() {
     </div>
     <div class="demo-body">
       <div class="demo-request">
-        <div class="demo-label">任务输入 / USER INTENT</div>
+        <div class="demo-label">任务输入</div>
         <p>“{{ current.prompt }}”</p>
         <div class="demo-controls">
           <span class="offline-pill"><i></i> 离线教学模板</span>
@@ -60,7 +60,7 @@ function runPlan() {
         </div>
       </div>
       <div class="demo-plan">
-        <div class="demo-label">可审阅计划 / REVIEWABLE PLAN</div>
+        <div class="demo-label">可审阅计划</div>
         <div v-for="(step, index) in current.steps" :key="step" class="plan-row">
           <span class="plan-index" :class="{ done: index < activeStep, active: index === activeStep }">{{ index < activeStep ? '✓' : String(index + 1).padStart(2, '0') }}</span>
           <span class="plan-text">{{ step }}</span>
