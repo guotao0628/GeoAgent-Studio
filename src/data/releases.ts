@@ -1,9 +1,9 @@
 export const releases = [
-  { version: '0.1.0', date: '2026-12-23', status: 'preview', title: '官网与教学基线', titleEn: 'Website and teaching baseline', notes: ['完成入口页、本书页、软件页、下载中心、文档、资源和许可页面。', 'Windows x64 安装包与便携包进入发布准备。', 'Linux 版本列入后续路线图。'] },
+  { version: '0.1.0', date: '2026-12-23', status: 'preview', title: 'GeoAgent Core 与官网基线', titleEn: 'GeoAgent Core and website baseline', notes: ['冻结 Project、Dataset、Experiment、Plan、Run、Result、Evidence 等核心对象及任务状态边界。', '明确桌面端、CLI、geoagentd、geoagent-worker 与 GeoAgent Web 的分层产品形态。', 'Windows x64 安装包与便携包进入发布准备，Linux 版本列入后续路线图。'] },
 ];
 
 export const roadmap = [
-  { label: 'NOW', title: '完善书稿官网内容', titleEn: 'Complete the book portal', detail: '补充章节导读、参考文献、勘误和教学资源。' },
-  { label: 'NEXT', title: '发布资源与版本信息', titleEn: 'Publish resources and releases', detail: '补充真实下载地址、校验值、更新日志和安装说明。' },
-  { label: 'LATER', title: '持续维护与公开协作', titleEn: 'Continuous maintenance', detail: '围绕本书和配套软件持续更新公开内容。' },
+  { label: 'CORE', title: '完成 GeoAgent Core v0.1.0', titleEn: 'Complete GeoAgent Core v0.1.0', detail: '稳定领域对象、任务状态机、JSONL 命令边界、实验包和证据链。' },
+  { label: 'EDU', title: '交付教育版闭环', titleEn: 'Deliver the Education Edition loop', detail: '实现 Windows 桌面端、CLI、离线模板、教材实验和可复现报告。' },
+  { label: 'ENT', title: '扩展企业版治理能力', titleEn: 'Extend enterprise governance', detail: '增加 geoagentd、Worker、Web 控制台、协作权限、审计和私有化部署。' },
 ];

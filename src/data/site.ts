@@ -3,6 +3,8 @@ export const siteMeta = {
   siteUrl: 'https://guotao0628.github.io',
   bookTitle: '地理时空大模型导论',
   version: '0.1.0',
+  coreVersion: '0.1.0',
+  productStages: ['GeoAgent Core', 'Education Edition', 'Enterprise Edition'],
   updatedAt: '2026-12-23',
   authors: ['王学恭', '郭涛', '白洁'],
   publisher: '中国农业科学技术出版社',

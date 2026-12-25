@@ -1,15 +1,23 @@
 ---
+import { siteMeta } from '../data/site';
+
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const t = (zh: string, english: string) => (en ? english : zh);
 const modules = [
-  ['data', '遥感/GIS 数据', 'Raster · Vector · Time', '输入层', '检查数据来源、坐标系、空间范围、分辨率和时间范围。数据先进入本地教学工作区，再由用户决定是否交给工具或模型。'],
-  ['desktop', '桌面端工作台', 'Map · Layers · Review', '可视化入口', '桌面端负责地图、图层、实验交互和结果审阅。它把任务计划、参数、输出和证据放在同一工作区中。'],
-  ['cli', '命令行工具', 'Batch · Replay · Export', '自动化入口', 'CLI 负责批量运行、实验复现和自动化。桌面端完成的实验可以导出为命令，CLI 的结果也可以回到桌面端审阅。'],
-  ['agent', '地理智能体编排', 'Plan · Call · Trace', '控制层', '智能体生成任务计划、选择工具并维护上下文，但关键参数和高风险操作保留人工确认点。'],
-  ['gis', '确定性 GIS 工具', 'CRS · Clip · Stats', '可信执行层', '投影、裁剪、统计、变化检测、分类和地图导出等操作由可检查的确定性工具完成。'],
-  ['model', '模型网关', 'Optional · Remote', '可选能力', '远程大模型用于理解、规划和多模态辅助。模型不是离线教学的前置条件，也不替代确定性 GIS 结果。'],
-  ['evidence', '证据与复现', 'Inputs · Outputs · CLI', '交付层', '保存输入、参数、工具调用、输出地图、指标、来源、人工决策和 CLI 命令，形成可审阅证据包。'],
+  ['desktop', '桌面端工作台', 'Map · Layers · Review', 'PRODUCT SURFACE', 'Windows 工作台负责地图、图层、智能体计划、人工审批、执行和结果审阅，不绕过运行时直接写受保护数据。'],
+  ['cli', 'geoagent CLI', 'Batch · Replay · Export', 'PRODUCT SURFACE', 'CLI 负责批量运行、实验复现、命令导出和自动化作业，与桌面端共用命令协议和实验格式。'],
+  ['web', 'GeoAgent Web', 'Org · Audit · Results', 'PRODUCT SURFACE', '企业版 Web 控制台聚焦组织、项目、任务、审计、资源和结果共享，不复制桌面端的完整 GIS 编辑能力。'],
+  ['service', 'geoagentd', 'Auth · Project · Task', 'SERVICE', '模块化后端负责认证、组织、项目、任务、权限、模型、审计和 API，首期不拆成复杂微服务。'],
+  ['worker', 'geoagent-worker', 'Long · GPU · Remote', 'SERVICE', 'Worker 执行长任务、遥感推理、GIS 计算和 GPU 作业，但不承担业务授权裁决。'],
+  ['contracts', 'Contracts + Domain', 'Schema · Objects · Errors', 'CORE', '稳定命令标识、JSON Schema、版本、错误码和 Project、Dataset、Experiment、Evidence 等领域对象。'],
+  ['runtime', 'Trusted Core + Runtime', 'Plan · State · JSONL', 'CORE', '可信核心负责策略和结果边界，运行时负责 JSONL 分发、超时、幂等、检查点和统一任务状态机。'],
+  ['stores', 'SQLite + Evidence', 'Local · Ledger · Artifacts', 'CORE', '本地记录项目、运行、工件和证据，保存输入、参数、版本、来源、输出摘要和人工决策。'],
+  ['gis', 'GIS / Remote Sensing', 'Raster · Vector · STAC', 'ADAPTER', '确定性 GIS 和遥感适配器负责投影、裁剪、栅格计算、统计、变化检测、模型推理和数据目录访问。'],
+  ['models', 'Model / Data Services', 'Optional · Remote', 'ADAPTER', '远程模型和外部数据源是显式可选适配器；没有网络或 API 密钥时，离线教学模板仍可运行。'],
+  ['connectors', 'MCP / Connectors', 'Boundary · Permission', 'ADAPTER', '后续通过适配器接入 MCP、模型服务和行业数据源，所有外部访问必须经过权限、范围和审计边界。'],
+  ['package', 'Experiment Package', 'CLI · HTML · Markdown', 'DELIVERY', '实验可以导出为 CLI 命令、实验包、HTML/Markdown 报告和地图、指标、日志等教学交付物。'],
+  ['evidence', 'Evidence + Replay', 'Review · Provenance · Re-run', 'DELIVERY', '结果必须能回到数据、模型、工具、参数、版本和证据引用，支持桌面端重新打开和相同输入复现。'],
 ] as const;
 ---
 
@@ -17,36 +25,38 @@ const modules = [
   <div class="container">
     <div class="architecture-lead">
       <div>
-        <span class="card-label">GEOAGENT STUDIO · ARCHITECTURE</span>
-        <h2>{t('两个入口，一条可审阅的地理智能链路', 'Two interfaces, one reviewable geospatial intelligence path')}</h2>
-        <p>{t('桌面端面向地图和审阅，CLI面向批量和复现；智能体负责计划与编排，确定性 GIS 工具负责执行，远程大模型保持可选。', 'The desktop handles maps and review, while the CLI handles batches and replay. Agents plan and coordinate, deterministic GIS tools execute, and remote models remain optional.')}</p>
+        <span class="card-label">GEOAGENT CORE v{siteMeta.coreVersion} · ARCHITECTURE</span>
+        <h2>{t('一套 Core，贯通桌面端、CLI 与企业服务', 'One Core across desktop, CLI and enterprise services')}</h2>
+        <p>{t('GeoAgent 先冻结领域对象、命令协议、任务状态机和证据格式，再把教育版与企业版的产品表面建立在同一条实验链路上。', 'GeoAgent freezes domain objects, the command protocol, task states and evidence format first, then builds Education and Enterprise surfaces on one experiment contract.')}</p>
       </div>
-      <div class="architecture-principles"><span>LOCAL FIRST</span><span>ONE COMMAND PROTOCOL</span><span>HUMAN REVIEW</span></div>
+      <div class="architecture-principles"><span>ONE CORE</span><span>LOCAL FIRST</span><span>HUMAN REVIEW</span></div>
     </div>
 
     <div class="architecture-workbench">
       <div class="architecture-canvas">
-        <div class="architecture-canvas-head"><b>GeoAgent Studio / SYSTEM MAP</b><span>v0.1.0 · planning baseline</span></div>
+        <div class="architecture-canvas-head"><b>GeoAgent Studio / CORE MAP</b><span>v{siteMeta.coreVersion} · contract baseline</span></div>
         <div class="architecture-diagram">
-          <div class="architecture-band"><small>01 · INPUT</small><button class="architecture-node" data-architecture-node="data"><b>遥感/GIS 数据</b><span>Raster · Vector · Time</span></button></div>
+          <div class="architecture-band architecture-band-wide"><small>01 · SURFACES</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="desktop"><b>桌面端工作台</b><span>Map · Layers · Review</span></button><button class="architecture-node" data-architecture-node="cli"><b>geoagent CLI</b><span>Batch · Replay · Export</span></button><button class="architecture-node" data-architecture-node="web"><b>GeoAgent Web</b><span>Org · Audit · Results</span></button></div></div>
           <div class="architecture-arrow">↓</div>
-          <div class="architecture-band architecture-band-wide"><small>02 · INTERFACES</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="desktop"><b>桌面端工作台</b><span>Map · Layers · Review</span></button><button class="architecture-node" data-architecture-node="cli"><b>CLI</b><span>Batch · Replay · Export</span></button></div></div>
+          <div class="architecture-band architecture-band-wide"><small>02 · SERVICES</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="service"><b>geoagentd</b><span>Auth · Project · Task</span></button><button class="architecture-node" data-architecture-node="worker"><b>geoagent-worker</b><span>Long · GPU · Remote</span></button></div></div>
           <div class="architecture-arrow">↓</div>
-          <div class="architecture-band architecture-band-wide"><small>03 · ORCHESTRATION</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="agent"><b>地理智能体</b><span>Plan · Call · Trace</span></button><button class="architecture-node" data-architecture-node="gis"><b>确定性 GIS 工具</b><span>CRS · Clip · Stats</span></button><button class="architecture-node" data-architecture-node="model"><b>模型网关</b><span>Optional · Remote</span></button></div></div>
+          <div class="architecture-band architecture-band-wide"><small>03 · CORE</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="contracts"><b>Contracts + Domain</b><span>Schema · Objects · Errors</span></button><button class="architecture-node" data-architecture-node="runtime"><b>Trusted Core + Runtime</b><span>Plan · State · JSONL</span></button><button class="architecture-node" data-architecture-node="stores"><b>SQLite + Evidence</b><span>Local · Ledger · Artifacts</span></button></div></div>
           <div class="architecture-arrow">↓</div>
-          <div class="architecture-band"><small>04 · DELIVERY</small><button class="architecture-node" data-architecture-node="evidence"><b>证据与复现</b><span>Inputs · Outputs · CLI</span></button></div>
+          <div class="architecture-band architecture-band-wide"><small>04 · ADAPTERS</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="gis"><b>GIS / Remote Sensing</b><span>Raster · Vector · STAC</span></button><button class="architecture-node" data-architecture-node="models"><b>Model / Data Services</b><span>Optional · Remote</span></button><button class="architecture-node" data-architecture-node="connectors"><b>MCP / Connectors</b><span>Boundary · Permission</span></button></div></div>
+          <div class="architecture-arrow">↓</div>
+          <div class="architecture-band architecture-band-wide"><small>05 · DELIVERY</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="package"><b>Experiment Package</b><span>CLI · HTML · Markdown</span></button><button class="architecture-node" data-architecture-node="evidence"><b>Evidence + Replay</b><span>Review · Provenance · Re-run</span></button></div></div>
         </div>
-        <p class="architecture-caption">{t('连线表示职责关系，不表示已经实现的内部代码调用。当前页面用于说明产品边界和教学设计。', 'Lines indicate responsibilities, not implemented internal calls. This page describes the planned product boundary and teaching design.')}</p>
+        <p class="architecture-caption">{t('连线表示产品边界和职责关系，不表示所有内部模块已经实现。企业版服务、Worker 和 Web 控制台是规划中的扩展面。', 'Lines show product boundaries and responsibilities, not implemented internal calls. Enterprise services, Worker and the Web console are planned extension surfaces.')}</p>
       </div>
       <aside class="architecture-detail" aria-live="polite">
-        {modules.map(([id, title, tech, label, detail], index) => <article data-architecture-detail={id} hidden={index !== 0}><span>{label} · {tech}</span><h3>{title}</h3><p>{t(detail, detail)}</p><strong>0{index + 1}</strong></article>)}
+        {modules.map(([id, title, tech, label, detail], index) => <article data-architecture-detail={id} hidden={index !== 0}><span>{label} · {tech}</span><h3>{title}</h3><p>{t(detail, detail)}</p><strong>{String(index + 1).padStart(2, '0')}</strong></article>)}
       </aside>
     </div>
 
     <div class="architecture-check-grid">
-      <article><span>01</span><h3>{t('运行边界', 'Runtime boundary')}</h3><p>{t('官网当前只介绍架构，不实现桌面端或 CLI。软件发布后，运行时、数据目录和远程模型配置应分别可见。', 'The website describes the architecture but does not implement the desktop or CLI. After release, runtime, data directories and remote-model settings should remain visible.')}</p></article>
-      <article><span>02</span><h3>{t('审阅边界', 'Review boundary')}</h3><p>{t('智能体可以提出计划，但用户应确认数据、工具、参数和结果；确定性工具输出优先于未经核验的自然语言解释。', 'Agents may propose plans, but users confirm data, tools, parameters and results. Deterministic tool output takes priority over unverified language explanations.')}</p></article>
-      <article><span>03</span><h3>{t('复现边界', 'Reproduction boundary')}</h3><p>{t('桌面端与 CLI 共用命令协议，实验应能导出输入、参数、版本、输出和命令，支持课堂复盘和批量重放。', 'The desktop and CLI share one command protocol. Experiments should export inputs, parameters, versions, outputs and commands for classroom review and replay.')}</p></article>
+      <article><span>01</span><h3>{t('领域边界', 'Domain boundary')}</h3><p>{t('Project、Dataset、Experiment、Plan、Run、Result 和 Evidence 是共同语言，桌面端、CLI 和服务端不各自维护一套业务对象。', 'Project, Dataset, Experiment, Plan, Run, Result and Evidence are the shared language; desktop, CLI and services do not maintain separate business objects.')}</p></article>
+      <article><span>02</span><h3>{t('授权边界', 'Authorization boundary')}</h3><p>{t('大模型负责理解和计划，确定性工具负责可验证计算；外部访问、文件写入和高风险结论都需要明确的权限与人工审阅。', 'Models understand and plan, while deterministic tools perform verifiable computation. External access, file writes and high-risk conclusions require explicit permission and review.')}</p></article>
+      <article><span>03</span><h3>{t('复现边界', 'Reproduction boundary')}</h3><p>{t('一次实验必须能导出输入、参数、版本、输出、日志和命令，重新打开后仍能检查来源并在相同输入下重放。', 'An experiment must export inputs, parameters, versions, outputs, logs and commands so it can be reopened, inspected and replayed with the same inputs.')}</p></article>
     </div>
   </div>
 </section>
