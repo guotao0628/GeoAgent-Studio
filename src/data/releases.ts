@@ -1,5 +1,5 @@
 export const releases = [
-  { version: '0.1.0', date: '2026-12-23', status: 'preview', title: 'GeoAgent Core 与官网基线', titleEn: 'GeoAgent Core and website baseline', notes: ['冻结 Project、Dataset、Experiment、Plan、Run、Result、Evidence 等核心对象及任务状态边界。', '明确桌面端、CLI、geoagentd、geoagent-worker 与 GeoAgent Web 的分层产品形态。', 'Windows x64 安装包与便携包进入发布准备，Linux 版本列入后续路线图。'] },
+  { version: 'Core 0.1.0', date: '2026-12-23', status: 'development', title: '研发基线与官网预览', titleEn: 'Development baseline and website preview', notes: ['设计 Project、Dataset、Experiment、Plan、Run、Result、Evidence 等核心对象及任务状态边界。', '明确桌面端、CLI、geoagentd、geoagent-worker 与 GeoAgent Web 的未来分层产品形态。', '书稿与软件均在开发中，当前没有正式安装包、便携包或 CLI 发布。'] },
 ];
 
 export const roadmap = [

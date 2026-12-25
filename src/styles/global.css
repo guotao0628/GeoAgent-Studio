@@ -173,6 +173,8 @@ button:disabled { cursor: not-allowed; opacity: .62; }
 .portal-announcement { position: relative; z-index: 25; display: flex; justify-content: center; align-items: center; gap: 9px; min-height: 34px; padding: 7px 16px; border-bottom: 1px solid rgba(170,198,237,.1); color: #a3f7df; background: rgba(5,13,25,.82); font-size: .76rem; letter-spacing: .02em; }
 .portal-announcement:hover { color: var(--mint); background: rgba(11,52,62,.9); }
 .portal-announcement + .portal-nav { top: 34px; }
+.development-status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 720px; margin: 22px 0 4px; padding: 10px 13px; border: 1px solid rgba(68,232,194,.28); border-radius: 9px; color: rgba(255,255,255,.74); background: rgba(5,13,25,.46); font-size: .78rem; line-height: 1.55; }
+.development-status strong { color: var(--mint); font-size: .7rem; letter-spacing: .1em; }
 .portal-nav-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
 .portal-nav-links { display: flex; align-items: center; gap: 25px; height: 100%; color: rgba(255,255,255,.72); font-size: .86rem; font-weight: 700; }
 .portal-nav-links > a { display: inline-flex; align-items: center; height: 100%; line-height: 1; }
@@ -235,8 +237,6 @@ button:disabled { cursor: not-allowed; opacity: .62; }
 .install-guide { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 22px 0 34px; }.install-guide figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #071523; }.install-guide img { display: block; width: 100%; }.install-guide figcaption { padding: 12px 15px 15px; color: var(--ink-soft); font-size: .82rem; line-height: 1.6; }
 .update-list { display: grid; gap: 0; border-left: 1px solid var(--line); }.update-list > div { position: relative; display: grid; grid-template-columns: 74px 1fr; gap: 5px 20px; padding: 0 0 32px 28px; }.update-list > div::before { position: absolute; top: 3px; left: -5px; width: 9px; height: 9px; border: 2px solid var(--mint); border-radius: 50%; background: var(--paper); content: ""; }.update-list span { color: #2e6b4f; font-size: .72rem; font-weight: 900; letter-spacing: .08em; }.update-list b { font-size: 1rem; }.update-list small { grid-column: 2; color: var(--ink-soft); font-size: .78rem; line-height: 1.55; }
 .portal-footer { padding: 42px 0 25px; color: rgba(255,255,255,.65); background: var(--deep); }.portal-footer-inner { display: grid; grid-template-columns: 1.3fr .8fr .8fr; gap: 35px; padding-bottom: 36px; }.portal-footer-inner > div { display: grid; align-content: start; gap: 5px; }.portal-footer p, .portal-footer span, .portal-footer a { font-size: .76rem; line-height: 1.7; }.portal-footer b { color: white; font-size: .82rem; }.portal-footer a:hover { color: var(--mint); }.portal-copyright { padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); font-size: .7rem; }
-.license-gate[hidden] { display: none; }.license-gate { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(3,15,24,.88); backdrop-filter: blur(18px); }.license-locked { overflow: hidden; }.license-gate-card { width: min(620px,100%); padding: 34px; border: 1px solid rgba(27,208,183,.35); border-radius: 22px; color: white; background: linear-gradient(145deg,#0d3449,#061826); box-shadow: 0 30px 100px rgba(0,0,0,.35); }.license-gate-card h1 { margin: 14px 0; font-size: clamp(2rem,5vw,3.3rem); line-height: 1; letter-spacing: -.055em; }.license-gate-card p { color: rgba(255,255,255,.7); line-height: 1.75; }.license-gate-summary { display: flex; flex-wrap: wrap; gap: 7px; margin: 22px 0; }.license-gate-summary span { padding: 7px 9px; border: 1px solid rgba(255,255,255,.14); border-radius: 7px; color: rgba(255,255,255,.75); background: rgba(255,255,255,.05); font-size: .72rem; }.license-check { display: flex; gap: 10px; align-items: flex-start; color: rgba(255,255,255,.88); font-size: .84rem; line-height: 1.5; }.license-check input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--mint); }.license-gate-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 17px; margin-top: 24px; }.license-gate-actions button:disabled { cursor: not-allowed; opacity: .38; transform: none; }.license-gate-actions a { color: var(--mint); font-size: .8rem; font-weight: 800; }
-
 .portal-nav-solid { position: fixed; background: rgba(7,26,43,.94); }
 .portal-nav-links .list-active { color: var(--mint); }
 .inner-hero { padding: 166px 0 72px; color: white; background: radial-gradient(circle at 80% 20%, rgba(22,184,196,.18), transparent 30%), linear-gradient(135deg,#071a2b,#0b3546); }
@@ -454,7 +454,6 @@ body, .portal-page { background: var(--paper); }
   .portal-footer-inner { grid-template-columns: 1fr; gap: 24px; }
   .brand-showcase, .install-guide, .vector-kit { grid-template-columns: 1fr; }
   .brand-showcase-art { max-width: 520px; }
-  .license-gate-card { padding: 25px; }
   .nav-links { display: none; }
   .nav-actions { margin-left: auto; }
   .hero { padding: 125px 0 62px; }

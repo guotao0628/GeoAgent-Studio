@@ -1,11 +1,11 @@
 export const portalFeatures = [
-  ['遥感与 GIS 数据', 'Raster/vector layers, CRS checks, temporal comparison and map-first review.'],
-  ['确定性工具调用', 'Projection, clipping, statistics, change detection and export stay in inspectable tools.'],
-  ['地理智能体工作流', 'Clarify the task, draft a plan, request approval, run, inspect and replay.'],
-  ['大模型可选接入', 'Remote models support understanding and planning; offline teaching templates work without an API key.'],
-  ['桌面端与 CLI', 'One command protocol connects visual review, batch execution and reproducible experiments.'],
-  ['证据链与审阅', 'Keep inputs, parameters, tool calls, outputs, provenance and human decisions together.'],
-  ['教育版与企业版', 'The same Core and experiment format scale from local teaching to team and private deployment.'],
+  ['遥感与 GIS 数据规划', 'Raster/vector layers, CRS checks, temporal comparison and map-first review are part of the design target.'],
+  ['确定性工具规划', 'Projection, clipping, statistics, change detection and export are planned as inspectable tools.'],
+  ['地理智能体工作流设计', 'Clarify the task, draft a plan, request approval, run, inspect and replay.'],
+  ['大模型可选接入设计', 'Remote models are an optional design boundary; no live provider is promised before implementation.'],
+  ['桌面端与 CLI 规划', 'One command protocol is designed to connect visual review, batch execution and reproducible experiments.'],
+  ['证据链与审阅设计', 'Inputs, parameters, tool calls, outputs, provenance and human decisions will remain linked.'],
+  ['教育版与企业版路线', 'The same Core and experiment format are planned to scale from local teaching to team and private deployment.'],
 ] as const;
 
 export const productSurfaces = [
@@ -31,6 +31,7 @@ export const priorityTracks = [
 export const coreObjects = ['Project', 'Dataset', 'AOI', 'Experiment', 'Agent', 'Plan', 'Step', 'Run', 'Result', 'Evidence', 'Tool', 'Model', 'Worker'] as const;
 
 export const portalFaq = [
+  ['软件现在是否已经可以下载和使用？', '还没有。GeoAgent Studio 仍在开发中，当前官网只提供产品设计、研发路线和未来发行说明。'],
   ['官网现在是否已经实现桌面端和 CLI？', '没有。本仓库当前只维护官网内容、产品说明、文档、版本路线和后续下载入口。'],
   ['软件是否必须连接远程大模型？', '不必须。离线教学模板和确定性 GIS 工具是基础能力，远程大模型属于显式可选接入。'],
   ['教育版与企业版是两套软件吗？', '不是。两者共享 GeoAgent Core、项目格式、实验格式和命令协议；企业版增加服务端、协作、权限、审计和 Worker 能力。'],

@@ -1,6 +1,6 @@
 # GeoAgent Studio 官网
 
-《地理时空大模型导论》与 GeoAgent Studio 的中英文配套官方网站，集中提供图书介绍、章节目录、软件能力说明、教学资源、版本路线、下载信息与许可声明。
+《地理时空大模型导论》与 GeoAgent Studio 的中英文研发预告官网，集中提供图书介绍、章节目录、软件设计、研发路线、未来资源、发行状态与许可声明。
 
 **[访问正式官网](https://guotao0628.github.io/GeoAgent-Studio/)** · **[English](https://guotao0628.github.io/GeoAgent-Studio/en/)** · **[问题反馈](https://github.com/guotao0628/GeoAgent-Studio/issues)**
 
@@ -17,6 +17,8 @@
 3. **持续迭代**：发布版本记录、教学资源、下载状态、许可协议与后续路线图。
 
 > 本仓库只包含官网源码与公开内容，不包含 GeoAgent Studio 桌面端或 CLI 的实现代码。软件安装包、实验数据、完整书稿及内部审阅材料不随静态官网自动发布。
+
+> 当前状态：书稿编写中，软件开发中，尚无正式安装包、便携包或 CLI 发布。
 
 ## 关于本书
 
@@ -61,7 +63,7 @@
 - **企业版服务面**：通过 geoagentd、geoagent-worker 和 GeoAgent Web 扩展协作、权限、审计、长任务和私有化部署；
 - **证据链与审阅**：关联输入、参数、工具调用、输出、来源和人工决策。
 
-首发目标平台为 **Windows x64**，计划提供安装包与便携包；Linux 版本列入后续路线图。具体可用状态以官网下载中心和版本记录为准。
+未来首发目标平台为 **Windows x64**，计划提供安装包与便携包；Linux 版本列入后续路线图。当前没有可用下载包，具体发行状态以官网发行状态页为准。
 
 ## 技术栈
 
@@ -139,7 +141,7 @@ SITE_ORIGIN=https://guotao0628.github.io
 
 ## 维护与联系
 
-- **官网当前版本**：0.1.0（Preview）
+- **官网当前状态**：开发预览（Development Preview）
 - **维护者**：郭涛
 - **联系邮箱**：guotao3s@163.com
 - **问题反馈**：[GitHub Issues](https://github.com/guotao0628/GeoAgent-Studio/issues)
