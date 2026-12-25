@@ -1,11 +1,31 @@
 export const portalFeatures = [
-  ['遥感与 GIS 融合', 'Connect imagery, layers and spatiotemporal information in a map-first product experience.'],
-  ['地理智能体辅助分析', 'Use geographic agents to help understand questions, organize analysis and communicate findings.'],
-  ['可审阅的分析结果', 'Present maps, charts and reports so users can inspect conclusions and supporting context.'],
-  ['大模型探索', 'Explore multimodal models for geospatial understanding, retrieval and report generation.'],
-  ['Windows 工作台规划', 'Plan a focused workbench for remote sensing, GIS research and geographic-agent experiences.'],
-  ['教学与研究场景', 'Support classroom demonstrations, textbook practice and reproducible research communication.'],
-  ['行业应用方向', 'Prepare product directions for teams and organizations without publishing internal implementation plans.'],
+  ['地理智能工作台', 'A geospatial intelligence workspace for remote sensing and GIS.'],
+  ['从地理问题出发', 'Turn geospatial questions into an understandable product experience.'],
+  ['遥感与 GIS 融合', 'Connect imagery, layers and spatiotemporal information in a map-first experience.'],
+  ['大模型与地理智能体', 'Explore models and geographic agents for questions, analysis and communication.'],
+  ['可理解、可审阅的成果', 'Present maps, charts and reports so users can inspect findings and context.'],
+  ['教学与科研连接', 'Connect textbook learning, classroom practice and geospatial research.'],
+  ['行业应用方向', 'Prepare public product directions for teams and organizations without exposing internal plans.'],
+] as const;
+
+export const productGoals = [
+  ['POSITION', '地理智能工作台', '以遥感、GIS、大模型和地理智能体为产品基础，服务真实的地理问题。'],
+  ['GOAL', '降低使用门槛', '让教师、学生、研究人员和专业分析人员更容易使用地理空间 AI。'],
+  ['PRINCIPLE', '保留专业判断', 'AI 用于辅助理解、分析和表达，关键结论仍由用户审阅与确认。'],
+] as const;
+
+export const productValues = [
+  ['降低门槛', '让地理专业人员更自然地使用大模型和地理智能体。'],
+  ['保留语境', '围绕地图、空间范围、时间变化和地理资料展开，而不是通用聊天。'],
+  ['提升效率', '减少资料整理、问题拆解和成果表达中的重复工作。'],
+  ['方便审阅', '通过地图、图表和报告帮助用户检查和沟通分析发现。'],
+  ['连接学习与实践', '把书稿知识、教学实验和未来产品体验连接起来。'],
+] as const;
+
+export const applicationScenarios = [
+  ['TEACHING', '教学与学习', '服务地理、GIS 和遥感课程，支持随书实践、课堂演示和概念学习。'],
+  ['RESEARCH', '科研与专业分析', '面向遥感研究、GIS 分析、资料整理、研究假设探索和成果表达。'],
+  ['INDUSTRY', '行业应用', '面向自然资源、农业生态、城市规划和灾害响应等未来场景进行产品规划。'],
 ] as const;
 
 export const productSurfaces = [
@@ -29,6 +49,8 @@ export const priorityTracks = [
 ] as const;
 
 export const portalFaq = [
+  ['GeoAgent Studio 的产品定位是什么？', 'GeoAgent Studio 是面向遥感与 GIS 场景的地理智能工作台，融合地理数据、大模型与地理智能体，帮助用户从地理问题出发形成可理解、可审阅的分析成果。'],
+  ['产品主要服务哪些人？', '当前重点面向教师、学生、研究人员和地理空间专业分析人员；行业组织属于后续应用方向。'],
   ['软件现在是否已经可以下载和使用？', '还没有。GeoAgent Studio 仍在开发中，当前官网只提供产品宣传、概念方案、书稿介绍和未来发行说明。'],
   ['官网会公开软件底层实现吗？', '不会。官网只展示产品价值、应用场景和经过批准的公开信息；底层架构、接口、内部协议和实现细节属于商业机密。'],
   ['GeoAgent Studio 面向哪些方向？', '面向遥感、GIS、地理时空大模型和地理智能体相关的教学、研究与行业应用场景。'],
@@ -39,7 +61,7 @@ export const portalFaq = [
 
 export const portalSearchItems = [
   ['book', '地理时空大模型导论', '教材', '内容简介、四个部分、21章目录、作者和出版计划。', '/book/'],
-  ['product', 'GeoAgent Studio 产品', '产品', '遥感 GIS、地理智能体、大模型探索和产品场景。', '/features/'],
+  ['product', 'GeoAgent Studio 产品定位', '产品', '地理智能工作台、产品目标、价值和应用场景。', '/software/'],
   ['architecture', 'GeoAgent Studio 产品蓝图', '产品', '工作台、遥感与 GIS、智能体、结果审阅和应用场景。', '/architecture/'],
   ['workflow', '地理问题分析路径', '实践', '从地理问题、数据理解到结果审阅与成果表达的公开产品体验。', '/workflow/'],
   ['resources', '遥感、GIS 与大模型资源', '资源', '章节导读、实验规划、参考论文和勘误。', '/resources/'],

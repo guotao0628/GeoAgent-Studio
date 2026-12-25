@@ -4,7 +4,7 @@ import { siteMeta } from '../../data/site';
 import { bookIntroduction, bookParts, chapterCount } from '../../data/book';
 import { releases, roadmap } from '../../data/releases';
 import { references, resourceItems, resourceLinks } from '../../data/resources';
-import { portalFaq, portalFeatures, portalSearchItems, priorityTracks, productSurfaces, runtimeModes } from '../../data/portal';
+import { applicationScenarios, portalFaq, portalFeatures, portalSearchItems, priorityTracks, productGoals, productSurfaces, productValues } from '../../data/portal';
 import ArchitectureMap from '../../components/ArchitectureMap.astro';
 import { conceptScreens } from '../../data/screens';
 
@@ -15,7 +15,7 @@ const siteBase = import.meta.env.BASE_URL;
 const portalHref = (path: string) => `${siteBase}${path.replace(/^\/+/, '')}`;
 const meta = {
   book: ['本书', '01 · THE BOOK', '《地理时空大模型导论》的内容简介、部分结构和完整章节目录。'],
-  software: ['软件设计', '02 · GEOAGENT STUDIO', 'GeoAgent Studio 的产品定位、公开能力方向、概念界面和未来发行形态。'],
+  software: ['产品定位', '02 · GEOAGENT STUDIO', 'GeoAgent Studio 的产品定位、目标、远景、价值、应用场景和未来发行形态。'],
   downloads: ['发行状态', '03 · RELEASE STATUS', 'GeoAgent Studio 尚未发布安装包、便携包或 CLI，记录未来发行条件。'],
   docs: ['产品说明', '04 · PRODUCT NOTES', '书稿与软件均在开发中，本页说明公开产品场景和未来使用方向。'],
   updates: ['公开路线', '05 · PUBLIC ROADMAP', '产品宣传、书稿编写、概念方案和未来公开发行路线。'],
@@ -42,7 +42,7 @@ const meta = {
     <div class="content-wide"><h2>教材定位</h2><p>第四部分有意弱化泛化应用，重点回到本科教学、遥感/GIS实验、可信地理智能和未来方向。官网将持续补充章节导读、实验任务、参考论文和勘误信息。</p></div>
   </div></section>}
 
-  {section === 'software' && <section class="inner-content"><div class="container"><figure class="concept-ui"><img src={`${siteBase}images/geoagent-studio-concept.png`} alt="GeoAgent Studio 遥感 GIS 桌面端概念界面" /><figcaption>概念方案图：软件仍在开发中，当前没有实机截图、安装包或可用 CLI。</figcaption></figure><div class="content-wide"><span class="card-label">PRODUCT · PUBLIC PREVIEW</span><h2>面向地理智能的产品体验</h2><p>GeoAgent Studio 聚焦遥感、GIS、大模型与地理智能体的结合，面向教学、研究和未来行业应用。官网只展示经过批准的产品价值与场景，底层实现细节作为商业机密保留。</p></div><div class="content-grid product-surface-grid">{productSurfaces.map(([label, title, detail]) => <article class="content-card"><span class="card-label">{label}</span><h3>{title}</h3><p>{detail}</p></article>)}</div><div class="content-wide"><h2>三类公开使用场景</h2><div class="content-grid runtime-mode-grid">{runtimeModes.map(([title, detail]) => <article class="content-card"><span class="card-label">SCENARIO</span><h3>{title}</h3><p>{detail}</p></article>)}</div></div><div class="content-wide"><h2>当前发布状态</h2><p>GeoAgent Studio 仍在开发中，尚未提供正式安装包、便携包或 CLI。Windows x64 是未来首发目标，Linux 属于后续规划；具体底层方案和内部开发信息不在官网公开。</p></div></div></section>}
+  {section === 'software' && <section class="inner-content"><div class="container"><figure class="concept-ui"><img src={`${siteBase}images/geoagent-studio-concept.png`} alt="GeoAgent Studio 遥感 GIS 桌面端概念界面" /><figcaption>概念方案图：软件仍在开发中，当前没有实机截图、安装包或可用 CLI。</figcaption></figure><div class="content-wide"><span class="card-label">PRODUCT POSITIONING · 产品定位</span><h2>面向遥感与 GIS 场景的地理智能工作台</h2><p>GeoAgent Studio 融合地理数据、大模型和地理智能体，帮助用户从地理问题出发，形成可理解、可审阅的分析成果。当前重点面向教学、科研和专业分析，行业组织属于后续应用方向。</p></div><div class="content-wide"><h2>产品目标</h2><div class="content-grid">{productGoals.map(([label, title, detail]) => <article class="content-card"><span class="card-label">{label}</span><h3>{title}</h3><p>{detail}</p></article>)}</div></div><div class="content-wide"><h2>产品价值</h2><div class="content-grid">{productValues.map(([title, detail]) => <article class="content-card"><span class="card-label">VALUE</span><h3>{title}</h3><p>{detail}</p></article>)}</div></div><div class="content-wide"><h2>产品体验</h2><div class="content-grid product-surface-grid">{productSurfaces.map(([label, title, detail]) => <article class="content-card"><span class="card-label">{label}</span><h3>{title}</h3><p>{detail}</p></article>)}</div></div><div class="content-wide"><h2>应用场景</h2><div class="content-grid">{applicationScenarios.map(([label, title, detail]) => <article class="content-card"><span class="card-label">{label}</span><h3>{title}</h3><p>{detail}</p></article>)}</div></div><div class="content-wide"><h2>产品远景</h2><p>让每一个重要的地理问题，都能借助数据、地图、模型和智能体得到更快速、更清晰、更值得审阅的分析支持。</p></div><div class="content-wide"><h2>当前发布状态</h2><p>GeoAgent Studio 仍在开发中，尚未提供正式安装包、便携包或 CLI。Windows x64 是未来首发目标，Linux 属于后续规划；具体底层方案和内部开发信息不在官网公开。</p></div></div></section>}
 
   {section === 'downloads' && <section class="inner-content"><div class="container"><div class="content-wide"><h2>尚未发布 · Windows x64</h2><p>GeoAgent Studio 仍在开发中，当前不提供安装包、便携包、CLI、下载地址或 SHA-256 校验值。以下内容只记录未来发行形态。</p><div class="download-row"><div><b>GeoAgent Studio Installer</b><span>未来 Windows x64 · 标准安装包</span></div><span class="status-pill planned">尚未发布</span><span>待定</span><button class="button button-primary" disabled>暂不可用</button></div><div class="download-row"><div><b>GeoAgent Studio Portable</b><span>未来 Windows x64 · 便携包</span></div><span class="status-pill planned">尚未发布</span><span>待定</span><button class="button button-primary" disabled>暂不可用</button></div><div class="download-row"><div><b>GeoAgent CLI</b><span>未来批量实验与自动化工具</span></div><span class="status-pill planned">尚未发布</span><span>未来产品形态</span><button class="button button-primary" disabled>暂不可用</button></div></div><div class="content-wide"><h2>Linux</h2><p>Linux 版本属于后续规划，当前不提供下载链接。</p></div></div></section>}
 

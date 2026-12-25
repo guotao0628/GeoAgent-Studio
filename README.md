@@ -52,13 +52,15 @@ GeoAgent Studio 产品与《地理时空大模型导论》配套书稿的中英�
 
 ## GeoAgent Studio 能力方向
 
-官网所介绍的配套软件围绕以下公开产品方向进行规划：
+官网所介绍的配套软件定位为面向遥感与 GIS 场景的地理智能工作台，围绕以下公开产品方向进行规划：
 
 - **遥感与 GIS 融合**：围绕影像、图层和时空信息组织地图优先的产品体验；
 - **地理智能体辅助分析**：帮助用户理解地理问题、整理分析思路并表达发现；
 - **大模型探索**：探索多模态模型在地理理解、检索和报告生成中的应用；
 - **结果审阅**：通过地图、图表和报告帮助用户复核结论与沟通成果；
 - **教学与研究场景**：服务课程实践、随书实验、研究汇报和未来行业应用。
+
+产品远景是让重要的地理问题都能借助数据、地图、模型和智能体得到更快速、更清晰、更值得审阅的分析支持。当前重点面向教学、科研和专业分析，行业组织属于后续应用方向。
 
 未来首发目标平台为 **Windows x64**，计划提供安装包与便携包；Linux 版本列入后续路线图。当前没有可用下载包，具体发行状态以官网发行状态页为准。
 
@@ -135,7 +137,7 @@ SITE_ORIGIN=https://guotao0628.github.io
 
 ### 版本上传规约
 
-当前官网版本为 **0.1.1**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致；GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
+当前官网版本为 **0.1.2**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致；GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
 
 ## 公开边界与许可
 
