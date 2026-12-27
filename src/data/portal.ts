@@ -2,12 +2,12 @@
 export function productCopy(en: boolean) {
   const t = (zh: string, english: string) => en ? english : zh;
   const capabilities = [
-    ['grid', t('地理空间工作台', 'Geospatial workspace'), t('在同一幅地图上组织项目、影像、矢量图层和分析任务。', 'Organize projects, imagery, vector layers and tasks around a map.')],
+    ['grid', t('地图与图层管理', 'Maps and layers'), t('在地图上叠加影像和矢量图层，查询要素，圈定研究区。', 'Overlay imagery and vector layers, inspect features and mark the study area.')],
     ['satellite', t('遥感影像分析', 'Remote sensing'), t('查看影像信息，探索植被指数（NDVI）和多期变化。', 'Inspect imagery and explore vegetation indices (NDVI) and change over time.')],
     ['layers', t('GIS 空间分析', 'GIS analysis'), t('结合地块边界和坐标范围，查询特定区域的地理要素。', 'Examine features within an area using boundaries and spatial queries.')],
-    ['question', t('地理智能体', 'Geographic agents'), t('用自然语言说明研究目标，审阅智能体建议的分析步骤。', 'Describe your goal in plain language and review the steps an agent proposes.')],
-    ['spark', t('大模型辅助分析', 'Model assistance'), t('借助大模型梳理地理信息，对照影像核实解读内容。', 'Use foundation models to organize observations and check interpretations against the imagery.')],
-    ['review', t('实验复现与结果审阅', 'Review and replication'), t('对照数据来源、分析条件与结果，复算并检查差异。', 'Compare sources, conditions and results. Repeat the analysis to investigate differences.')],
+    ['question', t('地理智能体', 'Geographic agents'), t('带着选定的图层、区域和时段提问，审阅智能体建议的步骤。', 'Ask a question about selected layers, an area and a time period. Review the steps the agent suggests.')],
+    ['spark', t('大模型辅助分析', 'Model assistance'), t('查看所选模型的可用状态，结合地图和观测资料核验模型解读。', 'Check the availability of the selected model and compare its interpretation with maps and observations.')],
+    ['review', t('任务回放与结果复核', 'Replay and review'), t('回放一次分析，按步骤查看依据，返回来源图层核对结果。', 'Replay an analysis, examine the evidence at each step and return to the source layers to verify the findings.')],
   ] as const;
   const strengths = [
     [t('地图优先', 'Map first'), t('把问题放回具体的位置、范围与时间。', 'Keep location, extent and time in view.')],
@@ -16,12 +16,12 @@ export function productCopy(en: boolean) {
     [t('结果可信', 'Traceable findings'), t('让每个判断都能追溯到数据与计算依据。', 'Trace each finding back to data and calculations.')],
   ] as const;
   const workflow = [
-    ['question', t('提出地理问题', 'Ask a question'), t('描述想了解的现象，明确研究区域和时间段。', 'Describe the phenomenon, study area and time period.')],
-    ['layers', t('选择地理数据', 'Select data'), t('选择已获授权的影像和图层，确认日期、覆盖范围与数据质量。', 'Check dates, coverage, quality and permission to use the imagery and layers.')],
-    ['spark', t('智能辅助分析', 'Plan with AI'), t('参考智能体建议，比较不同的分析思路。', 'Explore the approach suggested by the agent and consider alternatives.')],
-    ['review', t('人工审阅确认', 'Review the plan'), t('检查数据选择和关键条件，按需调整，确认后再执行。', 'Inspect data choices and conditions, make adjustments and approve the plan before execution.')],
-    ['grid', t('查看地图与结果', 'Inspect results'), t('在地图上找到变化位置，区分观测数据、计算结果与模型解读。', 'Locate changes on the map and distinguish observations and calculations from model interpretations.')],
-    ['time', t('复核与分享成果', 'Verify and share'), t('保留分析依据，尝试复现结果。分享前核对使用权限。', 'Preserve the evidence and repeat the analysis. Check permissions before sharing.')],
+    ['question', t('提出地理问题', 'Ask a question'), t('例如，过去两年，这段河岸的哪些位置发生了变化？在地图上圈出要比较的河段。', 'Where has this riverbank changed over the last two years? Mark the stretch of river to compare on the map.')],
+    ['layers', t('核对图层与时段', 'Check layers and dates'), t('选择有权使用的影像，核对日期和覆盖范围。向智能体提问前，预览本次引用的图层、选区和时段。', 'Choose imagery you have permission to use. Check its dates and coverage, then preview the layers, area and dates included with your question.')],
+    ['spark', t('预览分析计划', 'Preview the plan'), t('查看智能体建议的步骤，判断影像是否可比，补充水位或季节等限制条件。', 'Inspect the steps suggested by the agent. Consider whether the images are comparable and account for water levels or seasonal effects.')],
+    ['review', t('审阅并确认', 'Review and approve'), t('对照前后两版计划，检查调整了哪些数据和步骤。确认无误后再批准执行。', 'Compare revisions to see which inputs and steps changed. Approve the plan when the changes look right.')],
+    ['grid', t('分步执行分析', 'Run step by step'), t('逐步检查分析结果，判断变化位置与影像中的岸线是否吻合。', 'Inspect intermediate results and compare the locations of detected changes with the shoreline in the imagery.')],
+    ['time', t('回放与复核', 'Replay and verify'), t('回放任务，从有疑问的步骤返回来源图层，核对原始观测并标记仍需验证的判断。', 'Replay the run and return from a step in question to its source layer. Check the observations and flag findings that still need verification.')],
   ] as const;
   const scenarios = [
     ['sensing', t('遥感影像分析', 'Satellite imagery'), t('辨认河口湿地的变化', 'Read changes in an estuary'), t('比较多期影像，观察潮滩和植被分布。', 'Compare imagery across dates to examine tidal flats and vegetation.'), t('拍摄时的潮位是否影响了水陆边界？', 'Could differences in tide level explain the shoreline shift?')],
@@ -42,7 +42,7 @@ export function productCopy(en: boolean) {
     [t('现在可以下载吗？', 'Can I download it today?'), t('软件仍在开发，当前展示概念界面。Windows x64 是计划首发平台，安装包、便携包和 CLI 暂未发行。Linux 支持仍在规划中。', 'The software is in development. Windows x64 is the first target. No installer, portable package or CLI has been released. Linux support is planned.')],
     [t('能否离线使用？', 'Will offline use be possible?'), t('产品设计优先考虑本地数据和离线工作。具体支持范围以正式版本为准。', 'The design prioritizes local data and offline work. The exact scope will be confirmed at release.')],
     [t('模型可以代替人工审阅吗？', 'Can a model approve the results for me?'), t('智能体可以提出分析建议。数据选取、重要条件与最终结论需要使用者核验。', 'An agent can suggest steps. Users need to check the data, assumptions and final conclusions.')],
-    [t('如何复核分析？', 'How can I check an analysis?'), t('从原始数据和时间范围开始，核对关键设置，再对照地图与计算结果。复算时也要留意输入数据是否发生变化。', 'Check source data, dates and settings against the map and calculations. When repeating the analysis, check if the inputs have changed.')],
+    [t('任务回放和实验复现有什么区别？', 'How does replay differ from repeating an experiment?'), t('回放用来查看一次分析中发生了什么，定位当时使用的数据和步骤。复现需要重新运行分析，比较输入条件和结果。两项能力都还在验证中。', 'Replay shows which data and steps were used in a past run. Repeating an experiment means running it again and comparing the inputs and findings. Both features are being tested.')],
     [t('如何关注公开进展？', 'How can I follow progress?'), t('查看公开路线或订阅官网更新。软件发行和图书出版将分别公告。', 'Visit the roadmap or subscribe to website updates. Software and book announcements will be made separately.')],
   ] as const;
   return { capabilities, strengths, workflow, scenarios, trust, faq };

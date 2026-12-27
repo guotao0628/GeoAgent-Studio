@@ -14,7 +14,7 @@ GeoAgent Studio 是面向遥感与 GIS 的地理智能工作台，正在开发�
 
 ## 配套书稿
 
-《地理时空大模型导论》正在编写。更多信息将在正式出版后公布。
+《地理时空大模型导论》正在编写，尚未出版。可在[配套书稿页](https://guotao0628.github.io/GeoAgent-Studio/book/)查看简介、署名与分篇目录。
 
 ## 本地开发
 
@@ -82,7 +82,7 @@ SITE_ORIGIN=https://guotao0628.github.io
 
 ### 版本上传规约
 
-当前官网版本为 **0.3.1**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致；GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
+当前官网版本为 **0.4.0**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致。GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
 
 ## 公开边界与许可
 

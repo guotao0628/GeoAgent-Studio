@@ -8,6 +8,7 @@ const { en, active = '' } = Astro.props;
 const root = import.meta.env.BASE_URL;
 const base = en ? root + 'en/' : root;
 const target = (en ? root : root + 'en/') + (active ? active + '/' : '');
+const switchLabel = en ? 'Switch to Chinese' : '切换到英文';
 const current = active === 'downloads' ? 'download' : active;
 const groups = [
   { key: 'product', name: en ? 'Product' : '产品', links: [
@@ -63,7 +64,7 @@ const groups = [
       ))}
     </nav>
     <div class="portal-nav-actions">
-      <a class="lang-link" href={target} hreflang={en ? 'zh-CN' : 'en'}><Icon name="globe" size={17} />{en ? '中文' : 'EN'}</a>
+      <a class="lang-link" href={target} hreflang={en ? 'zh-CN' : 'en'} title={switchLabel} aria-label={switchLabel}><Icon name="globe" size={17} />{en ? 'ZH' : 'EN'}</a>
       <button class="portal-nav-menu" type="button" aria-label={en ? 'Menu' : '菜单'} aria-controls="portal-navigation" aria-expanded="false"><span aria-hidden="true">☰</span></button>
     </div>
   </div>

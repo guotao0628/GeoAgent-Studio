@@ -13,27 +13,68 @@ const site = JSON.parse(read('api/site.json'));
 const version = site.version;
 const release = JSON.parse(read('api/release.json'));
 const byline = JSON.parse(read('../src/data/book-byline.json'));
+const outline = JSON.parse(read('../src/data/book-outline.json'));
 assert.equal(byline.length, 6);
-assert.equal(new Set(byline).size, byline.length);
-const bylineElement = /<span class="byline-names" lang="zh-CN"[^>]*>([^<]+)<\/span>/;
-const bookPages = new Set(['book/index.html', 'en/book/index.html']);
-for (const path of bookPages) {
-  const main = read(path).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
-  assert.equal(main?.match(bylineElement)?.[1], byline.join(path.startsWith('en/') ? ', ' : '、'), path);
+assert.equal(outline.length, 4);
+const headings = [];
+for (const { chapters, ...part } of outline) {
+  assert.equal(chapters.length, 4);
+  headings.push(part, ...chapters);
 }
+const bookText = [...byline, ...headings];
+for (const item of bookText) {
+  assert.deepEqual(Object.keys(item).sort(), ['en', 'zh']);
+  assert.ok(item.zh.trim() && item.en.trim());
+  assert.match(item.zh, /\p{Script=Han}/u);
+  assert.doesNotMatch(item.en, /\p{Script=Han}/u);
+}
+const localized = (items, lang) => items.map(item => item[lang]);
+const limited = bookText.flatMap(({ zh, en }) => [zh, en]);
+assert.equal(new Set(limited).size, limited.length);
+const normalizeSpaces = text => text.replace(/&nbsp;|&#160;|&#xa0;|\u00a0/gi, ' ');
+const bylineElement = /<span class="byline-names" lang="(zh-CN|en)"[^>]*>([^<]+)<\/span>/;
+const titleElement = /<span class="outline-title"[^>]*>([^<]+)<\/span>/g;
+const chapterNumber = /<span class="chapter-number"[^>]*>([^<]+)<\/span>/g;
+const bookPages = new Set(['book/index.html', 'en/book/index.html']);
+function checkBookPage(html, path) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  const en = path.startsWith('en/');
+  const lang = en ? 'en' : 'zh';
+  const credit = main?.match(bylineElement);
+  assert.equal(credit?.[1], en ? 'en' : 'zh-CN', path);
+  assert.equal(credit[2], localized(byline, lang).join(en ? ', ' : '、'), path);
+  const groups = [...main.matchAll(/<section class="outline-part"[^>]*>([\s\S]*?)<\/section>/g)];
+  assert.equal(groups.length, outline.length, path);
+  for (const [index, group] of groups.entries()) {
+    const part = outline[index];
+    const titles = [...group[1].matchAll(titleElement)].map(match => match[1]);
+    assert.deepEqual(titles, localized([part, ...part.chapters], lang), path);
+    const numbers = [...group[1].matchAll(chapterNumber)].map(match => match[1]);
+    const start = index * 4 + 1;
+    assert.deepEqual(numbers, part.chapters.map((_, i) => en ? 'Chapter ' + (start + i) : '第 ' + (start + i) + ' 章'), path);
+    assert.equal(group[1].match(/<li\b/g)?.length, 4, path);
+    assert.doesNotMatch(group[1], /<(?:a|p|details|h[4-6]|ul|img)\b/i, path);
+  }
+  // Exclude only the verified credits, headings and numbers from the privacy scan.
+  return html.replace(main, main.replace(bylineElement, '').replace(/<section class="outline-part"[^>]*>[\s\S]*?<\/section>/g,
+    group => group.replace(titleElement, '').replace(chapterNumber, '')));
+}
+const bookRemainders = new Map([...bookPages].map(path => [path, checkBookPage(normalizeSpaces(read(path)), path)]));
 for (const path of files) {
   if (!/\.(html|js|json|xml|svg|txt|css)$/i.test(path)) continue;
-  const text = bookPages.has(path) ? read(path).replace(bylineElement, '') : read(path);
-  assert.ok(!byline.some(name => text.includes(name)), 'Unexpected book credit in ' + path);
+  const text = read(path);
+  if (path.startsWith('en/')) assert.ok(!/\p{Script=Han}/u.test(text), 'Chinese in English output: ' + path);
+  const rest = bookRemainders.get(path) ?? normalizeSpaces(text);
+  assert.ok(!limited.some(value => rest.includes(value)), 'Unexpected book details in ' + path);
 }
 if (site.bookStatus === 'writing') {
-  // Do not copy private names, dates or headings into these tests.
+  // Never embed unpublished text in the checks.
   const bookAsset = /(?:book[-_]?cover|manuscript|chapter[-_]?\d|\.epub$|\.docx?$|\.pdf$)/i;
-  const restricted = /bookParts|chapterCount|bookSubmission|bookPublication|bookIntroduction|toc-part|geoagent-book-cover|章节目录|书稿目录|随书实验|作者[：:]|出版社[：:]|图书目录|书稿正文下载|出版社信息|计划提交|计划出版|暂定封面|预计出版|\d+\s*(?:万字|页|章|chapters\b|pages\b)|第[一二三四五六七八九十\d]+章|20\d\d年\d+月|(?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d|table of contents|provisional cover|["']@type["']\s*:\s*["']Book["']|["'](?:author|authors|publisher|isbn)["']\s*:/iu;
+  const restricted = /bookParts|chapterCount|bookSubmission|bookPublication|bookIntroduction|toc-part|geoagent-book-cover|随书实验|作者[：:]|出版社[：:]|书稿正文下载|出版社信息|计划提交|计划出版|暂定封面|预计出版|\d+\s*(?:万字|页|章|chapters\b|pages\b)|第\s*[一二三四五六七八九十\d]+\s*[章节]|\bChapter\s+\d+\b|\b\d+\.\d+\.\d+\s+[\p{Script=Han}]|20\d\d年\d+月|(?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d|provisional cover|["']@type["']\s*:\s*["']Book["']|["'](?:author|authors|publisher|isbn)["']\s*:/iu;
   for (const name of files) {
     assert.ok(!bookAsset.test(name), 'Review private asset: ' + name);
     if (/\.(html|js|json|xml|svg|txt)$/i.test(name)) {
-      assert.ok(!restricted.test(read(name)), 'Review pre-publication content in ' + name);
+      assert.ok(!restricted.test(bookRemainders.get(name) ?? read(name)), 'Review pre-publication content in ' + name);
     }
   }
   const sourceFiles = readdirSync(join(dist, '../src'), { recursive: true })
@@ -81,11 +122,9 @@ for (const path of pages) {
   assert.ok(footer.includes('href="' + localePath + 'updates/#history"'), path);
   assert.match(footer, /href="mailto:[^"]+"/);
   assert.match(footer, /href="#top"/);
-  if (en) assert.doesNotMatch(footer, /[\u3400-\u9fff]/u, path);
   const content = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.ok(content, path);
-  if (en) assert.doesNotMatch(bookPages.has(path) ? content.replace(bylineElement, '') : content, /[\u3400-\u9fff]/u, path);
-  else assert.doesNotMatch(content, /FUTURE RELEASE GUIDE|LAB 0\d|>development<|PUBLIC ROADMAP|GEOSPATIAL FOUNDATION MODELS/i, path);
+  if (!en) assert.doesNotMatch(content, /FUTURE RELEASE GUIDE|LAB 0\d|>development<|PUBLIC ROADMAP|GEOSPATIAL FOUNDATION MODELS/i, path);
   for (const [, ref] of html.matchAll(/\s(?:href|src|data-src)="([^"]+)"/g)) {
     const target = new URL(ref, url);
     if (target.origin !== root.origin) continue;
@@ -109,7 +148,8 @@ for (const lang of ['', 'en/']) {
   assert.equal(home.match(/geoagent-scene-[a-z]+\.webp/g)?.length, 6);
   assert.equal(page('applications').match(/class="scenario-card"/g)?.length, 6);
   assert.ok(page('book').includes('class="book-notice"'));
-  assert.ok(!page('book').includes('class="full-toc"'));
+  assert.ok(page('book').includes('id="outline"'));
+  assert.ok(page('resources').includes('book/#outline'));
   for (const html of [home, page('software'), page('screens')]) assert.match(html, /<dialog /);
   assert.equal(page('screens').match(/class="preview-image"/g)?.length, 5);
   const feed = read(lang + 'rss.xml');

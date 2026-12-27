@@ -12,10 +12,10 @@ export const conceptScreens = [
     image: 'geoagent-agent-orchestration.webp',
     labelEn: 'Geographic agent',
     titleEn: 'Geographic assistant',
-    detailEn: 'Ask a question in plain language and review suggested analysis steps.',
+    detailEn: 'Ask about a selected area, preview the proposed steps and review the plan before approving it.',
     label: '地理智能体',
     title: '地理智能体助手',
-    detail: '展示自然语言提问、分析建议和结果审阅的产品体验方向。',
+    detail: '围绕选定的研究区提问，预览分析步骤，审阅计划后再确认执行。',
   },
   {
     image: 'geoagent-llm-result-generation.webp',

@@ -4,6 +4,7 @@ import PublicRoadmap from './PublicRoadmap.astro';
 import ArchitectureMap from './ArchitectureMap.astro';
 import ScreenViewer from './ScreenViewer.astro';
 import BookIntro from './BookIntro.astro';
+import BookOutline from './BookOutline.astro';
 import SiteSearch from './SiteSearch.astro';
 import ReleaseStatus from './ReleaseStatus.astro';
 import ProductBlocks from './ProductBlocks.astro';
@@ -21,7 +22,10 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
 ---
 <PortalPage {lang} active={section} {title} {eyebrow} {description}>
   <Fragment slot="lead"><p class="inner-lead">{description}</p></Fragment>
-  {section === 'book' && <section class="inner-content"><div class="container"><BookIntro {en} /></div></section>}
+  {section === 'book' && <div class="inner-content"><div class="container">
+    <BookIntro {en} />
+    <BookOutline {en} />
+  </div></div>}
 
   {section === 'software' && (
     <section class="inner-content">
@@ -33,7 +37,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
         </div>
         <div>
           <h2>{t('从一幅地图开始', 'Start with a map')}</h2>
-          <p>{t('GeoAgent Studio 将遥感影像、GIS 图层、大模型和地理智能体放在同一个工作台中。产品设计让教师、学生和研究人员在地图上讨论问题，审阅分析依据，复现观察结果。', 'The workspace is designed to bring remote sensing, GIS, foundation models and geographic agents together so teachers, students and researchers can investigate a question, check the evidence and repeat their work.')}</p>
+          <p>{t('想知道一段河岸发生了什么变化？可以先在地图上选定河段，指定要比较的影像和日期，再向地理智能体提问。工作台正在验证从审阅分析计划、逐步执行到回放任务的完整过程，方便使用者回到来源图层核对判断。', 'How has a stretch of riverbank changed? Start by marking it on the map and selecting imagery and dates for comparison. The team is testing how users can ask an agent a question, review the proposed plan, run it step by step and replay the analysis to check findings against the source layers.')}</p>
           <a class="text-action" href={base + 'features/'}>{t('了解核心能力', 'Explore capabilities')} <Icon name="arrow" /></a>
         </div>
       </div>
@@ -52,9 +56,9 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
   </div></section>}
   {section === 'practice' && <section class="inner-content"><div class="container product-breakdown">
     <div class="content-grid">
-      <article class="content-card"><h2>{t('课堂观察', 'In the classroom')}</h2><p>{t('从地图中的河谷、山脊与坡面入手，让学生比较不同的地形解读。', 'Use valleys, ridges and slopes on a map to discuss different interpretations of the landscape.')}</p></article>
-      <article class="content-card"><h2>{t('研究讨论', 'In research')}</h2><p>{t('围绕一处变化，讨论不同时间和空间尺度是否影响观察结果。', 'Examine how the spatial and temporal scale of a comparison can affect the findings.')}</p></article>
-      <article class="content-card"><h2>{t('成果复核', 'During review')}</h2><p>{t('说明结论依赖哪些数据和假设，邀请同伴检查差异。', 'Identify the data and assumptions behind a conclusion and invite others to check discrepancies.')}</p></article>
+      <article class="content-card"><h2>{t('在地图上提出问题', 'Start with the map')}</h2><p>{t('让学生对照等高线与影像，判断山脊两侧的水分别流向哪里。先标出依据，再比较各组的解释。', 'Ask students to use contours and imagery to predict which way water flows on either side of a ridge. Mark the evidence and compare interpretations.')}</p></article>
+      <article class="content-card"><h2>{t('审阅智能体的建议', 'Review the agent’s plan')}</h2><p>{t('对照智能体建议的分析步骤，讨论选区是否足够、图层是否合适，以及还需要哪些观测。', 'Discuss whether the study area is large enough, whether the selected layers suit the task and what other observations the plan needs.')}</p></article>
+      <article class="content-card"><h2>{t('复核地理判断', 'Test the interpretation')}</h2><p>{t('回看分析过程，找到影响结论的关键步骤。换一组观测资料，检查原有解释是否仍然成立。', 'Retrace the steps that shaped the conclusion. Test the interpretation against another set of observations.')}</p></article>
     </div>
     <a href={base + 'applications/#teaching'} class="text-action">{t('查看教学场景示意', 'View an education scenario')} <Icon name="arrow" /></a>
   </div></section>}
@@ -87,7 +91,8 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
   {section === 'resources' && <section class="inner-content"><div class="container product-breakdown">
     <div>
       <h2>{t('关注公开动态', 'Follow announcements')}</h2>
-      <p>{t('目前暂未开放配套教学资料下载。图书和软件的公开进展将分别更新。', 'Companion teaching materials are not available for download. Book and software announcements will be made separately.')}</p>
+      <p>{t('配套书稿已公布篇名和章名。书稿尚未出版，配套教学资料暂不提供下载。软件发行和图书出版将分别公告。', 'The companion book page lists the parts and chapters of the manuscript. The book is still in progress and teaching materials are not available for download. Software and book releases will be announced separately.')}</p>
+      <p><a class="text-action" href={base + 'book/#outline'}>{t('查看书稿与目录', 'View the book outline')} <Icon name="arrow" /></a></p>
       <a class="text-action" href={base + 'rss.xml'}><Icon name="rss" size={16} />{t('订阅官网更新', 'Subscribe to website updates')}</a>
     </div>
   </div></section>}

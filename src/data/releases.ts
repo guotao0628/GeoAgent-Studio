@@ -1,5 +1,12 @@
 export const releases = [
   {
+    version: '0.4.0', date: '2026-12-27', status: 'development',
+    title: '地图分析流程与配套书稿目录更新',
+    titleEn: 'Map analysis workflow and companion book outline',
+    notes: ['以河岸变化为例，介绍地图选区、计划审阅和任务回放。配套书稿页新增分篇目录，英文版同步更新署名与语言切换按钮。'],
+    notesEn: ['Follow a riverbank study from map selection through plan review and task replay. The companion book page now groups chapters by part. The English site uses romanized author names and an updated language switch.'],
+  },
+  {
     version: '0.3.1', date: '2026-12-27', status: 'development',
     title: '更新配套书稿署名',
     titleEn: 'Companion book credits',

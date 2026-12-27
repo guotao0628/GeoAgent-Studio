@@ -5,6 +5,7 @@ import Icon from './Icon.astro';
 interface Props { en: boolean; compact?: boolean }
 const { en, compact = false } = Astro.props;
 const credit = en ? { label: 'Authors', separator: ', ' } : { label: '作者', separator: '、' };
+const names = byline.map(person => en ? person.en.replaceAll(' ', '\u00a0') : person.zh);
 const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
 ---
 <div class="book-notice">
@@ -15,14 +16,14 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
     {!compact && (
       <div class="book-byline">
         <span class="byline-label">{credit.label}</span>
-        <span class="byline-names" lang="zh-CN">{byline.join(credit.separator)}</span>
+        <span class="byline-names" lang={en ? 'en' : 'zh-CN'}>{names.join(credit.separator)}</span>
       </div>
     )}
-    <p>{en ? 'The book explores remote sensing, GIS, geospatial foundation models and AI agents. GeoAgent Studio is being developed to support teaching and practice.' : '本书围绕遥感、地理信息系统、地理时空大模型与地理智能体，探索人工智能与地理空间科学的融合应用。GeoAgent Studio 将为相关教学与实践提供软件支持。'}</p>
-    {!compact && <p>{en ? 'More information will be available after publication.' : '更多信息将在正式出版后公布。'}</p>}
+    <p>{en ? 'How do AI agents use maps and imagery to identify changes over time? This book introduces foundation models and geographic agents through questions that students can investigate with geospatial data.' : '智能体如何从不同时期的影像中辨认地表变化？本书从地图和影像中的地理问题出发，介绍大模型的原理、地理智能体的推理方法与证据核验。'}</p>
+    {!compact && <p>{en ? 'GeoAgent Studio is being developed as a companion workspace where students can select a study area, review an analysis plan and check findings against the original layers.' : 'GeoAgent Studio 是为本书配套开发的地理智能工作台。学生可以围绕同一研究区，练习选择图层、审阅分析计划，并对照原始资料核验结论。'}</p>}
   </div>
   <a class="text-action" href={base + (compact ? 'book/' : 'software/')}>
-    {compact ? (en ? 'Book preview' : '书稿预告') : (en ? 'Explore the product' : '了解产品')}
+    {compact ? (en ? 'Book and outline' : '书稿与目录') : (en ? 'Explore the product' : '了解产品')}
     <Icon name="arrow" size={16} />
   </a>
 </div>
@@ -34,6 +35,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
   .book-byline { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 20px; line-height: 1.8; }
   .byline-label { flex: none; font-size: .9rem; color: var(--mint); font-weight: 600; }
   .byline-names { color: var(--white); word-break: keep-all; text-wrap: balance; }
+  .byline-names:lang(en) { word-break: normal; }
   .book-notice p { margin: 0; color: var(--ink-soft); line-height: 1.8; max-width: 54em; }
   .book-notice p + p { margin-top: 12px; }
   a { align-self: center; }

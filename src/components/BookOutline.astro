@@ -1,0 +1,59 @@
+---
+import outline from '../data/book-outline.json';
+
+interface Props { en: boolean }
+const { en } = Astro.props;
+const locale = en ? 'en' : 'zh';
+const labels = en ? ['Part I', 'Part II', 'Part III', 'Part IV'] : ['第一篇', '第二篇', '第三篇', '第四篇'];
+---
+<section id="outline" aria-labelledby="outline-heading">
+  <div class="outline-header">
+    <h2 id="outline-heading">{en ? 'Book outline' : '全书目录'}</h2>
+    <p>{en ? 'Part and chapter titles may change before publication.' : '篇名与章名以正式出版为准。'}</p>
+  </div>
+  <div class="outline-grid">
+    {outline.map((part, index) => {
+      const first = index * 4 + 1;
+      return (
+        <section class="outline-part">
+          <h3><span class="part-number">{labels[index]}</span><span class="outline-title">{part[locale]}</span></h3>
+          <ol start={first} role="list">
+            {part.chapters.map((chapter, i) => (
+              <li>
+                <span class="chapter-number">{en ? 'Chapter ' + (first + i) : '第 ' + (first + i) + ' 章'}</span>
+                <span class="outline-title">{chapter[locale]}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      );
+    })}
+  </div>
+</section>
+<style>
+  #outline { margin-top: clamp(36px, 5vw, 66px); scroll-margin-top: 100px; }
+  .outline-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-bottom: 24px; }
+  h2 { margin: 0; font-size: clamp(1.3rem, 2vw, 1.65rem); }
+  p { margin: 0; font-size: .92rem; line-height: 1.6; color: var(--ink-soft); }
+  .outline-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px clamp(36px,5vw,78px); }
+  .outline-part { border-top: 2px solid #33736f; }
+  h3 { margin: 0; padding: 18px 0; display: grid; gap: 6px; font-size: 1.18rem; line-height: 1.45; text-wrap: balance; }
+  .part-number { color: var(--mint); font-size: .9rem; letter-spacing: .05em; }
+  ol { list-style: none; padding: 0; margin: 0; }
+  li { display: grid; grid-template-columns: 4.4rem 1fr; align-items: baseline; gap: 12px; border-top: 1px solid #254357; padding: 12px 0; line-height: 1.6; color: #d4e6f0; }
+  li:lang(en) { grid-template-columns: 5.5rem 1fr; }
+  .chapter-number { font-variant-numeric: tabular-nums; font-size: .9rem; color: #9ebfce; white-space: nowrap; }
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 881px) {
+      .outline-part, ol { display: grid; grid-template-rows: subgrid; row-gap: 0; }
+      .outline-part { grid-row: span 5; }
+      ol { grid-row: span 4; }
+      h3 { align-content: start; }
+    }
+  }
+  @media (max-width: 880px) {
+    .outline-grid { grid-template-columns: 1fr; gap: 24px; }
+    li { grid-template-columns: 3.7rem 1fr; gap: 8px; }
+    li:lang(en) { grid-template-columns: 5rem 1fr; }
+  }
+</style>

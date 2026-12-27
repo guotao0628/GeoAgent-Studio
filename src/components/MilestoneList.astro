@@ -3,10 +3,10 @@ interface Props { en: boolean; compact?: boolean }
 const { en, compact = false } = Astro.props;
 const t = (zh: string, english: string) => en ? english : zh;
 const milestones = [
-  ['current', t('开发中', 'In development'), t('地理智能工作台', 'Geospatial workspace')],
+  ['current', t('开发中', 'In development'), t('地图工作台与图层管理', 'Map workspace and layer management')],
   ['validation', t('验证中', 'In validation'), t('遥感与 GIS 分析', 'Remote sensing and GIS')],
-  ['validation', t('验证中', 'In validation'), t('大模型与地理智能体', 'Foundation models and geographic agents')],
-  ['validation', t('验证中', 'In validation'), t('实验复现与成果审阅', 'Replication and review')],
+  ['validation', t('验证中', 'In validation'), t('模型选择、智能体对话与计划审阅', 'Model selection, agent conversations and plan review')],
+  ['validation', t('验证中', 'In validation'), t('任务回放、结果复核与实验复现', 'Task replay, review and replication')],
   ['current', t('开发中', 'In development'), t('教学与科研应用', 'Education and research')],
   ['planned', t('规划中', 'Planned'), t('行业应用', 'Industry applications')],
   ['undated', t('待公布', 'To be announced'), t('正式发行', 'Public release')],
