@@ -1,8 +1,10 @@
 ---
 import { siteMeta } from '../data/site';
+import byline from '../data/book-byline.json';
 import Icon from './Icon.astro';
 interface Props { en: boolean; compact?: boolean }
 const { en, compact = false } = Astro.props;
+const credit = en ? { label: 'Authors', separator: ', ' } : { label: '作者', separator: '、' };
 const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
 ---
 <div class="book-notice">
@@ -10,6 +12,12 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
   <div>
     {compact && <span class="eyebrow">{en ? 'Companion book · In progress' : '配套书稿 · 编写中'}</span>}
     <h2>{en ? siteMeta.bookTitleEn : '《' + siteMeta.bookTitle + '》'}</h2>
+    {!compact && (
+      <div class="book-byline">
+        <span class="byline-label">{credit.label}</span>
+        <span class="byline-names" lang="zh-CN">{byline.join(credit.separator)}</span>
+      </div>
+    )}
     <p>{en ? 'The book explores remote sensing, GIS, geospatial foundation models and AI agents. GeoAgent Studio is being developed to support teaching and practice.' : '本书围绕遥感、地理信息系统、地理时空大模型与地理智能体，探索人工智能与地理空间科学的融合应用。GeoAgent Studio 将为相关教学与实践提供软件支持。'}</p>
     {!compact && <p>{en ? 'More information will be available after publication.' : '更多信息将在正式出版后公布。'}</p>}
   </div>
@@ -23,6 +31,9 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
   .book-notice > :global(svg) { color: var(--mint); margin-top: 4px; }
   .book-notice h2 { font-size: clamp(1.24rem, 2.1vw, 1.65rem); margin: 0 0 10px; line-height: 1.4; text-wrap: balance; }
   .eyebrow + h2 { margin-top: 8px; }
+  .book-byline { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 20px; line-height: 1.8; }
+  .byline-label { flex: none; font-size: .9rem; color: var(--mint); font-weight: 600; }
+  .byline-names { color: var(--white); word-break: keep-all; text-wrap: balance; }
   .book-notice p { margin: 0; color: var(--ink-soft); line-height: 1.8; max-width: 54em; }
   .book-notice p + p { margin-top: 12px; }
   a { align-self: center; }

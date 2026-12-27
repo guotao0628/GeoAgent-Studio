@@ -1,5 +1,12 @@
 export const releases = [
   {
+    version: '0.3.1', date: '2026-12-27', status: 'development',
+    title: '更新配套书稿署名',
+    titleEn: 'Companion book credits',
+    notes: ['中英文配套书稿详情页新增作者署名。书稿仍在编写中。'],
+    notesEn: ['Both language editions of the companion book page now list the authors. The manuscript is still in progress.'],
+  },
+  {
     version: '0.3.0', date: '2026-12-27', status: 'development',
     title: '产品能力、应用场景与可信地理智能',
     titleEn: 'Capabilities, applications and trust',

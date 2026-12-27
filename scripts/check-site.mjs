@@ -12,6 +12,20 @@ const root = new URL(canonical(read('index.html')));
 const site = JSON.parse(read('api/site.json'));
 const version = site.version;
 const release = JSON.parse(read('api/release.json'));
+const byline = JSON.parse(read('../src/data/book-byline.json'));
+assert.equal(byline.length, 6);
+assert.equal(new Set(byline).size, byline.length);
+const bylineElement = /<span class="byline-names" lang="zh-CN"[^>]*>([^<]+)<\/span>/;
+const bookPages = new Set(['book/index.html', 'en/book/index.html']);
+for (const path of bookPages) {
+  const main = read(path).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert.equal(main?.match(bylineElement)?.[1], byline.join(path.startsWith('en/') ? ', ' : '、'), path);
+}
+for (const path of files) {
+  if (!/\.(html|js|json|xml|svg|txt|css)$/i.test(path)) continue;
+  const text = bookPages.has(path) ? read(path).replace(bylineElement, '') : read(path);
+  assert.ok(!byline.some(name => text.includes(name)), 'Unexpected book credit in ' + path);
+}
 if (site.bookStatus === 'writing') {
   // Do not copy private names, dates or headings into these tests.
   const bookAsset = /(?:book[-_]?cover|manuscript|chapter[-_]?\d|\.epub$|\.docx?$|\.pdf$)/i;
@@ -70,7 +84,7 @@ for (const path of pages) {
   if (en) assert.doesNotMatch(footer, /[\u3400-\u9fff]/u, path);
   const content = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.ok(content, path);
-  if (en) assert.doesNotMatch(content, /[\u3400-\u9fff]/u, path);
+  if (en) assert.doesNotMatch(bookPages.has(path) ? content.replace(bylineElement, '') : content, /[\u3400-\u9fff]/u, path);
   else assert.doesNotMatch(content, /FUTURE RELEASE GUIDE|LAB 0\d|>development<|PUBLIC ROADMAP|GEOSPATIAL FOUNDATION MODELS/i, path);
   for (const [, ref] of html.matchAll(/\s(?:href|src|data-src)="([^"]+)"/g)) {
     const target = new URL(ref, url);
