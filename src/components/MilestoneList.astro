@@ -1,0 +1,61 @@
+---
+interface Props { en: boolean; compact?: boolean }
+const { en, compact = false } = Astro.props;
+const t = (zh: string, english: string) => en ? english : zh;
+const milestones = [
+  ['current', t('开发中', 'In development'), t('地理智能工作台', 'Geospatial workspace')],
+  ['validation', t('验证中', 'In validation'), t('遥感与 GIS 分析', 'Remote sensing and GIS')],
+  ['validation', t('验证中', 'In validation'), t('大模型与地理智能体', 'Foundation models and geographic agents')],
+  ['validation', t('验证中', 'In validation'), t('实验复现与成果审阅', 'Replication and review')],
+  ['current', t('开发中', 'In development'), t('教学与科研应用', 'Education and research')],
+  ['planned', t('规划中', 'Planned'), t('行业应用', 'Industry applications')],
+  ['undated', t('待公布', 'To be announced'), t('正式发行', 'Public release')],
+] as const;
+---
+<ol class:list={['milestones', { compact }]} role="list">
+  {milestones.map(([state, label, title]) => (
+    <li data-state={state}>
+      <span class="milestone-label">{label}</span>
+      <h3>{title}</h3>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .milestones { list-style: none; margin: 0; padding: 0; }
+  li { position: relative; padding: 0 0 28px 34px; }
+  li:last-child { padding-bottom: 0; }
+  li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 19px;
+    bottom: -5px;
+    border-left: 1px solid #397f81;
+  }
+  li:nth-last-child(2)::after { border-left: 1px dashed #547182; }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid #5dd7c2;
+  }
+  [data-state="current"]::before { background: #59e6ca; box-shadow: 0 0 0 5px #3ad5bb21; }
+  [data-state="undated"]::before { border-color: var(--gold); }
+  .milestone-label { display: block; color: #6edac7; font-size: .88rem; line-height: 24px; font-weight: 600; }
+  [data-state="undated"] .milestone-label { color: #f3c269; }
+  [data-state="planned"]::before { border-color: #96b3c6; }
+  [data-state="planned"] .milestone-label { color: #aec9da; }
+  li { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 10px; }
+  li:lang(en) { grid-template-columns: 9em minmax(0, 1fr); }
+  h3 { font-size: 1.06rem; font-weight: 550; margin: 0; line-height: 24px; }
+  .compact li:not(:last-child) { padding-bottom: 17px; }
+  @media (max-width: 620px), (min-width: 841px) and (max-width: 980px) {
+    li { padding-left: 26px; grid-template-columns: 4.5em minmax(0,1fr); }
+    li:lang(en) { grid-template-columns: 1fr; gap: 3px; }
+  }
+</style>

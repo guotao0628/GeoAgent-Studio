@@ -1,0 +1,24 @@
+---
+import { siteMeta } from '../data/site';
+import PortalPage from './PortalPage.astro';
+interface Props { en: boolean }
+const { en } = Astro.props;
+const t = (zh: string, english: string) => en ? english : zh;
+---
+<PortalPage active="license" lang={en ? 'en' : 'zh'} eyebrow="GeoAgent Studio"
+  title={t('版权与许可', 'Copyright and license')} description={t('官网、软件与内容的使用说明。', 'Terms for the website, software and content.')}>
+  <section class="inner-content">
+    <div class="container">
+      <article class="content-wide">
+        <h2>{t('官网与品牌', 'Website and brand')}</h2>
+        <p>{en ? siteMeta.copyrightEn : siteMeta.copyrightZh}</p>
+        <p>{t('官网源码采用 Apache License 2.0。品牌标识、书稿、插图和第三方材料各自适用相应的授权条件。', 'The website source uses Apache License 2.0. Separate permissions apply to the brand, manuscript, illustrations and third-party materials.')}</p>
+        <h2>{t('软件使用', 'Software use')}</h2>
+        <p>{t('GeoAgent Studio 正在开发。软件许可、使用条件与第三方声明以未来正式发行版随附的文件为准。', 'GeoAgent Studio is in development. The release will include its terms of use, license and third-party notices.')}</p>
+        <p>{t('使用地理数据、模型或其他服务时，请遵守相应的使用条件。核验数据来源、坐标系、分析参数和输出结果。重要决策应结合独立资料与专业判断。', 'Observe the terms for each dataset, model and service. Check sources, coordinates, parameters and results. Use independent evidence and professional judgment for important decisions.')}</p>
+        <h2>{t('联系与反馈', 'Contact')}</h2>
+        <a class="text-action" href={'mailto:' + siteMeta.contact}>{siteMeta.contact}</a>
+      </article>
+    </div>
+  </section>
+</PortalPage>

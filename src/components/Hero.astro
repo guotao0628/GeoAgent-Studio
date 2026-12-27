@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+interface Props { en: boolean; images: string[] }
+const { en, images } = Astro.props;
+const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
+const scenes = en ? ['Terrain', 'Spatial networks', 'Map layers'] : ['遥感地形', '空间网络', '时空图层'];
+---
+<section class="portal-hero" aria-labelledby="portal-headline">
+  <div class="portal-hero-background" aria-hidden="true">
+    {images.map((src, index) => (
+      <img class="portal-hero-background-image" alt="" width="1672" height="941"
+        src={index === 0 ? src : undefined} data-src={src} data-active={index === 0 ? 'true' : 'false'}
+        fetchpriority={index === 0 ? 'high' : 'low'} decoding={index === 0 ? 'auto' : 'async'} />
+    ))}
+  </div>
+  <div class="container hero-inner-copy">
+    <div class="hero-status">{en ? 'In development · No release yet' : '软件开发中 · 暂未发布'}</div>
+    <h1 id="portal-headline">GeoAgent <em>Studio</em></h1>
+    <p class="hero-tagline">{en ? 'A geospatial AI workspace for remote sensing and GIS' : '面向遥感与 GIS 的地理智能工作台'}</p>
+    <p class="hero-description">{en ? 'Combine geospatial data, foundation models and AI agents to make each analysis easier to understand, review and repeat.' : '融合地理空间数据、大模型与地理智能体，让地理分析过程可理解、可审阅、可复现。'}</p>
+    <div class="portal-hero-actions">
+      <a class="button button-primary" href="#software">{en ? <><span class="wide-label">Product overview</span><span class="short-label">Overview</span></> : '产品概览'} <Icon name="arrow" /></a>
+      <a class="button button-ghost" href={base + 'screens/'}><Icon name="grid" size={16} />{en ? <><span class="wide-label">Concept screens</span><span class="short-label">Screens</span></> : '概念界面'}</a>
+      <a class="hero-roadmap" href={base + 'updates/'}>{en ? 'Roadmap' : '公开路线'} <Icon name="external" size={16} /></a>
+    </div>
+  </div>
+  <div class="container hero-controls" role="group" aria-label={en ? 'Background images' : '背景底图'} hidden>
+    <span class="scene-name">{scenes[0]}</span>
+    {scenes.map((scene, index) => <button type="button" class="scene-select" aria-label={scene} aria-pressed={index === 0}></button>)}
+    <button class="scene-toggle" type="button" data-pause={en ? 'Pause rotation' : '暂停轮播'} data-play={en ? 'Start rotation' : '开始轮播'}>
+      <Icon name="pause" size={16} /><Icon name="play" size={16} />
+    </button>
+  </div>
+</section>
+<script>
+  const hero = document.querySelector<HTMLElement>('.portal-hero')!;
+  const images = [...hero.querySelectorAll('img')];
+  const buttons = [...hero.querySelectorAll<HTMLButtonElement>('.scene-select')];
+  const controls = hero.querySelector<HTMLElement>('.hero-controls')!;
+  const toggle = hero.querySelector<HTMLButtonElement>('.scene-toggle')!;
+  const label = hero.querySelector<HTMLElement>('.scene-name')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !motion.matches;
+  let current = 0;
+  let request = 0;
+  let timer: number | undefined;
+  let visible = true;
+
+  function schedule() {
+    window.clearTimeout(timer);
+    const nextIndex = buttons.map((_, i) => (current + i + 1) % images.length)
+      .find(i => i !== current && !buttons[i].disabled);
+    if (nextIndex === undefined) playing = false;
+    toggle.disabled = nextIndex === undefined;
+    toggle.dataset.playing = String(playing);
+    toggle.setAttribute('aria-label', (playing ? toggle.dataset.pause : toggle.dataset.play)!);
+    if (playing && visible && !document.hidden && nextIndex !== undefined) {
+      timer = window.setTimeout(() => show(nextIndex), 8000);
+    }
+  }
+
+  async function show(index: number) {
+    const ticket = ++request;
+    const next = images[index];
+    if (!next.src) next.src = next.dataset.src!;
+    try {
+      await next.decode();
+    } catch {
+      if (ticket === request) {
+        buttons[index].disabled = true;
+        schedule();
+      }
+      return;
+    }
+    if (request !== ticket) return;
+    current = index;
+    images.forEach((image, i) => {
+      image.dataset.active = String(i === current);
+      buttons[i].setAttribute('aria-pressed', String(i === current));
+    });
+    label.textContent = buttons[current].getAttribute('aria-label');
+    schedule();
+  }
+
+  function setPlaying(value: boolean) {
+    ++request;
+    playing = value;
+    schedule();
+  }
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    setPlaying(false);
+    void show(i);
+  }));
+  toggle.addEventListener('click', () => setPlaying(!playing));
+  motion.addEventListener('change', () => setPlaying(!motion.matches));
+  document.addEventListener('visibilitychange', schedule);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(hero);
+  controls.hidden = false;
+  schedule();
+</script>

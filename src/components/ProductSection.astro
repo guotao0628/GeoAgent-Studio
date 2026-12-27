@@ -1,0 +1,108 @@
+---
+import PortalPage from './PortalPage.astro';
+import PublicRoadmap from './PublicRoadmap.astro';
+import ArchitectureMap from './ArchitectureMap.astro';
+import ScreenViewer from './ScreenViewer.astro';
+import BookIntro from './BookIntro.astro';
+import SiteSearch from './SiteSearch.astro';
+import ReleaseStatus from './ReleaseStatus.astro';
+import ProductBlocks from './ProductBlocks.astro';
+import Icon from './Icon.astro';
+import { sections, sectionsEn, type Section } from '../data/sections';
+import { productCopy } from '../data/portal';
+
+interface Props { section: Section; en: boolean }
+const { section, en } = Astro.props;
+const lang = en ? 'en' : 'zh';
+const [title, eyebrow, description] = (en ? sectionsEn : sections)[section];
+const { faq } = productCopy(en);
+const t = (zh: string, english: string) => en ? english : zh;
+const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
+---
+<PortalPage {lang} active={section} {title} {eyebrow} {description}>
+  <Fragment slot="lead"><p class="inner-lead">{description}</p></Fragment>
+  {section === 'book' && <section class="inner-content"><div class="container"><BookIntro {en} /></div></section>}
+
+  {section === 'software' && (
+    <section class="inner-content">
+      <div class="container product-breakdown">
+        <ScreenViewer {en} />
+        <div id="strengths">
+          <h2>{t('产品特色', 'Product strengths')}</h2>
+          <ProductBlocks block="strengths" {en} />
+        </div>
+        <div>
+          <h2>{t('从一幅地图开始', 'Start with a map')}</h2>
+          <p>{t('GeoAgent Studio 将遥感影像、GIS 图层、大模型和地理智能体放在同一个工作台中。产品设计让教师、学生和研究人员在地图上讨论问题，审阅分析依据，复现观察结果。', 'The workspace is designed to bring remote sensing, GIS, foundation models and geographic agents together so teachers, students and researchers can investigate a question, check the evidence and repeat their work.')}</p>
+          <a class="text-action" href={base + 'features/'}>{t('了解核心能力', 'Explore capabilities')} <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </section>
+  )}
+  {section === 'features' && <section class="inner-content"><div class="container product-breakdown">
+    <ProductBlocks block="capabilities" {en} />
+    <a class="text-action" href={base + 'updates/'}>{t('查看各项开发进展', 'Check development status')} <Icon name="arrow" /></a>
+  </div></section>}
+  {section === 'architecture' && <ArchitectureMap {lang} />}
+  {section === 'screens' && <section class="inner-content"><div class="container"><ScreenViewer {en} gallery /></div></section>}
+  {section === 'applications' && <section class="inner-content"><div class="container"><ProductBlocks block="scenarios" {en} /></div></section>}
+  {section === 'workflow' && <section class="inner-content"><div class="container product-breakdown">
+    <ProductBlocks block="workflow" {en} />
+    <a class="text-action" href={base + 'screens/'}>{t('浏览概念界面', 'View concept screens')} <Icon name="arrow" /></a>
+  </div></section>}
+  {section === 'practice' && <section class="inner-content"><div class="container product-breakdown">
+    <div class="content-grid">
+      <article class="content-card"><h2>{t('课堂观察', 'In the classroom')}</h2><p>{t('从地图中的河谷、山脊与坡面入手，让学生比较不同的地形解读。', 'Use valleys, ridges and slopes on a map to discuss different interpretations of the landscape.')}</p></article>
+      <article class="content-card"><h2>{t('研究讨论', 'In research')}</h2><p>{t('围绕一处变化，讨论不同时间和空间尺度是否影响观察结果。', 'Examine how the spatial and temporal scale of a comparison can affect the findings.')}</p></article>
+      <article class="content-card"><h2>{t('成果复核', 'During review')}</h2><p>{t('说明结论依赖哪些数据和假设，邀请同伴检查差异。', 'Identify the data and assumptions behind a conclusion and invite others to check discrepancies.')}</p></article>
+    </div>
+    <a href={base + 'applications/#teaching'} class="text-action">{t('查看教学场景示意', 'View an education scenario')} <Icon name="arrow" /></a>
+  </div></section>}
+
+  {section === 'security' && <section class="inner-content"><div class="container product-breakdown">
+    <ProductBlocks block="trust" {en} />
+    <div class="content-wide">
+      <h2>{t('数据使用原则', 'Data use principles')}</h2>
+      <p>{t('产品设计优先考虑本地与离线使用。由用户选择数据范围，使用远程模型前需明确授权。分享实验数据与结果前，请确认资料的使用和传播权限。', 'The design prioritizes local and offline use. Users choose which data to include and explicitly authorize remote model use. Check permissions before sharing data and findings.')}</p>
+      <p>{t('这些原则指导开发，具体支持范围以正式发行说明为准。', 'These principles guide development. The release notes will document the scope of support.')}</p>
+      <a class="text-action" href={base + 'license/'}>{t('版权与许可', 'Copyright and license')} <Icon name="arrow" /></a>
+    </div>
+  </div></section>}
+  {section === 'docs' && <section class="inner-content"><div class="container product-breakdown">
+    <div class="content-grid">
+      <article class="content-card"><h2>{t('准备资料', 'Prepare data')}</h2><p>{t('确认影像、矢量图层和参考资料的来源、使用范围及采集时间。', 'Check the origin, permitted uses and dates of imagery, vector layers and reference materials.')}</p></article>
+      <article class="content-card"><h2>{t('说明问题', 'Define a question')}</h2><p>{t('明确研究范围、时间跨度与关注的变化，再考虑哪些数据可以回答问题。', 'Describe the study area, time span and change of interest. Choose observations that can answer the question.')}</p></article>
+      <article class="content-card"><h2>{t('解读结果', 'Read the results')}</h2><p>{t('对照地图和原始资料，检查分析建议是否合理，记录尚待核实的部分。', 'Compare suggestions with the map and source material. Record what still needs verification.')}</p></article>
+    </div>
+    <a class="text-action" href={base + 'workflow/'}>{t('了解智能分析流程', 'Explore the workflow')} <Icon name="arrow" /></a>
+  </div></section>}
+  {section === 'about' && <section class="inner-content"><div class="container product-breakdown">
+    <div>
+      <h2>{t('产品愿景', 'Our vision')}</h2>
+      <p>{t('让教师、学生、研究人员和专业分析人员都能在地图上提出问题，借助智能体整理思路，结合证据判断结论，并向他人清楚地解释发现。', 'We want teachers, students, researchers and analysts to ask questions on a map, use agents to organize ideas, weigh the evidence and explain their findings clearly.')}</p>
+    </div>
+    <ProductBlocks block="strengths" {en} />
+    <a class="text-action" href="#contact">{t('联系与反馈', 'Contact us')} <Icon name="arrow" /></a>
+  </div></section>}
+  {section === 'resources' && <section class="inner-content"><div class="container product-breakdown">
+    <div>
+      <h2>{t('关注公开动态', 'Follow announcements')}</h2>
+      <p>{t('目前暂未开放配套教学资料下载。图书和软件的公开进展将分别更新。', 'Companion teaching materials are not available for download. Book and software announcements will be made separately.')}</p>
+      <a class="text-action" href={base + 'rss.xml'}><Icon name="rss" size={16} />{t('订阅官网更新', 'Subscribe to website updates')}</a>
+    </div>
+  </div></section>}
+  {section === 'faq' && <section class="inner-content"><div class="container faq-list">{faq.map(([question, answer]) =>
+    <details><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>
+  )}</div></section>}
+  {section === 'search' && <SiteSearch {en} />}
+  {section === 'updates' && <PublicRoadmap {en} />}
+  {['download', 'downloads'].includes(section) && <ReleaseStatus {en} />}
+</PortalPage>
+
+<style>
+  .product-breakdown { display: grid; gap: clamp(30px, 4vw, 56px); grid-template-columns: minmax(0, 1fr); }
+  .product-breakdown > a { justify-self: start; }
+  .product-breakdown > div > h2 { margin: 0 0 20px; font-size: clamp(1.4rem, 2.3vw, 2rem); }
+  .product-breakdown > div > p { margin: 0 0 18px; color: #bfd3e2; line-height: 1.85; max-width: 56em; }
+  .product-breakdown article h2 { font-size: 1.16rem; }
+</style>

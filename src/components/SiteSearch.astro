@@ -1,0 +1,64 @@
+---
+import { sectionNames, sections, sectionsEn } from '../data/sections';
+import { siteMeta } from '../data/site';
+import { conceptScreens } from '../data/screens';
+import { productCopy } from '../data/portal';
+
+const { en = false } = Astro.props;
+const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
+const book = en ? siteMeta.bookTitleEn : siteMeta.bookTitle;
+const { capabilities, strengths, scenarios, workflow, trust, faq } = productCopy(en);
+const topics: Record<string, string> = {
+  features: capabilities.flatMap(([, title, detail]) => [title, detail]).join(' '), software: strengths.flat().join(' '),
+  applications: scenarios.flatMap(([, ...text]) => text).join(' '), workflow: workflow.flatMap(([, title, detail]) => [title, detail]).join(' '),
+  security: trust.flat().join(' '), faq: faq.flat().join(' '),
+  screens: conceptScreens.map(screen => en ? screen.titleEn : screen.title).join(' '),
+};
+const entries: { path: string; title: string; description: string; keywords: string }[] = sectionNames
+  .filter(path => path !== 'search' && path !== 'downloads')
+  .map(path => {
+    const [name, , description] = (en ? sectionsEn : sections)[path];
+    const keywords = topics[path] ?? '';
+    return { path, title: path === 'book' ? book : name, description, keywords };
+  });
+entries.push({
+  path: 'license',
+  title: en ? 'License and copyright' : '版权与许可',
+  description: en ? 'Website license, book and brand rights, contact details.' : '官网许可、书稿与品牌版权、联系方式。',
+  keywords: siteMeta.license,
+});
+---
+<section class="inner-content">
+  <div class="container">
+    <div class="search-box" role="search">
+      <label for="site-search">{en ? 'Search the site' : '搜索产品与应用场景'}</label>
+      <input id="site-search" type="search" autocomplete="off" aria-controls="search-results"
+        placeholder={en ? 'Try NDVI, GIS, CLI or license' : '例如 NDVI、GIS、智能体、CLI、许可'} />
+    </div>
+    <div id="search-results" class="search-results">
+      <p role="status" id="search-empty" hidden>{en ? 'No results. Try another keyword.' : '没有找到相关内容，请换个关键词。'}</p>
+      {entries.map(({path, title, description, keywords}) => (
+        <a class="search-result" data-search-item={title + ' ' + description + ' ' + keywords} href={base + path + '/'}>
+          <span>{en ? 'Page' : '站内页面'}</span>
+          <div><h3>{title}</h3><p>{description}</p></div><b aria-hidden="true">→</b>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#site-search')!;
+  const empty = document.querySelector<HTMLElement>('#search-empty')!;
+  const items = [...document.querySelectorAll<HTMLAnchorElement>('[data-search-item]')];
+  function filterResults() {
+    const terms = input.value.toLowerCase().trim().split(/\s+/);
+    for (const item of items) {
+      const text = item.dataset.searchItem!.toLowerCase();
+      item.hidden = !terms.every(term => text.includes(term));
+    }
+    empty.hidden = items.some(item => !item.hidden);
+  }
+  input.addEventListener('input', filterResults);
+  window.addEventListener('pageshow', filterResults);
+  filterResults();
+</script>

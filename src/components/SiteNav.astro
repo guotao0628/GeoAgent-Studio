@@ -1,0 +1,127 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  en: boolean;
+  active?: string;
+}
+const { en, active = '' } = Astro.props;
+const root = import.meta.env.BASE_URL;
+const base = en ? root + 'en/' : root;
+const target = (en ? root : root + 'en/') + (active ? active + '/' : '');
+const current = active === 'downloads' ? 'download' : active;
+const groups = [
+  { key: 'product', name: en ? 'Product' : '产品', links: [
+    ['software', '产品概览', 'Overview'],
+    ['features', '核心能力', 'Core capabilities'],
+    ['software#strengths', '产品特色', 'Key strengths'],
+    ['architecture', '产品蓝图', 'Product blueprint'],
+    ['screens', '概念界面', 'Concept screens'],
+  ] },
+  { key: 'applications', name: en ? 'Applications' : '应用场景', links: [
+    ['applications', '全部场景', 'All applications'],
+    ['applications#sensing', '遥感分析', 'Remote sensing'],
+    ['applications#resources', 'GIS 分析', 'GIS analysis'],
+    ['applications#industry', '行业应用', 'Industry'],
+    ['practice', '教学与科研', 'Education and research'],
+  ] },
+  { key: 'explore', name: en ? 'Explore' : '探索', links: [
+    ['workflow', '智能分析流程', 'Analysis workflow'],
+    ['security', '可信地理智能', 'Trust and data use'],
+    ['docs', '产品说明', 'Product guide'],
+    ['faq', '常见问题', 'FAQ'],
+    ['search', '站内搜索', 'Search'],
+  ] },
+  { key: 'updates', name: en ? 'Roadmap' : '公开路线', links: [
+    ['updates', '产品进展', 'Development status'],
+    ['download', '发行状态', 'Release status'],
+    ['updates#history', '官网更新', 'Website updates'],
+  ] },
+  { key: 'about', name: en ? 'About' : '关于', links: [
+    ['about', '产品愿景', 'Vision'],
+    ['book', '配套书稿', 'Companion book'],
+    ['resources', '资源动态', 'Resource updates'],
+    ['license', '版权与许可', 'Copyright and license'],
+    ['about#contact', '联系我们', 'Contact'],
+  ] },
+];
+---
+<header class="portal-nav">
+  <div class="container portal-nav-inner">
+    <a class="brand" href={base} aria-label={en ? 'GeoAgent Studio official website' : 'GeoAgent Studio 官网'}>
+      <img class="brand-mark-image" src={root + 'brand/geoagent-mark.svg'} alt="" />
+      <span>GeoAgent <em>Studio</em></span>
+    </a>
+    <nav id="portal-navigation" class="portal-nav-links" aria-label={en ? 'Main navigation' : '主导航'}>
+      <a class="portal-home-link" data-nav="home" href={base} aria-current={!active ? 'page' : undefined}>{en ? 'Home' : '首页'}</a>
+      {groups.map(({ key, name, links }) => (
+        <details class="portal-nav-group" name="portal-sections">
+          <summary data-nav={key}>{name}</summary>
+          <div>{links.map(([path, zh, english]) => (
+            <a href={base + (path.includes('#') ? path.replace('#', '/#') : path + '/')} aria-current={current === path ? 'page' : undefined}>{en ? english : zh}</a>
+          ))}</div>
+        </details>
+      ))}
+    </nav>
+    <div class="portal-nav-actions">
+      <a class="lang-link" href={target} hreflang={en ? 'zh-CN' : 'en'}><Icon name="globe" size={17} />{en ? '中文' : 'EN'}</a>
+      <button class="portal-nav-menu" type="button" aria-label={en ? 'Menu' : '菜单'} aria-controls="portal-navigation" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.portal-nav')!;
+  const menu = header.querySelector<HTMLElement>('.portal-nav-links')!;
+  const button = header.querySelector<HTMLButtonElement>('.portal-nav-menu')!;
+  const groups = menu.querySelectorAll('details');
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-nav-section]')].reverse();
+  const items = [...menu.querySelectorAll<HTMLElement>('[data-nav]')];
+  let highlighted = 'home';
+
+  function updateNavigation() {
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (!sections.length) return;
+    // The short roadmap section can sit fully between two longer sections.
+    const line = Math.max(header.offsetHeight + 12, window.innerHeight / 2);
+    const section = sections.find(item => item.getBoundingClientRect().top <= line);
+    const next = window.scrollY <= 8 ? 'home' : (section?.dataset.navSection ?? 'home');
+    if (next === highlighted) return;
+    for (const item of items) {
+      if (item.dataset.nav === next) item.setAttribute('aria-current', next === 'home' ? 'page' : 'location');
+      else item.removeAttribute('aria-current');
+    }
+    highlighted = next;
+  }
+
+  updateNavigation();
+  window.addEventListener('scroll', updateNavigation, { passive: true });
+  window.addEventListener('resize', updateNavigation);
+  window.addEventListener('pageshow', updateNavigation);
+
+  function closeMenu() {
+    groups.forEach(group => { group.open = false; });
+    menu.classList.remove('is-open');
+    button.setAttribute('aria-expanded', 'false');
+  }
+  button.addEventListener('click', () => {
+    if (menu.classList.contains('is-open')) return closeMenu();
+    menu.classList.add('is-open');
+    button.setAttribute('aria-expanded', 'true');
+    menu.querySelector('a')?.focus({ preventScroll: true });
+  });
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element) || button.contains(event.target)) return;
+    if (!menu.contains(event.target) || event.target.closest('a')) closeMenu();
+  });
+  header.addEventListener('focusout', event => {
+    if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const group = menu.querySelector('details[open]');
+    if (menu.classList.contains('is-open')) button.focus();
+    else group?.querySelector('summary')?.focus();
+    closeMenu();
+  });
+  matchMedia('(max-width: 980px)').addEventListener('change', closeMenu);
+</script>

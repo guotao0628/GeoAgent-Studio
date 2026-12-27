@@ -1,0 +1,44 @@
+---
+import { siteMeta } from '../data/site';
+const { en = false } = Astro.props;
+const packages = en ? [
+  ['GeoAgent Studio Installer', 'Windows x64 installer'],
+  ['GeoAgent Studio Portable', 'Windows x64 portable package'],
+  ['GeoAgent CLI', 'Command-line tool for batch tasks'],
+] : [
+  ['GeoAgent Studio 安装包', 'Windows x64 标准安装包'],
+  ['GeoAgent Studio 便携包', 'Windows x64 便携包'],
+  ['GeoAgent 命令行工具', '面向批量实验与自动化的命令行工具'],
+];
+---
+<section class="inner-content">
+  <div class="container">
+    <div class="content-wide">
+      <h2>{en ? 'Not released · Windows x64' : '尚未发布 · Windows x64'}</h2>
+      <p>{en ? 'GeoAgent Studio is in development. Download links, SHA-256 checksums and release notes will be available after verification.' : 'GeoAgent Studio 仍在开发中。下载地址、SHA-256 校验值和版本说明将在软件完成验收后公开。'}</p>
+      {packages.map(([name, description]) => (
+        <div class="download-row">
+          <div><b>{name}</b><span>{description}</span></div>
+          <span class="status-pill planned">{en ? 'Not released' : '尚未发布'}</span>
+          <span>{en ? 'Date to be confirmed' : '时间待定'}</span>
+          <button class="button button-primary" disabled>{en ? 'Unavailable' : '暂不可用'}</button>
+        </div>
+      ))}
+      <div class="download-row">
+        <div><b>{en ? 'Website repository' : '官网源码仓库'}</b><span>{en ? 'Website updates and feedback' : '官网版本说明和问题反馈'}</span></div>
+        <span class="status-pill">GitHub</span>
+        <span>{en ? 'Public' : '公开入口'}</span>
+        <a class="button button-ghost" href={siteMeta.githubRepoUrl} target="_blank" rel="noreferrer">{en ? 'View repository' : '打开仓库'} ↗</a>
+      </div>
+    </div>
+    <div class="content-wide">
+      <h2>Linux</h2>
+      <p>{en ? 'Linux support is planned for later. No package is available.' : 'Linux 版本属于后续规划，暂不提供下载链接。'}</p>
+    </div>
+    <div class="content-wide">
+      <h2>{en ? 'Feedback' : '反馈与协作'}</h2>
+      <p>{en ? 'Share suggestions, report a problem or tell us about your teaching needs on GitHub.' : '欢迎通过 GitHub 问题区提交功能建议、问题反馈和教学使用意见。'}</p>
+      <a class="button button-primary" href={siteMeta.githubIssuesUrl} target="_blank" rel="noreferrer">{en ? 'Submit an issue' : '提交问题'} ↗</a>
+    </div>
+  </div>
+</section>

@@ -3,48 +3,59 @@ const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const t = (zh: string, english: string) => (en ? english : zh);
 const modules = [
-  ['workbench', 'GeoAgent 工作台', '地图 · 搜索 · 审阅', '产品', '面向遥感与 GIS 研究的统一工作入口，帮助用户查看地理信息、提出问题并审阅结果。', 'A unified entry point for remote sensing and GIS research to explore information, ask questions and review findings.'],
-  ['sensing', '遥感与 GIS', '栅格 · 矢量 · 时间', '能力', '连接影像、图层和时空信息，服务变化分析、空间关系理解和地理表达等场景。', 'Connect imagery, layers and spatiotemporal information for change analysis, spatial understanding and geospatial communication.'],
-  ['agent', '地理智能体', '提问 · 规划 · 辅助', '能力', '把自然语言问题转化为可理解、可检查的分析建议，保留用户对研究过程的决定权。', 'Turn natural-language questions into understandable analysis guidance while keeping research decisions with the user.'],
-  ['models', '大模型能力', '多模态 · 可选', '能力', '探索大模型在地理理解、知识检索和报告生成中的应用，具体接入方式以后续产品公告为准。', 'Explore models for geospatial understanding, retrieval and report generation; concrete integrations will follow public product announcements.'],
-  ['insight', '结果审阅', '地图 · 图表 · 报告', '体验', '以地图、图表和报告呈现分析发现，帮助用户复核结论、引用来源并沟通成果。', 'Present findings through maps, charts and reports so users can review conclusions, sources and outcomes.'],
-  ['education', '教学场景', '课程 · 实验 · 实践', '场景', '服务《地理时空大模型导论》的课程实践、实验演示和学习路径。', 'Support course practice, demonstrations and learning paths for Introduction to Geospatial Spatiotemporal Foundation Models.'],
-  ['enterprise', '行业场景', '团队 · 研究 · 分享', '场景', '面向团队研究、行业应用和私有化需求规划产品能力，详细方案不在官网公开。', 'Plan product directions for team research and industry use; detailed private-deployment plans are not published here.'],
+  ['workbench', t('GeoAgent 工作台', 'GeoAgent workspace'), t('地图 · 搜索 · 审阅', 'Map · Search · Review'), t('产品', 'Product'), '面向遥感与 GIS 研究的统一工作入口，帮助用户查看地理信息、提出问题并审阅结果。', 'A unified entry point for remote sensing and GIS research to explore information, ask questions and review findings.'],
+  ['sensing', t('遥感与 GIS', 'Remote sensing and GIS'), t('栅格 · 矢量 · 时间', 'Raster · Vector · Time'), t('能力', 'Capability'), '连接影像、图层和时空信息，服务变化分析、空间关系理解和地理表达等场景。', 'Connect imagery, layers and spatiotemporal information for change analysis, spatial understanding and geospatial communication.'],
+  ['agent', t('地理智能体', 'Geographic agent'), t('提问 · 规划 · 辅助', 'Ask · Plan · Assist'), t('能力', 'Capability'), '把自然语言问题转化为可理解、可检查的分析建议，保留用户对研究过程的决定权。', 'Turn natural-language questions into understandable analysis guidance while keeping research decisions with the user.'],
+  ['models', t('大模型能力', 'Foundation models'), t('多模态 · 可选', 'Multimodal · Optional'), t('能力', 'Capability'), '探索大模型在地理理解、知识检索和报告生成中的应用，具体接入方式以后续产品公告为准。', 'Explore models for geospatial understanding, retrieval and report generation; concrete integrations will follow public product announcements.'],
+  ['insight', t('结果审阅', 'Review results'), t('地图 · 图表 · 报告', 'Maps · Charts · Reports'), t('体验', 'Experience'), '以地图、图表和报告呈现分析发现，帮助用户复核结论、引用来源并沟通成果。', 'Present findings through maps, charts and reports so users can review conclusions, sources and outcomes.'],
+  ['education', t('教学与科研', 'Education and research'), t('地图 · 观察 · 复核', 'Maps · Observe · Review'), t('场景', 'Scenario'), '对照地图与数据来源，讨论分析依据，尝试复现观察到的变化。', 'Compare maps with their sources, discuss the evidence and try to reproduce observations.'],
+  ['enterprise', t('行业场景', 'Industry'), t('农业 · 城市 · 水系', 'Farms · Cities · Water'), t('场景', 'Scenario'), '探索农业监测、城市发展和水环境调查中的应用方向。', 'Explore potential uses in agriculture, urban development and water monitoring.'],
+] as const;
+const bands = [
+  [t('产品体验', 'Product experience'), ['workbench', 'agent', 'insight']],
+  [t('地理智能', 'Geospatial intelligence'), ['sensing', 'models']],
+  [t('应用场景', 'Applications'), ['education', 'enterprise']],
 ] as const;
 ---
 
 <section class="inner-content architecture-page">
   <div class="container">
-    <div class="architecture-lead">
-      <div>
-        <span class="card-label">GEOAGENT STUDIO · 产品蓝图</span>
-        <h2>{t('围绕地理问题组织产品体验', 'A product experience organized around geospatial questions')}</h2>
-        <p>{t('GeoAgent Studio 聚焦遥感、GIS、大模型和地理智能体的结合，官网公开产品价值、使用场景和概念方向；底层实现方案属于商业机密，不在本页展开。', 'GeoAgent Studio brings together remote sensing, GIS, foundation models and geographic agents. This page presents product value, scenarios and concept direction; implementation details remain confidential.')}</p>
-      </div>
-      <div class="architecture-principles"><span>地理空间</span><span>智能辅助</span><span>可审阅</span></div>
-    </div>
-
     <div class="architecture-workbench">
       <div class="architecture-canvas">
-        <div class="architecture-canvas-head"><b>GeoAgent Studio / 产品地图</b><span>公开概念</span></div>
+        <div class="architecture-canvas-head"><b>GeoAgent Studio / {t('产品地图', 'Product map')}</b><span>{t('公开概念', 'Concept')}</span></div>
         <div class="architecture-diagram">
-          <div class="architecture-band architecture-band-wide"><small>01 · 产品体验</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="workbench"><b>GeoAgent 工作台</b><span>地图 · 搜索 · 审阅</span></button><button class="architecture-node" data-architecture-node="agent"><b>地理智能体</b><span>提问 · 规划 · 辅助</span></button><button class="architecture-node" data-architecture-node="insight"><b>结果审阅</b><span>地图 · 图表 · 报告</span></button></div></div>
-          <div class="architecture-arrow">↓</div>
-          <div class="architecture-band architecture-band-wide"><small>02 · 地理智能</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="sensing"><b>遥感与 GIS</b><span>栅格 · 矢量 · 时间</span></button><button class="architecture-node" data-architecture-node="models"><b>大模型能力</b><span>多模态 · 可选</span></button></div></div>
-          <div class="architecture-arrow">↓</div>
-          <div class="architecture-band architecture-band-wide"><small>03 · 应用场景</small><div class="architecture-node-row"><button class="architecture-node" data-architecture-node="education"><b>教学场景</b><span>课程 · 实验 · 实践</span></button><button class="architecture-node" data-architecture-node="enterprise"><b>行业场景</b><span>团队 · 研究 · 分享</span></button></div></div>
+          {bands.map(([label, ids], index) => (
+            <>
+              {index > 0 && <div class="architecture-arrow" aria-hidden="true"></div>}
+              <div class="architecture-band">
+                <small>0{index + 1} · {label}</small>
+                <div class:list={['architecture-node-row', { pair: ids.length === 2 }]}>
+                  {ids.map(id => {
+                    const [, title, tech] = modules.find(item => item[0] === id)!;
+                    const selected = id === modules[0][0];
+                    return (
+                      <button type="button" class="architecture-node"
+                        data-architecture-node={id} aria-pressed={selected} aria-controls={'detail-' + id}>
+                        <b>{title}</b><span>{tech}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          ))}
         </div>
-        <p class="architecture-caption">{t('这是产品能力蓝图，仅用于公开宣传；底层架构、接口、数据结构和内部方案不在官网公开。', 'This is a public product blueprint. Internal architecture, interfaces, data structures and implementation plans are not published on the website.')}</p>
+        <p class="architecture-caption">{t('选择任一节点，查看对应的产品体验与应用方向。', 'Select a node to explore the proposed product experience.')}</p>
       </div>
       <aside class="architecture-detail" aria-live="polite">
-        {modules.map(([id, title, tech, label, detail, detailEn], index) => <article data-architecture-detail={id} hidden={index !== 0}><span>{label} · {tech}</span><h3>{title}</h3><p>{t(detail, detailEn)}</p><strong>{String(index + 1).padStart(2, '0')}</strong></article>)}
+        {modules.map(([id, title, tech, label, detail, detailEn], index) => <article id={'detail-' + id} data-architecture-detail={id} hidden={index !== 0}><span>{label} · {tech}</span><h3>{title}</h3><p>{t(detail, detailEn)}</p><strong>{String(index + 1).padStart(2, '0')}</strong></article>)}
       </aside>
     </div>
 
     <div class="architecture-check-grid">
-      <article><span>01</span><h3>{t('面向真实地理问题', 'Real geospatial questions')}</h3><p>{t('从遥感影像、GIS 图层和时空信息出发，面向研究、教学和行业应用组织产品体验。', 'Start from remote sensing imagery, GIS layers and spatiotemporal information for research, teaching and industry use.')}</p></article>
-      <article><span>02</span><h3>{t('智能辅助而非替代判断', 'Assistance, not replacement')}</h3><p>{t('大模型和地理智能体用于辅助理解、分析和表达，关键结论仍由用户审阅与确认。', 'Models and geographic agents assist understanding, analysis and communication; users remain responsible for reviewing key conclusions.')}</p></article>
-      <article><span>03</span><h3>{t('公开产品，保留机密', 'Public product, protected know-how')}</h3><p>{t('官网公开产品价值和应用方向，不公开底层实现、内部协议、未发布方案和商业合作信息。', 'The website shares product value and scenarios, while protecting implementation, internal protocols, unpublished plans and commercial information.')}</p></article>
+      <article><span>01</span><h3>{t('选定研究区域', 'Choose a study area')}</h3><p>{t('在地图上标记研究范围，确定对比时段和关注的地理现象。', 'Mark an area on the map and choose the dates and changes to investigate.')}</p></article>
+      <article><span>02</span><h3>{t('结合影像与图层', 'Compare imagery and layers')}</h3><p>{t('把多期影像叠加到 GIS 图层上，查看智能体提出的分析建议。', 'Compare imagery with GIS layers and review the suggestions from a geographic agent.')}</p></article>
+      <article><span>03</span><h3>{t('审阅并分享', 'Review and share')}</h3><p>{t('结合专业知识核验结果，将地图与图表用于课堂演示或研究报告。', 'Check the findings and use the reviewed maps and charts in a lesson or research report.')}</p></article>
     </div>
   </div>
 </section>
@@ -54,7 +65,9 @@ const modules = [
   const details = [...document.querySelectorAll<HTMLElement>('[data-architecture-detail]')];
   nodes.forEach((node) => node.addEventListener('click', () => {
     const id = node.dataset.architectureNode;
-    nodes.forEach((item) => item.classList.toggle('is-selected', item === node));
+    nodes.forEach(item => {
+      item.setAttribute('aria-pressed', String(item === node));
+    });
     details.forEach((detail) => { detail.hidden = detail.dataset.architectureDetail !== id; });
   }));
 </script>

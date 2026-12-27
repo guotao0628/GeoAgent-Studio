@@ -1,0 +1,69 @@
+---
+import { releases } from '../data/releases';
+import MilestoneList from './MilestoneList.astro';
+import Icon from './Icon.astro';
+
+interface Props { en: boolean }
+const { en } = Astro.props;
+const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
+---
+<div class="inner-content">
+  <div class="container roadmap-layout">
+    <section aria-labelledby="milestone-title">
+      <h2 id="milestone-title">{en ? 'Development status' : '产品开发进展'}</h2>
+      <MilestoneList en={en} />
+      <p>{en ? 'These are development stages. The scope and date of the first release are still to be confirmed.' : '以上为各方向当前进展，首发范围和时间待公布。'}</p>
+      <a class="text-action" href={base + 'download/'}>{en ? 'Release status' : '查看发行状态'} <Icon name="arrow" /></a>
+    </section>
+    <section id="history" aria-labelledby="history-title">
+      <div class="history-heading">
+        <h2 id="history-title">{en ? 'Website updates' : '官网更新记录'}</h2>
+        <a href={base + 'rss.xml'} aria-label={en ? 'Subscribe to website updates via RSS' : '通过 RSS 订阅官网更新'}><Icon name="rss" size={15} /> RSS</a>
+      </div>
+      <p>{en ? 'These versions track changes to the website. The software has yet to be released.' : '版本号仅对应官网，软件尚未发布。'}</p>
+      {releases.map((release, index) => (
+        <details open={index === 0} id={'v' + release.version}>
+          <summary>
+            <span class="version">v{release.version}</span>
+            <time datetime={release.date}>{release.date}</time>
+            <Icon name="next" size={16} />
+            <strong>{en ? release.titleEn : release.title}</strong>
+          </summary>
+          <p>{(en ? release.notesEn : release.notes).join(' ')}</p>
+        </details>
+      ))}
+    </section>
+  </div>
+</div>
+
+<style>
+  .roadmap-layout { display: grid; grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr); align-items: start; gap: clamp(38px, 6vw, 90px); }
+  h2 { margin: 0 0 28px; font-size: clamp(1.45rem, 2.2vw, 1.95rem); line-height: 1.3; letter-spacing: -.02em; }
+  #history { background: #0b2235; border: 1px solid #24475c; border-radius: 16px; padding: clamp(20px, 2.2vw, 32px); }
+  .history-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .history-heading h2 { font-size: 1.25rem; margin: 0; }
+  .history-heading a { color: #77deca; display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; }
+  p { color: var(--ink-soft); font-size: .92rem; line-height: 1.75; margin: 12px 0 18px; }
+  details { border-top: 1px solid #27465b; }
+  details:last-child { margin-bottom: -12px; }
+  summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 7px 14px;
+    padding: 16px 0;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .version { color: #6ce2ce; font-weight: 650; }
+  time { color: #a8bfd0; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  strong { grid-column: 1 / -1; font-weight: 550; line-height: 1.5; }
+  summary :global(svg) { color: #90acbf; transition: transform .18s; }
+  details[open] :global(svg) { color: var(--mint); transform: rotate(90deg); }
+  details p { margin-top: -6px; }
+  a:hover, summary:is(:hover, :focus-visible) { color: #82ecd7; }
+  @media (max-width: 840px) {
+    .roadmap-layout { grid-template-columns: 1fr; }
+  }
+</style>

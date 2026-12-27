@@ -1,0 +1,92 @@
+---
+import { siteMeta } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props { en: boolean }
+const { en } = Astro.props;
+const root = import.meta.env.BASE_URL;
+const base = en ? root + 'en/' : root;
+const columns = [
+  { name: en ? 'Product' : '产品', items: [
+    ['software', '产品概览', 'Overview'],
+    ['screens', '概念界面', 'Concept screens'],
+    ['updates', '公开路线', 'Roadmap'],
+    ['download', '发行状态', 'Release status'],
+  ] },
+  { name: en ? 'Resources' : '相关资源', items: [
+    ['book', '配套书稿', 'Companion book'],
+    ['applications', '应用场景', 'Applications'],
+    ['faq', '常见问题', 'FAQ'],
+    ['search', '站内搜索', 'Search'],
+  ] },
+];
+---
+<footer class="portal-footer">
+  <div class="container">
+    <div class="footer-columns">
+      <div class="footer-identity">
+        <a class="brand" href={base}>
+          <img class="brand-mark-image" src={root + 'brand/geoagent-mark.svg'} alt="" />
+          <span>GeoAgent <em>Studio</em></span>
+        </a>
+        <p>{en ? 'A geospatial AI workspace for remote sensing and GIS.' : '面向遥感与 GIS 的地理智能工作台'}</p>
+        <a class="subscribe" href={base + 'rss.xml'}><Icon name="rss" size={16} />{en ? 'Website updates via RSS' : '订阅官网更新'}</a>
+      </div>
+      {columns.map(({ name, items }) => (
+        <nav aria-label={en ? 'Footer · ' + name : '页脚 · ' + name}>
+          <h2>{name}</h2>
+          {items.map(([slug, zh, english]) => <a href={base + slug + '/'}>{en ? english : zh}</a>)}
+        </nav>
+      ))}
+      <div id="contact" class="footer-contact">
+        <h2>{en ? 'Contact' : '联系与反馈'}</h2>
+        <a href={base + 'about/'}>{en ? 'About GeoAgent Studio' : '关于 GeoAgent Studio'}</a>
+        <a href={'mailto:' + siteMeta.contact}><Icon name="mail" size={16} />{siteMeta.contact}</a>
+        <a href={siteMeta.githubIssuesUrl}><Icon name="feedback" size={16} />{en ? 'Send feedback' : '提交反馈'}</a>
+        <a href={siteMeta.githubRepoUrl}><Icon name="external" size={16} />{en ? 'Website on GitHub' : '官网 GitHub 仓库'}</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>{en ? siteMeta.copyrightEn : siteMeta.copyrightZh}</span>
+      <a href={base + 'license/'}>{en ? 'Copyright and license' : '版权与许可'}</a>
+      <a class="footer-version" href={base + 'updates/#history'}>{en ? 'Website v' : '官网 v'}{siteMeta.version} · <time datetime={siteMeta.updatedAt}>{siteMeta.updatedAt}</time></a>
+      <a class="back-top" href="#top" aria-label={en ? 'Back to top' : '返回顶部'}><Icon name="up" /></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .portal-footer { background: #04111e; border-top: 1px solid #1d3b50; color: #b0c5d5; font-size: .92rem; }
+  .footer-columns {
+    display: grid;
+    grid-template-columns: 1.65fr .85fr 1fr 1fr;
+    gap: clamp(20px, 4vw, 68px);
+    padding: 54px 0 40px;
+  }
+  .footer-columns > * { display: grid; align-content: start; justify-items: start; }
+  h2 { margin: 0 0 12px; color: var(--white); font-size: 1rem; font-weight: 650; }
+  .footer-columns a, .footer-contact span { display: inline-flex; gap: 9px; align-items: center; min-height: 34px; }
+  .brand { font-size: 1.27rem; color: white; line-height: 1.2; }
+  .footer-identity p { margin: 14px 0; max-width: 28ch; line-height: 1.75; text-wrap: balance; }
+  .subscribe, .footer-contact :global(svg) { color: #60d6c2; }
+  .footer-legal { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 26px; padding: 20px 0; color: #9db4c7; font-size: .83rem; border-top: 1px solid #1d394d; }
+  .footer-version { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .back-top { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #31526a; border-radius: 10px; color: #dceaf4; }
+  a { transition: color .18s, border-color .18s; }
+  a:is(:hover, :focus-visible) { color: #6be7d1; border-color: currentColor; }
+  @media (max-width: 940px) {
+    .footer-columns { grid-template-columns: 1fr 1fr 1.2fr; gap: 26px; padding: 36px 0 28px; }
+    .footer-identity { grid-column: 1 / -1; }
+    .footer-identity p { max-width: none; margin: 8px 0; }
+    .footer-legal { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; }
+    .back-top { grid-column: 2; grid-row: 1 / 3; }
+    .footer-version { margin: 0; grid-column: 1 / -1; }
+    .footer-legal a { justify-self: start; }
+  }
+  @media (max-width: 620px) {
+    .footer-columns { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+    .footer-contact { grid-column: 1 / -1; }
+    .footer-columns a { min-height: 40px; }
+    h2 { margin-bottom: 6px; }
+  }
+</style>

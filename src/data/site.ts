@@ -3,14 +3,8 @@ export const siteMeta = {
   siteUrl: 'https://guotao0628.github.io',
   bookTitle: '地理时空大模型导论',
   bookTitleEn: 'Introduction to Geospatial Spatiotemporal Foundation Models',
-  version: '0.1.5',
-  updatedAt: '2026-12-25',
-  authors: ['王学恭', '郭涛', '白洁'],
-  authorsEn: ['Xuegong Wang', 'Tao Guo', 'Jie Bai'],
-  publisher: '中国农业科学技术出版社',
-  publisherEn: 'China Agricultural Science and Technology Press',
-  maintainer: '郭涛',
-  maintainerEn: 'Tao Guo',
+  version: '0.3.0',
+  updatedAt: '2026-12-27',
   contact: 'guotao3s@163.com',
   copyright: '© 2026 GeoAgent Studio. All rights reserved.',
   copyrightZh: '© 2026 GeoAgent Studio。保留所有权利。',
@@ -20,10 +14,6 @@ export const siteMeta = {
   bookStatus: 'writing',
   softwareStatus: 'in-development',
   releaseStatus: 'not-released',
-  bookSubmission: '2027年1月底',
-  bookSubmissionEn: 'late January 2027',
-  bookPublication: '2027年8月',
-  bookPublicationEn: 'August 2027',
   primaryPlatform: 'Windows x64',
   packageFormats: ['installer', 'portable'],
   linuxStatus: 'planned',
@@ -32,4 +22,7 @@ export const siteMeta = {
   githubIssuesUrl: 'https://github.com/guotao0628/GeoAgent-Studio/issues',
   suggestedRepository: 'GeoAgent-Studio',
 };
+
+// Use the same absolute base for HTML metadata, RSS and crawler endpoints.
+export const siteRoot = new URL(import.meta.env.BASE_URL, import.meta.env.SITE || siteMeta.siteUrl);
 

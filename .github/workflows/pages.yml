@@ -44,6 +44,8 @@ jobs:
         env:
           SITE_BASE: /GeoAgent-Studio/
           SITE_ORIGIN: https://guotao0628.github.io
+      - name: Check bilingual pages and public content
+        run: node scripts/check-site.mjs
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

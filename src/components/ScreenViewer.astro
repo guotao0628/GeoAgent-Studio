@@ -1,0 +1,146 @@
+---
+import { conceptScreens } from '../data/screens';
+import Icon from './Icon.astro';
+interface Props { en?: boolean; gallery?: boolean; lazy?: boolean }
+const { en = false, gallery = false, lazy = false } = Astro.props;
+const screens = conceptScreens.map(screen => ({
+  src: import.meta.env.BASE_URL + 'images/' + screen.image,
+  title: en ? screen.titleEn : screen.title,
+  label: en ? screen.labelEn : screen.label,
+  detail: en ? screen.detailEn : screen.detail,
+}));
+const notice = en ? 'Design concept · Software in development' : '概念界面 · 软件开发中';
+---
+<div class="screen-viewer">
+  <div class={gallery ? 'screen-gallery' : 'single-screen'}>
+    {(gallery ? screens : screens.slice(0, 1)).map((screen, index) => (
+      <figure class:list={gallery ? ['screen-card', { 'screen-featured': index === 0 }] : ['concept-ui']}>
+        <a class="preview-image" href={screen.src} data-index={index} aria-haspopup="dialog"
+          aria-label={(en ? 'Enlarge ' : '放大查看') + screen.title}>
+          <img src={screen.src} width="1672" height="941" alt={screen.title}
+            loading={lazy || index > 0 ? 'lazy' : 'eager'} decoding="async" />
+          <span class="zoom-indicator"><Icon name="magnify" size={19} /></span>
+        </a>
+        {gallery
+          ? <figcaption><span>{screen.label}</span><h3>{screen.title}</h3><p>{screen.detail}</p></figcaption>
+          : <figcaption>{notice}</figcaption>}
+      </figure>
+    ))}
+  </div>
+  <dialog aria-labelledby="viewer-title" data-screens={JSON.stringify(screens)}>
+    <div class="viewer-top">
+      <span>{notice}</span>
+      <button type="button" class="full-toggle" data-expand={en ? 'Fullscreen' : '全屏查看'} data-shrink={en ? 'Exit fullscreen' : '退出全屏'}
+        aria-label={en ? 'Fullscreen' : '全屏查看'}><Icon name="expand" /><Icon name="shrink" /></button>
+      <button type="button" class="close-viewer" aria-label={en ? 'Close' : '关闭'}><Icon name="close" size={22} /></button>
+    </div>
+    <div class="viewer-stage"><img alt="" /></div>
+    <div class="viewer-bottom">
+      <button type="button" class="previous" aria-label={en ? 'Previous image' : '上一张'}><Icon name="previous" /></button>
+      <div aria-live="polite" aria-atomic="true"><strong id="viewer-title"></strong><span class="viewer-count"></span></div>
+      <button type="button" class="next" aria-label={en ? 'Next image' : '下一张'}><Icon name="next" /></button>
+    </div>
+  </dialog>
+</div>
+<script>
+  const viewer = document.querySelector<HTMLElement>('.screen-viewer')!;
+  const dialog = viewer.querySelector('dialog')!;
+  const screens: { src: string; title: string }[] = JSON.parse(dialog.dataset.screens!);
+  const stage = dialog.querySelector<HTMLImageElement>('.viewer-stage img')!;
+  const full = dialog.querySelector<HTMLButtonElement>('.full-toggle')!;
+  let index = 0;
+
+  function display(at: number) {
+    index = (at + screens.length) % screens.length;
+    stage.src = screens[index].src;
+    stage.alt = screens[index].title;
+    dialog.querySelector('#viewer-title')!.textContent = stage.alt;
+    dialog.querySelector('.viewer-count')!.textContent = (index + 1) + ' / ' + screens.length;
+  }
+
+  viewer.querySelectorAll<HTMLAnchorElement>('.preview-image').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || !dialog.showModal) return;
+      event.preventDefault();
+      display(Number(link.dataset.index));
+      dialog.showModal();
+      dialog.querySelector<HTMLButtonElement>('.close-viewer')?.focus();
+    });
+  });
+  dialog.querySelector('.previous')!.addEventListener('click', () => display(index - 1));
+  dialog.querySelector('.next')!.addEventListener('click', () => display(index + 1));
+  dialog.querySelector('.close-viewer')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') display(index - 1);
+    if (event.key === 'ArrowRight') display(index + 1);
+  });
+  let start: Touch | undefined;
+  stage.addEventListener('touchstart', event => { start = event.touches.length === 1 ? event.touches[0] : undefined; });
+  stage.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) display(index + (dx < 0 ? 1 : -1));
+    start = undefined;
+  });
+
+  // A modal dialog cannot itself enter the Fullscreen API. Expand the document
+  // and keep the dialog in its top layer, with a CSS fallback on mobile browsers.
+  let ownsFullscreen = false;
+  function expand(value: boolean) {
+    dialog.classList.toggle('is-full', value);
+    full.setAttribute('aria-label', (value ? full.dataset.shrink : full.dataset.expand)!);
+  }
+  function exitViewerFullscreen() {
+    expand(false);
+    if (ownsFullscreen && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    ownsFullscreen = false;
+  }
+  full.addEventListener('click', async () => {
+    if (dialog.classList.contains('is-full')) return exitViewerFullscreen();
+    expand(true);
+    if (document.fullscreenEnabled && !document.fullscreenElement) {
+      try {
+        await document.documentElement.requestFullscreen();
+        ownsFullscreen = true;
+        if (!dialog.open || !dialog.classList.contains('is-full')) exitViewerFullscreen();
+      } catch { /* Keep the viewport-sized dialog. */ }
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && ownsFullscreen) exitViewerFullscreen();
+  });
+  dialog.addEventListener('close', exitViewerFullscreen);
+</script>
+<style>
+  .preview-image { position: relative; display: block; cursor: zoom-in; }
+  .preview-image img { display: block; width: 100%; height: auto; }
+  .zoom-indicator { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 36px; height: 36px; background: #041629d9; color: white; border: 1px solid #ffffff50; border-radius: 8px; }
+  .preview-image:is(:hover, :focus-visible) .zoom-indicator { color: var(--mint); border-color: currentColor; }
+  .concept-ui { margin: 0; padding: 0; overflow: hidden; border-radius: 12px; background: #081f32; }
+  .concept-ui img { border-radius: 0; }
+  .concept-ui figcaption { padding: 10px 16px; color: #b5ccd9; font-size: .8rem; }
+  :global(html:has(.screen-viewer dialog[open])) { overflow: hidden; }
+  dialog { width: min(94vw, 1640px); height: min(92dvh, calc(53vw + 106px)); max-height: 100dvh; max-width: 100vw; padding: 0; color: var(--white); background: #051422; border: 1px solid #28435a; border-radius: 14px; }
+  dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  dialog::backdrop { background: rgb(1 8 16 / 88%); }
+  dialog.is-full { width: 100vw; height: 100dvh; border: none; border-radius: 0; }
+  .viewer-stage { display: grid; place-items: center; overflow: hidden; }
+  .viewer-stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; touch-action: pan-y pinch-zoom; }
+  .viewer-top, .viewer-bottom { display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: #0b2235; }
+  .viewer-top span { margin-right: auto; font-size: .82rem; color: #b7cede; }
+  .viewer-bottom { justify-content: space-between; text-align: center; font-size: .92rem; }
+  .viewer-count { display: inline-block; margin-inline: 14px; color: var(--mint); font-variant-numeric: tabular-nums; }
+  dialog button { flex: 0 0 40px; height: 40px; display: grid; place-items: center; border: none; color: inherit; cursor: pointer; border-radius: 8px; background: #123248; }
+  dialog button:hover { color: var(--mint); }
+  .full-toggle :global(svg:last-child), .is-full .full-toggle :global(svg:first-child) { display: none; }
+  .is-full .full-toggle :global(svg:last-child) { display: block; }
+  @media (max-width: 720px) {
+    dialog { height: min(94dvh, calc(53vw + 152px)); }
+    .viewer-top, .viewer-bottom { padding: 8px; font-size: .82rem; gap: 4px; }
+    .viewer-count { display: block; margin: 4px 0 0; }
+  }
+</style>

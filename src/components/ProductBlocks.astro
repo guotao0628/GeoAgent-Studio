@@ -1,0 +1,119 @@
+---
+import { productCopy } from '../data/portal';
+import Icon from './Icon.astro';
+
+interface Props {
+  en: boolean;
+  block: 'capabilities' | 'strengths' | 'workflow' | 'scenarios' | 'trust';
+  compact?: boolean;
+}
+const { en, block, compact = false } = Astro.props;
+const { capabilities, strengths, workflow, scenarios, trust } = productCopy(en);
+const root = import.meta.env.BASE_URL;
+const base = root + (en ? 'en/' : '');
+---
+{block === 'capabilities' && (
+  <div class="capabilities">
+    {capabilities.map(([icon, title, detail]) =>
+      <article class="value-card">
+        <Icon name={icon} size={29} />
+        <h3>{title}</h3>
+        <p>{detail}</p>
+      </article>)}
+  </div>
+)}
+{block === 'strengths' && (
+  <div class="strengths">
+    {strengths.map(([title, detail], i) => (
+      <article>
+        <span aria-hidden="true">0{i + 1}</span>
+        <h3>{title}</h3><p>{detail}</p>
+      </article>
+    ))}
+  </div>
+)}
+{block === 'workflow' && (
+  <ol class:list={['steps', { compact }]} role="list">
+    {workflow.map(([icon, title, detail], i) => (
+      <li>
+        <div class="step-icon"><Icon name={icon} size={24} /></div>
+        <div><span aria-hidden="true">0{i+1}</span><h3>{title}</h3>{!compact && <p>{detail}</p>}</div>
+      </li>
+    ))}
+  </ol>
+)}
+{block === 'scenarios' && (
+  <div class:list={['applications', { compact }]}>
+    {scenarios.map(([key, label, title, detail, question]) => {
+      const Tag = compact ? 'a' : 'article';
+      return (
+        <Tag class="scenario-card" id={compact ? undefined : key} href={compact ? base + 'applications/#' + key : undefined}>
+          <img src={root + 'images/geoagent-scene-' + key + '.webp'} alt="" loading="lazy" decoding="async" width="860" height="484" />
+          <div>
+            <span>{label} {compact && <Icon name="arrow" />}</span>
+            <h3>{title}</h3><p>{detail}</p>
+            {!compact && <p class="question">{question}</p>}
+          </div>
+        </Tag>
+      );
+    })}
+  </div>
+)}
+{block === 'trust' && (
+  <div class="trust">
+    {trust.map(([title, detail]) => <article><h3><Icon name="check" size={19} />{title}</h3><p>{detail}</p></article>)}
+  </div>
+)}
+<style>
+  h3 { margin: 13px 0 8px; font-size: 1.18rem; line-height: 1.4; text-wrap: balance; }
+  article p, li p, .scenario-card p { color: #b6ccdc; margin: 0; font-size: .96rem; line-height: 1.75; }
+  .capabilities, .applications, .trust, .strengths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .value-card, .scenario-card { border: 1px solid #25475d; border-radius: 14px; background: #0c2438; overflow: hidden; }
+  .value-card { padding: 26px; }
+  .value-card :global(svg), .trust :global(svg) { color: #65e5ca; flex-shrink: 0; }
+  .strengths { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 28px; }
+  .strengths article { border-top: 1px solid #35566a; padding: 16px 12px 0 0; }
+  span { color: #60ddc6; font-size: .86rem; font-weight: 650; letter-spacing: .04em; }
+  .strengths h3 { margin-top: 9px; }
+  .applications:not(.compact) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; }
+  .scenario-card img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+  .scenario-card > div { padding: 21px 24px 25px; }
+  .scenario-card span { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .scenario-card h3 { margin-top: 10px; font-size: 1.24rem; }
+  .scenario-card .question { margin-top: 16px; padding-top: 14px; border-top: 1px solid #315165; color: #e4f2f5; }
+  .scenario-card:target { border-color: var(--mint); }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: flex; align-items: start; gap: 24px; position: relative; padding-bottom: 28px; }
+  .steps li:last-child { padding-bottom: 0; }
+  .step-icon { flex: none; display: grid; place-items: center; width: 54px; height: 54px; color: var(--mint); border: 1px solid #28726e; background: #0a323c; border-radius: 50%; }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; width: 1px; background: #2c676b; left: 27px; top: 54px; bottom: 0; }
+  .steps h3 { margin: 1px 0 5px; }
+  .steps.compact { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); }
+  .compact li { padding: 0; flex-direction: column; align-items: center; text-align: center; gap: 11px; }
+  .compact li:not(:last-child)::after, .compact li:not(:first-child)::before {
+    content: ""; position: absolute; width: calc(50% - 34px); height: 1px;
+    background: #326574; top: 27px; left: 0;
+  }
+  .compact li:not(:last-child)::after { left: auto; right: 0; }
+  .compact h3 { font-size: 1.02rem; padding: 0 6px; margin-bottom: 0; }
+  .trust { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
+  .trust h3 { display: flex; align-items: center; gap: 10px; margin-top: 0; }
+  @media(max-width: 1000px) {
+    .capabilities, .strengths, .applications { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .steps.compact { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 26px; }
+    .compact li:nth-child(3)::after, .compact li:nth-child(4)::before { display: none; }
+  }
+  @media(max-width: 630px) {
+    .capabilities, .applications, .applications:not(.compact), .trust { grid-template-columns: 1fr; gap: 16px; }
+    .strengths { gap: 20px 16px; }
+    .strengths article { padding-right: 0; }
+    .strengths h3 { font-size: 1.05rem; }
+    .strengths p { font-size: .9rem; }
+    .value-card { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; padding: 20px; }
+    .value-card :global(svg) { grid-row: span 2; }
+    .value-card h3 { margin: 0; font-size: 1.06rem; }
+    .steps li { gap: 12px; }
+    .compact h3 { font-size: .9rem; padding-inline: 3px; }
+    .scenario-card > div { padding: 18px; }
+  }
+</style>
