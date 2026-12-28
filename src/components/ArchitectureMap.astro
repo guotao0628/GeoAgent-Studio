@@ -5,11 +5,11 @@ const t = (zh: string, english: string) => (en ? english : zh);
 const modules = [
   ['workbench', t('GeoAgent 工作台', 'GeoAgent workspace'), t('地图 · 搜索 · 审阅', 'Map · Search · Review'), t('产品', 'Product'), '面向遥感与 GIS 研究的统一工作入口，帮助用户查看地理信息、提出问题并审阅结果。', 'A unified entry point for remote sensing and GIS research to explore information, ask questions and review findings.'],
   ['sensing', t('遥感与 GIS', 'Remote sensing and GIS'), t('栅格 · 矢量 · 时间', 'Raster · Vector · Time'), t('能力', 'Capability'), '连接影像、图层和时空信息，服务变化分析、空间关系理解和地理表达等场景。', 'Connect imagery, layers and spatiotemporal information for change analysis, spatial understanding and geospatial communication.'],
-  ['agent', t('地理智能体', 'Geographic agent'), t('提问 · 规划 · 辅助', 'Ask · Plan · Assist'), t('能力', 'Capability'), '把自然语言问题转化为可理解、可检查的分析建议，保留用户对研究过程的决定权。', 'Turn natural-language questions into understandable analysis guidance while keeping research decisions with the user.'],
+  ['agent', t('地理智能体', 'Geographic agent'), t('提问 · 规划 · 辅助', 'Ask · Plan · Assist'), t('能力', 'Capability'), '从地图选区生成可修改的计划。规划中的多智能体协作支持分工分析和独立复核。', 'Review a plan for a map selection. Planned multi-agent workflows divide tasks and allow independent checks.'],
   ['models', t('大模型能力', 'Foundation models'), t('多模态 · 可选', 'Multimodal · Optional'), t('能力', 'Capability'), '探索大模型在地理理解、知识检索和报告生成中的应用，具体接入方式以后续产品公告为准。', 'Explore models for geospatial understanding, retrieval and report generation; concrete integrations will follow public product announcements.'],
   ['insight', t('结果审阅', 'Review results'), t('地图 · 图表 · 报告', 'Maps · Charts · Reports'), t('体验', 'Experience'), '以地图、图表和报告呈现分析发现，帮助用户复核结论、引用来源并沟通成果。', 'Present findings through maps, charts and reports so users can review conclusions, sources and outcomes.'],
-  ['education', t('教学与科研', 'Education and research'), t('地图 · 观察 · 复核', 'Maps · Observe · Review'), t('场景', 'Scenario'), '对照地图与数据来源，讨论分析依据，尝试复现观察到的变化。', 'Compare maps with their sources, discuss the evidence and try to reproduce observations.'],
-  ['enterprise', t('行业场景', 'Industry'), t('农业 · 城市 · 水系', 'Farms · Cities · Water'), t('场景', 'Scenario'), '探索农业监测、城市发展和水环境调查中的应用方向。', 'Explore potential uses in agriculture, urban development and water monitoring.'],
+  ['education', t('教学与科研', 'Education and research'), t('地图 · 观察 · 复核', 'Maps · Observe · Review'), t('场景', 'Scenario'), '免费教育版计划支持离线实验、地理技能创作和个人科研复现。', 'Education plans include offline experiments, reusable geographic skills and research reproduction.'],
+  ['enterprise', t('机构协作', 'Organizations'), t('农业 · 城市 · 水系', 'Farms · Cities · Water'), t('场景', 'Scenario'), '商业企业版计划支持跨团队项目、周期监测和成果审批归档。', 'Enterprise plans include shared projects, scheduled monitoring and approval of results.'],
 ] as const;
 const bands = [
   [t('产品体验', 'Product experience'), ['workbench', 'agent', 'insight']],
@@ -20,6 +20,7 @@ const bands = [
 
 <section class="inner-content architecture-page">
   <div class="container">
+    <h2>{t('从地图到团队复核','From map to team review')}</h2>
     <div class="architecture-workbench">
       <div class="architecture-canvas">
         <div class="architecture-canvas-head"><b>GeoAgent Studio / {t('产品地图', 'Product map')}</b><span>{t('公开概念', 'Concept')}</span></div>

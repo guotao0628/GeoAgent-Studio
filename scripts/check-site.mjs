@@ -132,6 +132,14 @@ for (const path of pages) {
   assert.match(footer, /href="#top"/);
   const content = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.ok(content, path);
+  const headings = [...content.matchAll(/<h([1-6])\b/g)].map(m => Number(m[1]));
+  assert.equal(headings[0], 1, path);
+  headings.slice(1).forEach((level,i) => assert.ok(level <= headings[i]+1, path+' heading jump'));
+  for (const code of ['zh-CN','en','x-default']) {
+    const routePath = preferred.slice(root.href.length).replace(/^en\//,'');
+    const href = new URL((code === 'en' ? 'en/' : '') + routePath, root).href;
+    assert.ok(html.includes('hreflang="'+code+'" href="'+href+'"'), path + ' alternate ' + code);
+  }
   if (!en) assert.doesNotMatch(content, /FUTURE RELEASE GUIDE|LAB 0\d|>development<|PUBLIC ROADMAP|GEOSPATIAL FOUNDATION MODELS/i, path);
   for (const [, ref] of html.matchAll(/\s(?:href|src|data-src)="([^"]+)"/g)) {
     const target = new URL(ref, url);
@@ -160,13 +168,18 @@ for (const lang of ['', 'en/']) {
   assert.ok(page('resources').includes('book/#outline'));
   for (const html of [home, page('software'), page('screens')]) assert.match(html, /<dialog /);
   assert.equal(page('screens').match(/class="preview-image"/g)?.length, 5);
+  assert.equal(page('editions').match(/scope="row"/g)?.length,17);
+  assert.ok(page('workflow').includes('data-experiment'));
+  for (const term of ['HTML','Markdown','GeoAI',lang?'knowledge base':'知识库',lang?'multi-agent':'多智能体']) {
+    assert.ok([...page('search').matchAll(/data-search-item="([^"]+)"/g)].some(m=>m[1].toLowerCase().includes(term.toLowerCase())),term);
+  }
   const feed = read(lang + 'rss.xml');
   assert.ok(feed.includes('<link>' + new URL(lang, root) + '</link>'));
   assert.ok(feed.includes('v' + version));
   const updates = page('updates');
   for (const html of [home, updates]) {
     const states = [...html.matchAll(/<li\b[^>]*data-state="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(states, ['current', 'validation', 'validation', 'validation', 'planned', 'planned', 'undated']);
+    assert.deepEqual(states, ['current', 'validation', 'current', 'planned', 'planned', 'undated']);
     const planned = [...html.matchAll(/<li\b[^>]*data-state="planned"[^>]*>([\s\S]*?)<\/li>/g)];
     assert.match(planned[0][1], lang ? /Education/ : /免费教育版/);
     assert.match(planned[1][1], lang ? /Enterprise/ : /商业企业版/);

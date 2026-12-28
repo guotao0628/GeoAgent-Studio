@@ -13,21 +13,30 @@ const current = active === 'downloads' ? 'download' : active;
 const groups = [
   { key: 'product', name: en ? 'Product' : '产品', links: [
     ['software', '产品概览', 'Overview'],
-    ['editions', '版本对比', 'Compare editions'],
     ['features', '核心能力', 'Core capabilities'],
+    ['agents', '地理智能体', 'Geographic agents'],
+    ['geoai', '大模型与 GeoAI', 'Models and GeoAI'],
     ['software#strengths', '产品特色', 'Key strengths'],
     ['architecture', '产品蓝图', 'Product blueprint'],
     ['screens', '概念界面', 'Concept screens'],
   ] },
+  { key: 'editions', name: en ? 'Editions' : '产品版本', links: [
+    ['education', '免费教育版', 'Education'],
+    ['enterprise', '商业企业版', 'Enterprise'],
+    ['editions', '版本对比', 'Compare editions'],
+  ] },
   { key: 'applications', name: en ? 'Applications' : '应用场景', links: [
     ['applications', '全部场景', 'All applications'],
     ['applications#sensing', '遥感分析', 'Remote sensing'],
-    ['applications#resources', 'GIS 分析', 'GIS analysis'],
-    ['applications#industry', '行业应用', 'Industry'],
+    ['applications#industry', '农业与生态监测', 'Agriculture and ecology'],
+    ['applications#urban', '城市发展研究', 'Urban development'],
+    ['applications#resources', '自然资源调查', 'Natural resources'],
+    ['applications#research', '水环境与地表变化', 'Water and land change'],
     ['practice', '教学与科研', 'Education and research'],
   ] },
   { key: 'explore', name: en ? 'Explore' : '探索', links: [
     ['workflow', '智能分析流程', 'Analysis workflow'],
+    ['reproduction', '实验复现与成果核验', 'Reproduction and verification'],
     ['security', '可信地理智能', 'Trust and data use'],
     ['docs', '产品说明', 'Product guide'],
     ['faq', '常见问题', 'FAQ'],

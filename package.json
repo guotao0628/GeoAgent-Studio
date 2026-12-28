@@ -1,6 +1,6 @@
 {
   "name": "geoagent-website",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.25.0",
@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro build",
+    "build": "astro build && node scripts/index-search.mjs",
     "preview": "astro preview",
     "version:check": "node scripts/check-version.mjs"
   },

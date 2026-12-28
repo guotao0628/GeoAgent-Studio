@@ -1,5 +1,12 @@
 export const releases = [
   {
+    version: '0.6.0', date: '2026-12-28', status: 'development',
+    title: '地理智能体、GeoAI 与实验复现专题',
+    titleEn: 'Geographic agents, GeoAI and reproducible experiments',
+    notes: ['新增教育版与企业版专题和功能对照表。通过河岸交互示例探索分析范围的影响，更新双语搜索、教学场景和开发路线。软件尚未发布。'],
+    notesEn: ['Explore Education and Enterprise, compare planned capabilities and adjust a river buffer in an interactive example. Updated search, teaching scenarios and the roadmap. The software remains unreleased.'],
+  },
+  {
     version: '0.5.0', date: '2026-12-28', status: 'development',
     title: '免费教育版与商业企业版规划',
     titleEn: 'Plans for Education and Enterprise',

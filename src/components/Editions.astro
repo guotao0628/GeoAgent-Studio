@@ -4,6 +4,19 @@ interface Props { en: boolean }
 const { en } = Astro.props;
 const t = (zh: string, english: string) => en ? english : zh;
 const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
+const shared = t('两版共用','Shared');
+const matrix = [
+  ...[t('遥感与 GIS 分析','Remote sensing and GIS'),t('地理时空大模型实验','Geospatial model experiments'),t('GeoAI 实验','GeoAI experiments'),t('本机多智能体协作','Local multi-agent collaboration'),t('地理技能创作','Geographic skill creation'),t('实验复现','Reproducible experiments'),t('报告导出','Report exports'),t('离线使用','Offline use')].map(label => [label,shared,shared]),
+  [t('知识库','Knowledge base'),t('个人','Personal'),t('个人与组织','Personal and shared')],
+  [t('模型管理','Models'),t('个人管理','Personal settings'),t('组织统一管理','Organization controls')],
+  [t('任务处理','Tasks'),t('本机任务','Local jobs'),t('集中任务管理','Managed jobs')],
+  [t('地理监测','Monitoring'),t('手动运行','Manual runs'),t('周期监测与告警','Schedules and alerts')],
+  [t('教学管理','Teaching'),t('个人实验','Individual work'),t('班级管理与集中评阅','Classes and grading')],
+  [t('科研协作','Research'),t('个人项目','Individual projects'),t('团队项目','Team projects')],
+  [t('成果管理','Results'),t('个人成果','Personal records'),t('集中审批与归档','Approval and archiving')],
+  [t('计算资源','Compute'),t('本机资源','Local resources'),t('共享计算资源','Shared resources')],
+  [t('软件费用','Software fees'),t('免费','Free'),t('商业授权，待公布','Commercial, price pending')],
+];
 const editions = [
   {
     title: t('免费教育版', 'Education'),
@@ -41,6 +54,11 @@ const editions = [
         </article>
       ))}
     </div>
+    <table>
+      <caption>{t('功能规划对照 · 两版尚未发布','Planned capabilities · Neither edition is available yet')}</caption>
+      <thead><tr><th scope="col">{t('功能方向','Capability')}</th>{editions.map((item,i)=><th scope="col"><a href={base+(i?'enterprise/':'education/')}>{item.title} →</a></th>)}</tr></thead>
+      <tbody>{matrix.map(([label,edu,org])=><tr><th scope="row">{label}</th><td>{edu}</td><td>{org}</td></tr>)}</tbody>
+    </table>
     <p>{t('教育版计划免收软件使用费。第三方模型、数据和云资源可能另行收费。企业版定价和许可条款待公布。', 'Education is planned to be free to use. Third-party models, data and cloud resources may incur charges. Enterprise pricing and license terms are pending.')}</p>
     <div class="links">
       <a class="text-action" href={base + 'workflow/'}>{t('查看河岸分析流程', 'Explore the riverbank study')} <Icon name="arrow" /></a>
@@ -50,6 +68,15 @@ const editions = [
 </section>
 
 <style>
+  table{width:100%;border-collapse:collapse;table-layout:fixed;margin:36px 0;text-align:left;line-height:1.55}
+  caption{text-align:left;font-size:1.2rem;font-weight:600;margin-bottom:16px}
+  td,th{padding:13px 16px;border-bottom:1px solid #264358;overflow-wrap:anywhere}
+  tbody tr:nth-child(odd){background:#102a3d}
+  tbody th{font-weight:550}
+  td{color:var(--ink-soft)}
+  thead{background:#173749}
+  thead a{color:var(--mint)}
+  @media(max-width:600px){td,th{font-size:.86rem;padding:10px 5px;hyphens:auto}}
   h2, h3 { margin: 0 0 .6em; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.35; }
   p, li { color: var(--ink-soft); line-height: 1.8; max-width: 76ch; }
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 32px 0; }

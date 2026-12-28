@@ -1,0 +1,54 @@
+---
+interface Props { en: boolean }
+const { en } = Astro.props;
+const t = (zh:string,english:string) => en ? english : zh;
+const rows = ['0001111010','0000101100','0111100100','0011110100','0011111000','1010110101'];
+---
+<div class="experiment" data-experiment>
+  <div>
+    <span class="eyebrow">{t('互动示意 · 虚构数据','Interactive example · Synthetic data')}</span>
+    <h2>{t('分析范围如何影响耕地占比？','How does the buffer affect farmland share?')}</h2>
+    <p>{t('每格代表 1 公顷。蓝线表示河流中心线，绿色表示耕地。选择两侧各自的分析宽度，观察选区内的统计结果。','Each cell represents one hectare. Blue marks the river centreline and green marks farmland. Choose a distance on each side to recalculate the totals.')}</p>
+    <fieldset><legend>{t('单侧距离','Distance on each side')}</legend>
+      {[100,300,500].map(d=><label><input type="radio" name="width" checked={d===300} value={d}/><span>{d} m</span></label>)}
+    </fieldset>
+    <p>{t('圈定范围 → 叠加地块 → 计算耕地占比','Set extent → Overlay parcels → Calculate share')}</p>
+    <output aria-live="polite" data-unit={t('公顷耕地 / ','ha of farmland / ')} data-total={t('公顷选区','ha in total')}></output>
+  </div>
+  <div class="fields" aria-hidden="true">{rows.join('').split('').map((crop,i)=><i data-crop={crop} data-distance={Math.ceil(Math.abs(i%10-4.5))*100}></i>)}</div>
+</div>
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-experiment]')) {
+    const output = demo.querySelector('output')!;
+    function update() {
+      const width = Number(demo.querySelector<HTMLInputElement>('input:checked')!.value);
+      let total = 0, crops = 0;
+      for (const cell of demo.querySelectorAll<HTMLElement>('[data-crop]')) {
+        const active = Number(cell.dataset.distance) <= width;
+        cell.classList.toggle('selected', active);
+        if (active) { total++; crops += Number(cell.dataset.crop); }
+      }
+      output.value = crops+' '+output.dataset.unit+total+' '+output.dataset.total+' · '+(100*crops/total).toFixed(1)+'%';
+    }
+    demo.addEventListener('change', update);
+    update();
+  }
+</script>
+<style>
+  .experiment{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;background:#0b2336;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,40px)}
+  h2{font-size:1.5rem;margin:.5em 0}
+  p,legend{color:var(--ink-soft);line-height:1.75}
+  fieldset{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+  label{position:relative;cursor:pointer}
+  input{position:absolute;opacity:0}
+  label span{display:block;min-height:44px;padding:10px;border:1px solid #47677b;border-radius:8px}
+  input:checked+span{background:var(--mint);color:#062638}
+  input:focus-visible+span{outline:2px solid white;outline-offset:2px}
+  output{font-weight:650;color:var(--mint)}
+  .fields{position:relative;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+  .fields::after{content:'';position:absolute;inset:-5% auto -5% 50%;transform:translateX(-50%);width:6px;background:#49bcff;box-shadow:0 0 0 2px #093755}
+  i{aspect-ratio:1;border-radius:3px;background:#63768a;opacity:.18}
+  i[data-crop="1"]{background:repeating-linear-gradient(135deg,#5cdaac 0 5px,#4cc39b 5px 8px)}
+  i.selected{opacity:1}
+  @media(max-width:760px){.experiment{grid-template-columns:minmax(0,1fr)}.fields{margin-bottom:12px}}
+</style>

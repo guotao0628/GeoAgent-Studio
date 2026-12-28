@@ -14,10 +14,11 @@ const packages = en ? [
 <section class="inner-content">
   <div class="container">
     <div class="content-wide">
-      <h2>{en ? 'Not released · Windows x64' : '尚未发布 · Windows x64'}</h2>
+      <h2>{en ? 'Education · Windows x64 · Not released' : '免费教育版 · Windows x64 · 尚未发布'}</h2>
       <p>{en ? 'GeoAgent Studio is in development. Download links, SHA-256 checksums and release notes will be available after verification.' : 'GeoAgent Studio 仍在开发中。下载地址、SHA-256 校验值和版本说明将在软件完成验收后公开。'}</p>
       <p>{en ? 'Education is planned first for Windows x64. Enterprise pricing, licensing and release dates have yet to be announced.' : '免费教育版计划优先支持 Windows x64。商业企业版的定价、许可条款和发行时间待公布。'}</p>
       <a class="text-action" href={import.meta.env.BASE_URL + (en ? 'en/' : '') + 'editions/'}>{en ? 'Compare planned editions' : '查看两版规划'} →</a>
+      <p>{en ? 'Offline teaching examples are also planned. The final selection will be announced at release.' : '另计划提供离线教学资源，具体内容以发行公告为准。'}</p>
       {packages.map(([name, description]) => (
         <div class="download-row">
           <div><b>{name}</b><span>{description}</span></div>
@@ -34,7 +35,12 @@ const packages = en ? [
       </div>
     </div>
     <div class="content-wide">
-      <h2>Linux</h2>
+      <h2>{en ? 'Enterprise · Not released' : '商业企业版 · 尚未发布'}</h2>
+      <p>{en ? 'Plans include an enterprise client, team projects, centralized review and shared resources. Licensing and service terms are pending.' : '规划提供企业客户端、团队项目管理、集中评审和资源共享。企业授权方式和服务范围待公布。'}</p>
+      <a class="text-action" href={import.meta.env.BASE_URL + (en ? 'en/' : '') + 'enterprise/'}>{en ? 'Explore Enterprise' : '了解企业版'} →</a>
+    </div>
+    <div class="content-wide">
+      <h2>{en ? 'Other platforms · Linux' : '其他平台 · Linux'}</h2>
       <p>{en ? 'Linux support is planned for later. No package is available.' : 'Linux 版本属于后续规划，暂不提供下载链接。'}</p>
     </div>
     <div class="content-wide">

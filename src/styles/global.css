@@ -557,3 +557,22 @@ h1, h2, h3 { letter-spacing: -.025em; line-height: 1.3; }
   }
 }
 
+.pathways {display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid var(--line)}
+.pathways a {padding:24px clamp(14px,2.5vw,40px); display:grid; gap:8px; line-height:1.55}
+.pathways a+a {border-left:1px solid var(--line)}
+.pathways strong {display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:1.15rem;color:var(--mint)}
+.pathways span {color:var(--ink-soft)}
+.pathways a:is(:hover,:focus-visible){background:#0d2c40}
+@media (min-width:981px) and (max-width:1250px) {
+  .portal-nav-inner {grid-template-columns:auto 1fr auto; gap:12px}
+  .portal-nav-links {justify-content:center;font-size:.86rem;gap:14px}
+}
+@media (max-width:760px){
+  .pathways{grid-template-columns:1fr}
+  .pathways a{padding:16px 4px;gap:2px}
+  .pathways a+a{border-left:0;border-top:1px solid var(--line)}
+  .inner-content p{line-height:1.8;overflow-wrap:anywhere}
+  .portal-nav-group>div a,.text-action,.portal-nav-menu,.lang-link{min-height:44px;align-content:center}
+  .portal-nav-links.is-open{max-height:calc(100dvh - 84px);overscroll-behavior:contain}
+  .search-box input{font-size:16px}
+}

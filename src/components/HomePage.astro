@@ -1,4 +1,5 @@
 ---
+import Alternates from './Alternates.astro';
 import SiteNav from './SiteNav.astro';
 import SiteFooter from './SiteFooter.astro';
 import Hero from './Hero.astro';
@@ -32,10 +33,10 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
     <meta name="description" content={en ? 'Explore plans for GeoAgent Studio Education and Enterprise, a geospatial AI workspace for remote sensing and GIS.' : 'GeoAgent Studio 官网：面向遥感与 GIS 的地理智能工作台，了解免费教育版和商业企业版规划。'} />
     <meta name="theme-color" content="#071A2B" />
     <link rel="icon" href={`${siteBase}favicon.svg`} type="image/svg+xml" />
-    <link rel="canonical" href={canonical} />
+    <link rel="canonical" href={canonical} /><Alternates />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={en ? 'GeoAgent Studio · Official Website' : 'GeoAgent Studio · 官网'} />
-    <meta property="og:description" content={en ? 'GeoAgent Studio is a geospatial intelligence workspace for remote sensing and GIS, combining geospatial data, models and geographic agents.' : 'GeoAgent Studio 是面向遥感与 GIS 的地理智能工作台，了解免费教育版和商业企业版规划。'} />
+    <meta property="og:description" content={en ? 'Explore plans for GeoAgent Studio Education and Enterprise, a geospatial AI workspace for remote sensing and GIS.' : 'GeoAgent Studio 是面向遥感与 GIS 的地理智能工作台，了解免费教育版和商业企业版规划。'} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -49,6 +50,13 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
       <main class="portal-main">
         <Hero en={en} images={heroBackgrounds} />
 
+        <nav class="container pathways" aria-label={en?'Explore the workspace':'探索工作台'}>
+          {[
+            ['features',en?'Geospatial analysis':'地理空间分析',en?'Imagery, spatial analysis and change':'遥感影像、空间统计与时序变化'],
+            ['geoai',en?'Models and GeoAI':'地理时空大模型',en?'Multimodal data and model comparison':'多模态理解、模型对比与评价'],
+            ['agents',en?'Geographic agents':'地理智能体',en?'Plan, collaborate and verify':'任务编排、多智能体协作与复核'],
+          ].map(([path,title,detail])=><a href={base+path+'/'}><strong>{title} <Icon name="arrow" size={17}/></strong><span>{detail}</span></a>)}
+        </nav>
         <section class="home-section" id="software" data-nav-section="product">
           <div class="container overview-layout">
             <div>
@@ -86,7 +94,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
             <span class="eyebrow">{en ? 'Analysis workflow' : '智能分析流程'}</span>
             <div class="block-heading">
               <h2>{en ? 'Six steps to a reviewable result' : '六步看懂一次地理分析'}</h2>
-              <a class="text-action" href={base + 'workflow/'}>{en ? 'Explore the steps' : '查看使用流程'} <Icon name="arrow" /></a>
+              <a class="text-action" href={base + 'workflow/'}>{en ? 'Try the buffer example' : '体验河岸分析'} <Icon name="arrow" /></a>
             </div>
             <ProductBlocks block="workflow" en={en} compact />
           </div>

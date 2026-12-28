@@ -1,6 +1,11 @@
 export const sections = {
+  agents: ["地理智能体","了解产品","从地图提问到多智能体协作，探索如何编排、审阅和复用地理分析流程。"],
+  geoai: ["大模型与 GeoAI","了解产品","结合地理时空大模型、遥感影像和现场观测，设计可比较的模型实验。"],
+  education: ["免费教育版","产品版本","面向本科生、研究生、教师与个人研究者，在统一工作区开展离线实验。"],
+  enterprise: ["商业企业版","产品版本","面向高校、科研院所与行业团队，规划从项目协作到成果审批的工作流程。"],
+  reproduction: ["实验复现与成果核验","探索","回放一次分析，重新运行实验，再用独立资料核验结论。"],
   editions: ["版本对比", "了解产品", "优先开发免费教育版，随后拓展商业企业版。以下为产品规划，两版均尚未发布。"],
-  software: ["产品概览", "了解产品", "面向遥感与 GIS 的地理智能工作台，服务教学、科研与专业分析。"],
+  software: ["产品概览", "了解产品", "融合遥感与 GIS 分析、地理时空大模型实验和地理智能体编排，服务教学与科研。"],
   features: ["核心能力", "了解产品", "从浏览数据到复核实验，了解正在开发和验证的六项能力。"],
   architecture: ["产品蓝图", "了解产品", "选择图中节点，探索工作台、地理智能与应用场景之间的关系。"],
   screens: ["概念界面", "了解产品", "配图展示工作台的设计方向。软件仍在开发，实际界面以正式版本为准。"],
@@ -23,8 +28,13 @@ export type Section = keyof typeof sections;
 export const sectionNames = Object.keys(sections) as Section[];
 
 export const sectionsEn = {
+  agents: ["Geographic agents","Product","Explore how to plan, review and reuse map-based work with one or more agents."],
+  geoai: ["Models and GeoAI","Product","Design comparable experiments with geospatial foundation models, imagery and field observations."],
+  education: ["Education","Editions","An offline workspace for undergraduates, graduate students, educators and individual researchers."],
+  enterprise: ["Enterprise","Editions","Planned project collaboration and review for universities, research institutes and industry teams."],
+  reproduction: ["Reproduction and verification","Explore","Review an earlier run, repeat the experiment and test the conclusion against independent evidence."],
   editions: ["Compare editions", "Product", "The free Education edition is planned first, followed by the commercial Enterprise edition. Neither has been released."],
-  software: ["Product overview", "Product", "A geospatial AI workspace for remote sensing and GIS in education, research and professional analysis."],
+  software: ["Product overview", "Product", "A teaching and research workspace for remote sensing, GIS, geospatial foundation models and agent workflows."],
   features: ["Core capabilities", "Product", "Explore six capabilities in development, from examining data to repeating an analysis."],
   architecture: ["Product blueprint", "Product", "Select a node to explore how the workspace, geographic analysis and applications fit together."],
   screens: ["Concept screens", "Product", "These design concepts illustrate the intended experience. The interface may change before release."],

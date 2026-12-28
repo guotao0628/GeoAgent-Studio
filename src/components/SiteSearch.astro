@@ -36,10 +36,11 @@ entries.push({
       <input id="site-search" type="search" autocomplete="off" aria-controls="search-results"
         placeholder={en ? 'Try NDVI, GIS, CLI or license' : '例如 NDVI、GIS、智能体、CLI、许可'} />
     </div>
+    <h2>{en ? 'Matching pages' : '匹配页面'}</h2>
     <div id="search-results" class="search-results">
       <p role="status" id="search-empty" hidden>{en ? 'No results. Try another keyword.' : '没有找到相关内容，请换个关键词。'}</p>
       {entries.map(({path, title, description, keywords}) => (
-        <a class="search-result" data-search-item={title + ' ' + description + ' ' + keywords} href={base + path + '/'}>
+        <a class="search-result" data-search-path={path} data-search-item={title + ' ' + description + ' ' + keywords} href={base + path + '/'}>
           <span>{en ? 'Page' : '站内页面'}</span>
           <div><h3>{title}</h3><p>{description}</p></div><b aria-hidden="true">→</b>
         </a>

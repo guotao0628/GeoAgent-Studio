@@ -3,8 +3,8 @@ export function productCopy(en: boolean) {
   const t = (zh: string, english: string) => en ? english : zh;
   const capabilities = [
     ['grid', t('地图与图层管理', 'Maps and layers'), t('在地图上叠加影像和矢量图层，查询要素，圈定研究区。', 'Overlay imagery and vector layers, inspect features and mark the study area.')],
-    ['satellite', t('遥感影像分析', 'Remote sensing'), t('查看影像信息，探索植被指数（NDVI）和多期变化。', 'Inspect imagery and explore vegetation indices (NDVI) and change over time.')],
-    ['layers', t('GIS 空间分析', 'GIS analysis'), t('结合地块边界和坐标范围，查询特定区域的地理要素。', 'Examine features within an area using boundaries and spatial queries.')],
+    ['satellite', t('遥感影像分析', 'Remote sensing'), t('核对波段、分辨率和有效像元，对比多期植被指数（NDVI），识别变化区域。', 'Check bands, resolution and valid pixels. Compare vegetation indices (NDVI) across dates to locate changes.')],
+    ['layers', t('GIS 空间分析', 'GIS analysis'), t('检查投影与距离单位，建立河流缓冲区，叠加地块并按区域统计面积。', 'Check projections and distance units, buffer rivers, overlay parcels and summarize areas by zone.')],
     ['question', t('地理智能体', 'Geographic agents'), t('带着选定的图层、区域和时段提问，审阅智能体建议的步骤。', 'Ask a question about selected layers, an area and a time period. Review the steps the agent suggests.')],
     ['spark', t('大模型辅助分析', 'Model assistance'), t('查看所选模型的可用状态，结合地图和观测资料核验模型解读。', 'Check the availability of the selected model and compare its interpretation with maps and observations.')],
     ['review', t('任务回放与结果复核', 'Replay and review'), t('回放一次分析，按步骤查看依据，返回来源图层核对结果。', 'Replay an analysis, examine the evidence at each step and return to the source layers to verify the findings.')],

@@ -3,13 +3,12 @@ interface Props { en: boolean; compact?: boolean }
 const { en, compact = false } = Astro.props;
 const t = (zh: string, english: string) => en ? english : zh;
 const milestones = [
-  ['current', t('开发中', 'In development'), t('地图工作台与图层管理', 'Map workspace and layer management')],
-  ['validation', t('验证中', 'In validation'), t('遥感与 GIS 分析', 'Remote sensing and GIS')],
-  ['validation', t('验证中', 'In validation'), t('模型选择、智能体对话与计划审阅', 'Model selection, agent conversations and plan review')],
-  ['validation', t('验证中', 'In validation'), t('任务回放、结果复核与实验复现', 'Task replay, review and replication')],
-  ['planned', t('优先规划', 'Planned first'), t('免费教育版 · 本地教学与科研实验', 'Education · Individual experiments')],
-  ['planned', t('规划中', 'Planned'), t('商业企业版 · 团队协作与行业应用', 'Enterprise · Team and industry workflows')],
-  ['undated', t('待公布', 'To be announced'), t('正式发行', 'Public release')],
+  ['current', t('开发中','In development'), t('地图工作台、数据管理与遥感 GIS 分析','Map workspace, data, remote sensing and GIS')],
+  ['validation', t('验证中','In validation'), t('大模型辅助分析、智能体规划与人工审阅','Models, agent planning and human review')],
+  ['current', t('持续完善','In development'), t('实验复现、成果核验与多智能体协作','Reproduction, verification and multi-agent collaboration')],
+  ['planned', t('优先规划','Planned first'), t('免费教育版 · 离线实验与教学','Education · Offline experiments and teaching')],
+  ['planned', t('规划中','Planned'), t('商业企业版 · 组织管理、协作与持续监测','Enterprise · Team management and monitoring')],
+  ['undated', t('后续规划','Future plans'), t('行业应用拓展与 Linux 支持','Industry applications and Linux support')],
 ] as const;
 ---
 <ol class:list={['milestones', { compact }]} role="list">

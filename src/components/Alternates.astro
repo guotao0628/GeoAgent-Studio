@@ -1,0 +1,5 @@
+---
+import { siteRoot } from '../data/site';
+const { path = '' } = Astro.props;
+---
+{['zh-CN','en','x-default'].map(code => <link rel="alternate" hreflang={code} href={new URL((code==='en'?'en/':'') + path,siteRoot).href} />)}

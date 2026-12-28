@@ -1,0 +1,96 @@
+---
+import { sections, sectionsEn } from '../data/sections';
+import Icon from './Icon.astro';
+const { en, section } = Astro.props;
+const t = (zh: string, english: string) => en ? english : zh;
+const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
+const topics = {
+  agents: {
+    title: t('河流两岸的耕地减少了吗？', 'Has farmland declined along the river?'),
+    image: 'agent-orchestration',
+    steps: [
+      [t('智能体如何理解地图？','What does the agent see?'),t('圈出河段，选择两期土地利用图。提问时核对选区、图层和日期，避免把整幅地图当成研究区。','Select a river reach and two land-use layers. Check the area, dates and layers attached to the question so the analysis stays within the study area.')],
+      [t('如何把问题变成计划？','How does a question become a plan?'),t('先明确“两岸”各有多宽。若以 500 米为界，智能体可建议检查投影、建立缓冲区、叠加耕地图层并分区统计。','Define the width of the corridor. For 500 metres on each bank, the agent can suggest checking the projection, buffering the river, intersecting farmland and summarizing area by zone.')],
+      [t('中途发现条件有误怎么办？','What if the scope changes?'),t('把范围改成 300 米时，对照计划差异，确认哪些统计要重算。规划中的执行纠偏将保留原结果，方便比较。','Change the width to 300 metres and review which totals need recalculation. Planned mid-run revisions will retain earlier results for comparison.')],
+      [t('多个智能体如何协作？','How can agents collaborate?'),t('设想让一个智能体检查图层年份，另一个整理面积变化，再安排独立复核。使用者决定是否采纳每项建议。','One agent could check survey years while another summarizes changes. An independent review would flag discrepancies for you to resolve.')],
+      [t('如何检查结论？','How do you check the claim?'),t('把变化地块放回原始影像，排除缺测和分类口径差异。将计算得到的面积与模型推测的变化原因分开记录。','Inspect changed parcels in the original imagery. Check for missing observations and class changes. Record measured areas separately from suggested causes.')],
+      [t('如何复用分析？','How can the work be reused?'),t('计划支持把研究问题、输入要求和核验条件写入任务书，将常用步骤整理为地理技能。换到其他流域时重新检查适用范围。','Planned tools let you write an analysis brief and save recurring steps as reusable geographic skills. Check assumptions again for each watershed.')],
+    ],
+    links: ['workflow','reproduction','editions'],
+  },
+  geoai: {
+    title: t('用同一组样本比较湿地识别结果','Compare wetland maps on the same samples'),
+    image: 'llm-result-generation',
+    steps: [
+      [t('选择模型与数据','Choose models and data'),t('优先使用本地资料。接入个人远程模型前，核对允许发送的内容和可能产生的费用。','Start with local material. Before connecting a personal remote model, check what may be shared and what it may cost.')],
+      [t('多模态理解与地理知识库','Multimodal context and knowledge bases'),t('结合地图、影像、调查表和知识库中的湿地分类说明，检查不同资料对“季节性积水”的定义。','Compare maps, imagery, field tables and classification notes in a knowledge base. Check how each source defines seasonal flooding.')],
+      [t('设计 GeoAI 实验','Design a GeoAI experiment'),t('分类实验判断地块类型，检测实验定位目标，分割实验描绘边界。变化识别还要核对多期影像的季节和覆盖范围。','Classify parcels, locate objects or segment boundaries. For change detection, also check seasonal timing and coverage across dates.')],
+      [t('对比与评价','Compare and evaluate'),t('固定研究区、独立验证样本和类别定义，分别统计漏判和误判。在地图上定位分歧，检查差异是否集中在水陆交界处。','Hold the area, independent validation samples and class definitions constant. Map omissions and false detections to see whether errors cluster along the shore.')],
+      [t('人工复核','Review the evidence'),t('模型可以提出解释。用实测点核验边界，标记证据不足的地块，并在报告中说明结论适用的时段。','A model may suggest explanations. Verify boundaries against field points, mark uncertain parcels and state the time period covered by the findings.')],
+    ],
+    links: ['features','agents','reproduction'],
+  },
+  education: {
+    title: t('在自己的电脑上完成一次参数实验','Run a parameter study on your own computer'),
+    image: 'studio-concept',
+    steps: [
+      [t('离线开始','Start offline'),t('计划提供 Windows 桌面端、命令行工具（CLI）和离线教学样例。基础本机实验无需账号、服务器或独立显卡。','Plans include a Windows desktop app, command-line tools (CLI) and offline teaching examples. Basic local exercises require no account, server or dedicated GPU.')],
+      [t('从课堂练习到个人科研','Move from class to research'),t('在同一工作区比较两期植被指数，修改云量筛选条件并复现实验。教师可演示选区与参数如何改变统计结果。','Use the same workspace to compare vegetation indices across dates and repeat the run with a different cloud filter. Teachers can demonstrate how area and parameter choices affect the results.')],
+      [t('组织个人研究','Organize independent work'),t('规划支持本机多智能体协作、个人知识库、地理技能创作和批量分析。可选用个人远程模型，也可手动运行监测任务。','Plans include local multi-agent collaboration, a personal knowledge base, geographic skill creation and batch analysis. Remote models are optional. Monitoring tasks can be started manually.')],
+      [t('带走实验与报告','Keep the experiment and report'),t('计划支持离线实验包及 HTML、Markdown 报告。软件免使用费，不设试用期限、水印或导出次数限制。第三方数据、模型和云资源可能收费。','Plans include offline packages and HTML and Markdown reports. The software is intended to be free without trial periods, watermarks or export quotas. Third-party data, models and cloud services may cost extra.')],
+    ],
+    links: ['practice','editions','download'],
+  },
+  enterprise: {
+    title: t('从团队项目到成果归档','From a shared project to an approved record'),
+    image: 'change-detection',
+    steps: [
+      [t('高校与科研院所','Universities and research institutes'),t('教师集中管理班级和评阅实验。课题组按项目共享资料，安排不同成员独立核验同一项研究发现。','Manage classes and grade experiments centrally. Research groups can share project material and assign independent reviews of the same finding.')],
+      [t('自然资源、规划与遥感企业','Planning, natural resources and imagery teams'),t('分配调查范围与任务，汇总各地块的复核意见，审批后归档成果。计划提供网页管理与审阅入口，专业地图编辑以桌面端为主。','Assign survey areas, collect parcel reviews and archive approved results. A web console is planned for management and review, with detailed map editing on desktop.')],
+      [t('农业、生态与水利监测','Agriculture, ecology and water monitoring'),t('安排周期监测，收到告警后回到原始影像判断是否需要现场核查。共享计算资源可用于跨区域批量处理。','Schedule monitoring and inspect source imagery after an alert to decide whether a site visit is needed. Shared computing resources can support regional batches.')],
+      [t('组织管理','Organization controls'),t('规划支持组织知识库、统一模型预算、权限管理和离线使用。商业授权、服务范围与定价待公布。','Plans cover shared knowledge bases, model budgets, access management and offline use. Commercial terms, service scope and pricing are pending.')],
+    ],
+    links: ['editions','applications','download'],
+  },
+  reproduction: {
+    title: t('换一组参数，结论还成立吗？','Does the finding survive a parameter change?'),
+    image: 'reproducibility-evidence',
+    steps: [
+      [t('回放原始任务','Replay the original run'),t('定位植被变化图使用的影像日期、范围和云掩膜。回放用于查阅已有记录，不会产生新观测。','Locate the dates, extent and cloud mask used for a vegetation change map. Replay inspects existing records without producing new observations.')],
+      [t('在相同条件下复现','Repeat under matching conditions'),t('核对输入、投影、分辨率、参数与模型版本。新建一次运行，保留原记录，逐项比较有效像元数、面积和缺测范围。','Check inputs, projection, resolution, parameters and model versions. Preserve the original run and compare valid pixel counts, area and missing coverage in a new run.')],
+      [t('分支实验与回退','Branch and revisit'),t('规划中的分支实验允许只改变云掩膜条件。回到基线比较结果，追踪哪些图表和结论需要更新。','Planned branches let you vary only the cloud mask. Return to the baseline to identify which figures and conclusions need revision.')],
+      [t('核验与交付','Verify and share'),t('用独立地面观测核验异常地块。报告中列出数据来源、复现差异与不确定性，标记仍需现场检查的区域。','Verify unusual parcels with independent field observations. Report sources, discrepancies and uncertainty, and flag areas that still need a visit.')],
+    ],
+    links: ['workflow','security','education'],
+  },
+} as const;
+const topic = topics[section as keyof typeof topics];
+const labels = en ? sectionsEn : sections;
+---
+<section class="inner-content">
+  <div class="container study">
+    <figure>
+      <a href={base + 'screens/'}><img width="1672" height="941" src={import.meta.env.BASE_URL + 'images/geoagent-' + topic.image + '.webp'} alt={topic.title} /></a>
+      <figcaption>{t('产品概念界面 · 查看全部界面','Concept screen · View all screens')}</figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow">{t('工作场景示意 · 软件尚未发布','Illustrative workflow · Software not released')}</span>
+      <h2>{topic.title}</h2>
+      <ol>{topic.steps.map(([name, body]) => <li><h3>{name}</h3><p>{body}</p></li>)}</ol>
+      <div class="related">{topic.links.map(key => <a class="text-action" href={base + key + '/'}>{labels[key][0]} <Icon name="arrow" size={16}/></a>)}</div>
+    </div>
+  </div>
+</section>
+<style>
+  .study {display:grid; grid-template-columns: 1fr 1fr; gap:clamp(28px,5vw,80px); align-items:start}
+  figure {position:sticky; top:110px; margin:0}
+  img {width:100%; height:auto; border-radius:12px; border:1px solid var(--line)}
+  figcaption,p {color:var(--ink-soft);line-height:1.8;margin:8px 0}
+  h2 {font-size:clamp(1.5rem,2.5vw,2rem);line-height:1.4;margin:12px 0 24px}
+  ol {padding:0; list-style:none; counter-reset:step}
+  li {padding:18px 0 18px 44px; position:relative;border-top:1px solid var(--line);counter-increment:step}
+  li::before {content:counter(step,decimal-leading-zero);position:absolute;left:0;color:var(--mint);font-variant-numeric:tabular-nums}
+  h3 {font-size:1.12rem; margin:0}
+  .related {display:flex;flex-wrap:wrap;gap:14px 24px}
+  @media(max-width:850px){.study{grid-template-columns:minmax(0,1fr)}figure{position:static}}
+</style>

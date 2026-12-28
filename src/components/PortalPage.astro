@@ -1,4 +1,5 @@
 ---
+import Alternates from './Alternates.astro';
 import SiteNav from './SiteNav.astro';
 import SiteFooter from './SiteFooter.astro';
 import { siteMeta, siteRoot } from '../data/site';
@@ -14,7 +15,7 @@ const structuredData = { '@context': 'https://schema.org', '@type': 'WebPage', n
 ---
 
 <html lang={en ? 'en' : 'zh-CN'}>
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><meta name="theme-color" content="#071A2B" /><link rel="icon" href={`${siteBase}favicon.svg`} type="image/svg+xml" /><link rel="canonical" href={canonical} /><meta property="og:type" content="website" /><meta property="og:title" content={`${title} · GeoAgent Studio`} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={ogImage} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /><title>{title} · GeoAgent Studio</title><script type="application/ld+json" set:html={JSON.stringify(structuredData)} /></head>
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><meta name="theme-color" content="#071A2B" /><link rel="icon" href={`${siteBase}favicon.svg`} type="image/svg+xml" /><link rel="canonical" href={canonical} /><Alternates path={canonicalPath.replace(/^en\//,'')} /><meta property="og:type" content="website" /><meta property="og:title" content={`${title} · GeoAgent Studio`} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={ogImage} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /><title>{title} · GeoAgent Studio</title><script type="application/ld+json" set:html={JSON.stringify(structuredData)} /></head>
   <body>
     <div id="top" class="portal-page inner-page">
       <SiteNav en={en} active={active} />

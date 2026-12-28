@@ -1,5 +1,7 @@
 ---
 import Editions from './Editions.astro';
+import Topic from './Topic.astro';
+import Experiment from './Experiment.astro';
 import PortalPage from './PortalPage.astro';
 import PublicRoadmap from './PublicRoadmap.astro';
 import ArchitectureMap from './ArchitectureMap.astro';
@@ -23,6 +25,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
 ---
 <PortalPage {lang} active={section} {title} {eyebrow} {description}>
   <Fragment slot="lead"><p class="inner-lead">{description}</p></Fragment>
+  {['agents','geoai','education','enterprise','reproduction'].includes(section) && <Topic {section} {en} />}
   {section === 'editions' && <Editions {en} />}
   {section === 'book' && <div class="inner-content"><div class="container">
     <BookIntro {en} />
@@ -47,26 +50,38 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
     </section>
   )}
   {section === 'features' && <section class="inner-content"><div class="container product-breakdown">
+    <h2>{t('六项分析能力','Six analysis capabilities')}</h2>
     <ProductBlocks block="capabilities" {en} />
     <a class="text-action" href={base + 'updates/'}>{t('查看各项开发进展', 'Check development status')} <Icon name="arrow" /></a>
   </div></section>}
   {section === 'architecture' && <ArchitectureMap {lang} />}
-  {section === 'screens' && <section class="inner-content"><div class="container"><ScreenViewer {en} gallery /></div></section>}
-  {section === 'applications' && <section class="inner-content"><div class="container"><ProductBlocks block="scenarios" {en} /></div></section>}
+  {section === 'screens' && <section class="inner-content"><div class="container"><h2>{t('工作台与实验界面','Workspace and experiment views')}</h2><ScreenViewer {en} gallery /></div></section>}
+  {section === 'applications' && <section class="inner-content"><div class="container"><h2>{t('六类地理问题','Six geographic questions')}</h2><ProductBlocks block="scenarios" {en} /></div></section>}
   {section === 'workflow' && <section class="inner-content"><div class="container product-breakdown">
+    <Experiment {en} />
+    <h2>{t('河岸变化分析的六个步骤','Six steps to examine riverbank change')}</h2>
     <ProductBlocks block="workflow" {en} />
     <a class="text-action" href={base + 'screens/'}>{t('浏览概念界面', 'View concept screens')} <Icon name="arrow" /></a>
   </div></section>}
   {section === 'practice' && <section class="inner-content"><div class="container product-breakdown">
-    <div class="content-grid">
-      <article class="content-card"><h2>{t('在地图上提出问题', 'Start with the map')}</h2><p>{t('让学生对照等高线与影像，判断山脊两侧的水分别流向哪里。先标出依据，再比较各组的解释。', 'Ask students to use contours and imagery to predict which way water flows on either side of a ridge. Mark the evidence and compare interpretations.')}</p></article>
-      <article class="content-card"><h2>{t('审阅智能体的建议', 'Review the agent’s plan')}</h2><p>{t('对照智能体建议的分析步骤，讨论选区是否足够、图层是否合适，以及还需要哪些观测。', 'Discuss whether the study area is large enough, whether the selected layers suit the task and what other observations the plan needs.')}</p></article>
-      <article class="content-card"><h2>{t('复核地理判断', 'Test the interpretation')}</h2><p>{t('回看分析过程，找到影响结论的关键步骤。换一组观测资料，检查原有解释是否仍然成立。', 'Retrace the steps that shaped the conclusion. Test the interpretation against another set of observations.')}</p></article>
+    <div>
+      <h2>{t('同一工作区，不同研究任务','One workspace for different research questions')}</h2>
+      <p>{t('本科生从图层叠加和空间统计入门，研究生比较模型和实验参数。教师可演示关键步骤，科研人员可复现实验，团队可在企业版规划中了解集中评阅和项目协作。','Undergraduates explore overlays and spatial statistics while graduate students compare models and parameters. Teachers demonstrate key steps and researchers reproduce experiments. Enterprise plans include shared projects and centralized review.')}</p>
     </div>
+    <div class="content-grid">
+      {[
+        [t('双期植被变化','Vegetation across two dates'),t('对比两期 NDVI，先排除云和缺测区域，再解释差异。','Compare NDVI after excluding clouds and missing data from both dates.')],
+        [t('河岸土地利用','Riparian land use'),t('分别统计河岸 300 米和 500 米范围内的土地利用，解释面积与占比的变化。','Compare land-use area and proportion within 300 and 500 metres of the bank.')],
+        [t('城市扩展监测','Urban expansion'),t('在固定边界内叠加多期建成区，检查扩展方向与道路的关系。','Overlay built-up areas within a fixed boundary and compare growth with road corridors.')],
+        [t('模型结果对比','Model comparison'),t('用同一组样本核验两种湿地分类结果，标出分歧最大的区域。','Check two wetland classifications against the same samples and locate the largest disagreements.')],
+      ].map(([title,detail])=><article class="content-card"><h2>{title}</h2><p>{detail}</p></article>)}
+    </div>
+    <a class="text-action" href={base+'education/'}>{t('了解免费教育版','Explore Education')} <Icon name="arrow"/></a>
     <a href={base + 'applications/#teaching'} class="text-action">{t('查看教学场景示意', 'View an education scenario')} <Icon name="arrow" /></a>
   </div></section>}
 
   {section === 'security' && <section class="inner-content"><div class="container product-breakdown">
+    <h2>{t('四项设计原则','Four design principles')}</h2>
     <ProductBlocks block="trust" {en} />
     <div class="content-wide">
       <h2>{t('数据使用原则', 'Data use principles')}</h2>
