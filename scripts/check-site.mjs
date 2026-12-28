@@ -93,6 +93,14 @@ if (site.releaseStatus === 'not-released') {
   assert.ok(![...files].some(file => /\.(exe|msi|zip|7z)$/i.test(file)));
 }
 assert.equal(release.websiteVersion, version);
+assert.deepEqual(site.plannedEditions, ['Education', 'Enterprise']);
+assert.deepEqual(release.plannedEditions, site.plannedEditions);
+for (const prefix of ['', 'en/']) {
+  const comparison = read(prefix + 'editions/index.html');
+  for (const label of prefix ? ['Education', 'Enterprise', 'Neither has been released'] : ['免费教育版', '商业企业版', '均尚未发布']) {
+    assert.ok(comparison.includes(label), label);
+  }
+}
 assert.ok(read('robots.txt').includes('Sitemap: ' + new URL('sitemap.xml', root)));
 const sitemap = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const pages = [...files].filter(path => path.endsWith('index.html'));
@@ -158,7 +166,10 @@ for (const lang of ['', 'en/']) {
   const updates = page('updates');
   for (const html of [home, updates]) {
     const states = [...html.matchAll(/<li\b[^>]*data-state="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(states, ['current', 'validation', 'validation', 'validation', 'current', 'planned', 'undated']);
+    assert.deepEqual(states, ['current', 'validation', 'validation', 'validation', 'planned', 'planned', 'undated']);
+    const planned = [...html.matchAll(/<li\b[^>]*data-state="planned"[^>]*>([\s\S]*?)<\/li>/g)];
+    assert.match(planned[0][1], lang ? /Education/ : /免费教育版/);
+    assert.match(planned[1][1], lang ? /Enterprise/ : /商业企业版/);
   }
   assert.ok(updates.includes('id="v' + version + '"'));
   assert.equal(updates.match(/<details\b[^>]*id="v[\d.]+"/g)?.length, feed.match(/<item>/g)?.length);

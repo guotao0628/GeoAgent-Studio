@@ -16,6 +16,8 @@ const packages = en ? [
     <div class="content-wide">
       <h2>{en ? 'Not released · Windows x64' : '尚未发布 · Windows x64'}</h2>
       <p>{en ? 'GeoAgent Studio is in development. Download links, SHA-256 checksums and release notes will be available after verification.' : 'GeoAgent Studio 仍在开发中。下载地址、SHA-256 校验值和版本说明将在软件完成验收后公开。'}</p>
+      <p>{en ? 'Education is planned first for Windows x64. Enterprise pricing, licensing and release dates have yet to be announced.' : '免费教育版计划优先支持 Windows x64。商业企业版的定价、许可条款和发行时间待公布。'}</p>
+      <a class="text-action" href={import.meta.env.BASE_URL + (en ? 'en/' : '') + 'editions/'}>{en ? 'Compare planned editions' : '查看两版规划'} →</a>
       {packages.map(([name, description]) => (
         <div class="download-row">
           <div><b>{name}</b><span>{description}</span></div>

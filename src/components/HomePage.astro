@@ -29,13 +29,13 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={en ? 'Official product website for GeoAgent Studio, a geospatial intelligence workspace for remote sensing and GIS.' : 'GeoAgent Studio 官网：面向遥感与 GIS 的地理智能工作台，融合地理数据、大模型与地理智能体。'} />
+    <meta name="description" content={en ? 'Explore plans for GeoAgent Studio Education and Enterprise, a geospatial AI workspace for remote sensing and GIS.' : 'GeoAgent Studio 官网：面向遥感与 GIS 的地理智能工作台，了解免费教育版和商业企业版规划。'} />
     <meta name="theme-color" content="#071A2B" />
     <link rel="icon" href={`${siteBase}favicon.svg`} type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={en ? 'GeoAgent Studio · Official Website' : 'GeoAgent Studio · 官网'} />
-    <meta property="og:description" content={en ? 'GeoAgent Studio is a geospatial intelligence workspace for remote sensing and GIS, combining geospatial data, models and geographic agents.' : 'GeoAgent Studio 是面向遥感与 GIS 的地理智能工作台，融合地理数据、大模型与地理智能体。'} />
+    <meta property="og:description" content={en ? 'GeoAgent Studio is a geospatial intelligence workspace for remote sensing and GIS, combining geospatial data, models and geographic agents.' : 'GeoAgent Studio 是面向遥感与 GIS 的地理智能工作台，了解免费教育版和商业企业版规划。'} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -55,7 +55,9 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
               <span class="eyebrow">{en ? 'Product overview' : '产品概览'}</span>
               <h2>{en ? 'One workspace, from question to map' : '从地理问题到地图成果'}</h2>
               <p>{en ? 'What changed along the river? Start with a study area and dates. Compare imagery, review the agent’s suggestions and present your findings with maps and charts.' : '一条河流的岸线发生了哪些变化？设想在工作台上选定区域与时间，对比多期影像，审阅智能体的建议，再用地图呈现有依据的发现。'}</p>
+              <p>{en ? 'The free Education edition will focus on individual experiments. The commercial Enterprise edition will add team collaboration and review.' : '免费教育版面向个人实验与教学，商业企业版计划在此基础上增加团队协作和集中评审。'}</p>
               <div class="overview-links">
+                <a class="text-action" href={base + 'editions/'}>{en ? 'Compare editions' : '版本对比'} <Icon name="arrow" size={16} /></a>
                 <a class="text-action" href={base + 'software/'}>{en ? 'Explore the product' : '了解产品定位'} <Icon name="arrow" size={16} /></a>
                 <a class="text-action" href={base + 'architecture/'}>{en ? 'Product blueprint' : '产品蓝图'} <Icon name="arrow" size={16} /></a>
               </div>

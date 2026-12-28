@@ -10,6 +10,7 @@ export function GET() {
     status: siteMeta.stage,
     bookStatus: siteMeta.bookStatus,
     softwareStatus: siteMeta.softwareStatus,
+    plannedEditions: siteMeta.plannedEditions,
     releaseStatus: siteMeta.releaseStatus,
     updatedAt: siteMeta.updatedAt,
     contact: siteMeta.contact,

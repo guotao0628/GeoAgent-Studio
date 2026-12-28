@@ -13,6 +13,8 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
       <h2 id="milestone-title">{en ? 'Development status' : '产品开发进展'}</h2>
       <p>{en ? 'Current desktop testing follows a question from the map to the source data. Users select layers and dates, review changes to an agent’s plan, then replay the analysis to check the evidence.' : '桌面端近期重点验证一条分析流程。用户从地图选择图层和时段，审阅智能体计划的修改，再从任务回放返回来源图层，核对分析依据。'}</p>
       <MilestoneList en={en} />
+      <p>{en ? 'Development starts with shared analysis tools, followed by Education for local experiments and then Enterprise for team workflows.' : '先完善两版共用的地理分析工具，再推出面向本地实验的免费教育版，随后扩展到面向团队的商业企业版。'}</p>
+      <a class="text-action" href={base + 'editions/'}>{en ? 'Compare editions' : '版本对比'} <Icon name="arrow" size={16} /></a>
       <p>{en ? 'These are development stages. The scope and date of the first release are still to be confirmed.' : '以上为各方向当前进展，首发范围和时间待公布。'}</p>
       <a class="text-action" href={base + 'download/'}>{en ? 'Release status' : '查看发行状态'} <Icon name="arrow" /></a>
     </section>

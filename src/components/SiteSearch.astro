@@ -9,6 +9,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
 const book = en ? siteMeta.bookTitleEn : siteMeta.bookTitle;
 const { capabilities, strengths, scenarios, workflow, trust, faq } = productCopy(en);
 const topics: Record<string, string> = {
+  editions: en ? 'class management grading offline experiments monitoring reports' : '班级管理 集中评阅 离线实验 周期监测 报告',
   features: capabilities.flatMap(([, title, detail]) => [title, detail]).join(' '), software: strengths.flat().join(' '),
   applications: scenarios.flatMap(([, ...text]) => text).join(' '), workflow: workflow.flatMap(([, title, detail]) => [title, detail]).join(' '),
   security: trust.flat().join(' '), faq: faq.flat().join(' '),

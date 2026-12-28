@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+interface Props { en: boolean }
+const { en } = Astro.props;
+const t = (zh: string, english: string) => en ? english : zh;
+const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
+const editions = [
+  {
+    title: t('免费教育版', 'Education'),
+    scope: t('个人实验与课堂教学', 'Individual study and teaching'),
+    example: t('学生在本机对比两期河岸影像，调整水体提取阈值，观察岸线位置如何变化，并把参数和对比图写入实验报告。', 'A student compares two river images offline, adjusts the threshold for identifying water and records how the shoreline shifts. The report includes both maps and the settings used.'),
+    items: [
+      t('Windows 桌面与命令行批处理，支持离线实验包。', 'Windows desktop, command-line batch processing and offline experiment packages.'),
+      t('本地模型与个人知识库，可自行选择接入远程模型。', 'Local models and a personal knowledge base, with optional access to remote models.'),
+      t('手动运行监测任务，复现实验并导出 HTML 或 Markdown 报告。', 'Run monitoring tasks manually, repeat experiments and export HTML or Markdown reports.'),
+    ],
+  },
+  {
+    title: t('商业企业版', 'Enterprise'),
+    scope: t('机构管理与团队协作', 'Organizations and teams'),
+    example: t('流域研究团队定期监测同一河段。收到变化提醒后，分析人员调取影像核对水位差异，再将结论提交给同事复核并归档。', 'A watershed team monitors the same stretch of river on a schedule. After an alert, analysts check water levels in the imagery and send their findings to colleagues for review and archiving.'),
+    items: [
+      t('在个人分析功能上增加班级管理、集中评阅与科研协作。', 'Adds class management, centralized grading and collaborative research to individual analysis.'),
+      t('团队共享知识库，统一管理模型使用与预算。', 'Share an organizational knowledge base and manage model use and budgets across teams.'),
+      t('安排周期监测、接收告警，集中审批和归档成果。', 'Schedule monitoring, receive alerts and manage approvals and archives.'),
+    ],
+  },
+];
+---
+<section class="inner-content">
+  <div class="container">
+    <h2>{t('同一段河岸，两种研究方式', 'One riverbank, two ways to study it')}</h2>
+    <p>{t('两版都计划提供遥感、GIS 和地理智能体分析，采用相同的计算精度和质量标准。选择版本时，关键在于是否需要多人协作和统一管理。', 'Both editions are designed for remote sensing, GIS and geographic agents, with the same standards for precision and quality. The main difference is how teams share and review work.')}</p>
+    <div class="pair">
+      {editions.map(({ title, scope, example, items }) => (
+        <article>
+          <strong>{scope}</strong>
+          <h3>{title}</h3>
+          <p>{example}</p>
+          <ul>{items.map(item => <li>{item}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <p>{t('教育版计划免收软件使用费。第三方模型、数据和云资源可能另行收费。企业版定价和许可条款待公布。', 'Education is planned to be free to use. Third-party models, data and cloud resources may incur charges. Enterprise pricing and license terms are pending.')}</p>
+    <div class="links">
+      <a class="text-action" href={base + 'workflow/'}>{t('查看河岸分析流程', 'Explore the riverbank study')} <Icon name="arrow" /></a>
+      <a class="text-action" href={base + 'download/'}>{t('查看发行状态', 'Check release status')} <Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  h2, h3 { margin: 0 0 .6em; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.35; }
+  p, li { color: var(--ink-soft); line-height: 1.8; max-width: 76ch; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 32px 0; }
+  article { padding: clamp(20px, 3vw, 40px); background: #0b2235; border-radius: 16px; border: 1px solid #24475c; --accent: var(--mint); }
+  article + article { --accent: var(--gold); }
+  strong { display: block; color: var(--accent); margin-bottom: 12px; font-size: .92rem; }
+  ul { border-top: 1px solid #27465b; padding: 18px 0 0 1.2em; margin: 20px 0 0; }
+  li + li { margin-top: 10px; }
+  li::marker { color: var(--accent); }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 24px; }
+  @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
+</style>

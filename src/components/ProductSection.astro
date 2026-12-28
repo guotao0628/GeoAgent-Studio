@@ -1,4 +1,5 @@
 ---
+import Editions from './Editions.astro';
 import PortalPage from './PortalPage.astro';
 import PublicRoadmap from './PublicRoadmap.astro';
 import ArchitectureMap from './ArchitectureMap.astro';
@@ -22,6 +23,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
 ---
 <PortalPage {lang} active={section} {title} {eyebrow} {description}>
   <Fragment slot="lead"><p class="inner-lead">{description}</p></Fragment>
+  {section === 'editions' && <Editions {en} />}
   {section === 'book' && <div class="inner-content"><div class="container">
     <BookIntro {en} />
     <BookOutline {en} />
@@ -31,6 +33,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
     <section class="inner-content">
       <div class="container product-breakdown">
         <ScreenViewer {en} />
+        <a class="text-action" href={base + 'editions/'}>{en ? 'Compare editions' : '版本对比'} <Icon name="arrow" size={16} /></a>
         <div id="strengths">
           <h2>{t('产品特色', 'Product strengths')}</h2>
           <ProductBlocks block="strengths" {en} />

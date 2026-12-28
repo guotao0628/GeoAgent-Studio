@@ -1,4 +1,5 @@
 export const sections = {
+  editions: ["版本对比", "了解产品", "优先开发免费教育版，随后拓展商业企业版。以下为产品规划，两版均尚未发布。"],
   software: ["产品概览", "了解产品", "面向遥感与 GIS 的地理智能工作台，服务教学、科研与专业分析。"],
   features: ["核心能力", "了解产品", "从浏览数据到复核实验，了解正在开发和验证的六项能力。"],
   architecture: ["产品蓝图", "了解产品", "选择图中节点，探索工作台、地理智能与应用场景之间的关系。"],
@@ -22,6 +23,7 @@ export type Section = keyof typeof sections;
 export const sectionNames = Object.keys(sections) as Section[];
 
 export const sectionsEn = {
+  editions: ["Compare editions", "Product", "The free Education edition is planned first, followed by the commercial Enterprise edition. Neither has been released."],
   software: ["Product overview", "Product", "A geospatial AI workspace for remote sensing and GIS in education, research and professional analysis."],
   features: ["Core capabilities", "Product", "Explore six capabilities in development, from examining data to repeating an analysis."],
   architecture: ["Product blueprint", "Product", "Select a node to explore how the workspace, geographic analysis and applications fit together."],

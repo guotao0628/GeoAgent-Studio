@@ -1,5 +1,12 @@
 export const releases = [
   {
+    version: '0.5.0', date: '2026-12-28', status: 'development',
+    title: '免费教育版与商业企业版规划',
+    titleEn: 'Plans for Education and Enterprise',
+    notes: ['新增版本对比，以河岸变化研究为例，介绍从个人离线实验到团队复核的两种工作方式。两版软件均尚未发布。'],
+    notesEn: ['Compare the planned editions through a riverbank study, from individual offline experiments to team review. Neither edition has been released.'],
+  },
+  {
     version: '0.4.0', date: '2026-12-27', status: 'development',
     title: '地图分析流程与配套书稿目录更新',
     titleEn: 'Map analysis workflow and companion book outline',
