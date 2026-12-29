@@ -9,7 +9,7 @@ const base = en ? root + 'en/' : root;
 const columns = [
   { name: en ? 'Product' : '产品', items: [
     ['software', '产品概览', 'Overview'],
-    ['editions', '版本对比', 'Compare editions'],
+    ['editions', '产品系列与版本对比', 'Family and editions'],
     ['screens', '概念界面', 'Concept screens'],
     ['updates', '公开路线', 'Roadmap'],
     ['download', '发行状态', 'Release status'],
@@ -30,7 +30,7 @@ const columns = [
       <div class="footer-identity">
         <a class="brand" href={base}>
           <img class="brand-mark-image" src={root + 'brand/geoagent-mark.svg'} alt="" />
-          <span>GeoAgent <em>Studio</em></span>
+          <span>GeoAgent<em>Buddy</em></span>
         </a>
         <p>{en ? 'Geospatial analysis, model experiments and agent workflows.' : '地理空间分析、大模型实验与智能体编排'}</p>
         <a class="subscribe" href={base + 'rss.xml'}><Icon name="rss" size={16} />{en ? 'Website updates via RSS' : '订阅官网更新'}</a>
@@ -43,14 +43,16 @@ const columns = [
       ))}
       <div id="contact" class="footer-contact">
         <h2>{en ? 'Contact' : '联系与反馈'}</h2>
-        <a href={base + 'about/'}>{en ? 'About GeoAgent Studio' : '关于 GeoAgent Studio'}</a>
+        <a href={base + 'about/'}>{en ? 'About GeoAgentBuddy' : '关于 GeoAgentBuddy'}</a>
         <a href={'mailto:' + siteMeta.contact}><Icon name="mail" size={16} />{siteMeta.contact}</a>
         <a href={siteMeta.githubIssuesUrl}><Icon name="feedback" size={16} />{en ? 'Send feedback' : '提交反馈'}</a>
         <a href={siteMeta.githubRepoUrl}><Icon name="external" size={16} />{en ? 'Website on GitHub' : '官网 GitHub 仓库'}</a>
       </div>
     </div>
     <div class="footer-legal">
-      <span>{en ? siteMeta.copyrightEn : siteMeta.copyrightZh}</span>
+      <div class="rights"><span class="software-credit">{en ? siteMeta.copyrightEn : siteMeta.copyrightZh}</span>
+        <p>{en?siteMeta.termsEn:siteMeta.termsZh}</p>
+      </div>
       <a href={base + 'license/'}>{en ? 'Copyright and license' : '版权与许可'}</a>
       <a class="footer-version" href={base + 'updates/#history'}>{en ? 'Website v' : '官网 v'}{siteMeta.version} · <time datetime={siteMeta.updatedAt}>{siteMeta.updatedAt}</time></a>
       <a class="back-top" href="#top" aria-label={en ? 'Back to top' : '返回顶部'}><Icon name="up" /></a>
@@ -73,6 +75,7 @@ const columns = [
   .footer-identity p { margin: 14px 0; max-width: 28ch; line-height: 1.75; text-wrap: balance; }
   .subscribe, .footer-contact :global(svg) { color: #60d6c2; }
   .footer-legal { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 26px; padding: 20px 0; color: #9db4c7; font-size: .83rem; border-top: 1px solid #1d394d; }
+  .rights{flex-basis:100%;line-height:1.7}.rights p{margin:5px 0;color:#aabdd1;max-width:96ch}.software-credit{color:#d0e0eb}
   .footer-version { margin-left: auto; font-variant-numeric: tabular-nums; }
   .back-top { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #31526a; border-radius: 10px; color: #dceaf4; }
   a { transition: color .18s, border-color .18s; }

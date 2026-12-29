@@ -50,10 +50,10 @@ export function getVolumes(en:boolean) {
     },
     {
       title:t('GeoAgent Studio智能体实践教程','A Practical Guide to Agents in GeoAgent Studio'),focus:t('应用实践','Practice'),status:planned,credit:team,
-      summary:t('用 GeoAgent Studio 分析河岸变化，制作专题图，写出有证据支持的报告。','Map riverbank changes in GeoAgent Studio and document the evidence in a report.'),
-      detail:t('比较两期河岸影像时，怎样区分真实变化与水位差异？本书拟以 GeoAgent Studio 为实践平台，带领读者整理空间数据、操作地图、配置和比较模型，逐步学习创建智能体、编排任务和组织协作。通过调整参数、复现实验和评价结果，读者将学习用地图与报告说明结论及其适用范围。','How do you distinguish a shifting shoreline from a change in water level? Planned GeoAgent Studio exercises cover spatial data, maps, model configuration, agent creation and collaborative workflows. Readers will vary parameters, reproduce experiments and use maps and reports to explain the limits of their conclusions.'),
+      summary:t('用 GeoAgentBuddy 分析河岸变化，制作专题图，写出有证据支持的报告。','Map riverbank changes in GeoAgentBuddy and document the evidence in a report.'),
+      detail:t('比较两期河岸影像时，怎样区分真实变化与水位差异？本书拟以 GeoAgentBuddy 为实践平台，带领读者整理空间数据、操作地图、配置和比较模型，逐步学习创建智能体、编排任务和组织协作。通过调整参数、复现实验和评价结果，读者将学习用地图与报告说明结论及其适用范围。','How do you distinguish a shifting shoreline from a change in water level? Planned GeoAgentBuddy exercises cover spatial data, maps, model configuration, agent creation and collaborative workflows. Readers will vary parameters, reproduce experiments and use maps and reports to explain the limits of their conclusions.'),
       audience:t('高校师生、地理信息技术人员、科研人员及希望用智能体开展专业分析的用户。','Educators, students, geospatial professionals and researchers interested in agent-assisted analysis.'),
-      topics:t('GeoAgent Studio · 智能体实践 · 实验教学 · 科研复现','GeoAgent Studio · Agent workflows · Teaching · Reproducibility'),
+      topics:t('GeoAgentBuddy · 智能体实践 · 实验教学 · 科研复现','GeoAgentBuddy · Agent workflows · Teaching · Reproducibility'),
       guide:t('GIS 应用人员、行业用户','GIS practitioners and industry teams'),
       question:t('如何用智能体完成分析并交付地图和报告？','How can an agent help produce maps and reports?'),
       steps:t('多期遥感影像|识别疑似变化|核验水位与现场资料|制作变化专题图|撰写证据报告','Images from multiple dates|Flag possible changes|Check water levels and field records|Map confirmed changes|Report the evidence').split('|'),
@@ -69,7 +69,7 @@ export function getAnnouncements(en:boolean) {
   const issues:Issue[]=[{
     id:'series-01',date:'2026-12-29',category:'books',series:true,
     title:en?'Introducing the Geospatial Intelligence series':'地理智能系列图书出版规划',
-    intro:en?'Two further books are planned on GIS agent development and practical experiments in GeoAgent Studio.':'继《地理时空大模型导论》之后，我们计划陆续推出 GIS 智能体开发与 GeoAgent Studio 实践两部新书。',
+    intro:en?'Two further books are planned on GIS agent development and practical experiments in GeoAgentBuddy.':'继《地理时空大模型导论》之后，我们计划陆续推出 GIS 智能体开发与 GeoAgentBuddy 实践两部新书。',
   }];
   return {categories,issues:issues.sort((a,b)=>b.date.localeCompare(a.date))};
 }

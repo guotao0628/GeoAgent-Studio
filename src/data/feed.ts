@@ -9,7 +9,7 @@ function escapeXml(text: string) {
 export function websiteFeed(en: boolean) {
   const home = en ? new URL('en/', siteRoot) : siteRoot;
   const updates = new URL('updates/', home);
-  const description = en ? 'GeoAgent Studio website updates' : 'GeoAgent Studio 官网更新记录';
+  const description = en ? 'GeoAgentBuddy website updates' : 'GeoAgentBuddy 官网更新记录';
   const news = getAnnouncements(en).issues.map(issue => {
     const link = new URL('announcements/#'+issue.id, home);
     return { date:issue.date, xml:`<item>
@@ -30,7 +30,7 @@ export function websiteFeed(en: boolean) {
   });
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-  <title>GeoAgent Studio</title>
+  <title>GeoAgentBuddy</title>
   <link>${home}</link>
   <description>${description}</description>
   <language>${en ? 'en' : 'zh-CN'}</language>

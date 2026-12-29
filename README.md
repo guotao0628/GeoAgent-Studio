@@ -1,8 +1,19 @@
-# GeoAgent Studio 官网
+# GeoAgentBuddy 官网
 
-GeoAgent Studio 是面向遥感与 GIS 的地理智能工作台，正在开发中。工作台融合地理空间数据、大模型与地理智能体，强调人工审阅和实验复现。
+GeoAgentBuddy 是面向遥感与 GIS 的地理智能工作台，正在开发中。工作台融合地理空间数据、大模型与地理智能体，强调人工审阅和实验复现。
 
 [中文官网](https://guotao0628.github.io/GeoAgent-Studio/) · [English](https://guotao0628.github.io/GeoAgent-Studio/en/) · [问题反馈](https://github.com/guotao0628/GeoAgent-Studio/issues)
+
+| 产品 | 定位 |
+| --- | --- |
+| GeoAgentBuddy | 教育版 |
+| GeoAgentBuddy Studio | 企业版 |
+| GeoAgentBuddy CLI | 命令行工具 |
+| GeoAgentBuddy SDK | 二次开发工具包 |
+| GeoAgentBuddy Server | 服务端 |
+| GeoAgentBuddy Cloud | 云服务 |
+
+软件尚未正式发布。SDK 和 Cloud 处于规划阶段。
 
 ## 了解产品
 
@@ -88,7 +99,7 @@ SITE_ORIGIN=https://guotao0628.github.io
 
 ### 版本上传规约
 
-当前官网版本为 **0.9.0**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致。GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
+当前官网版本为 **0.10.0**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致。GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
 
 ## 目录校对
 
@@ -96,6 +107,6 @@ SITE_ORIGIN=https://guotao0628.github.io
 
 ## 公开边界与许可
 
-官网源码采用 Apache License 2.0。品牌、书稿、插图和未来软件发行包分别适用相应的授权条件。仓库只存放获准公开的网站材料。请遵守[公开内容规约](PUBLIC_CONTENT_POLICY.md)。
+仅官网自有源代码采用 [Apache License 2.0](LICENSE)。GeoAgentBuddy 软件自有代码闭源，教育版仅限非商业教学、学习与科研，企业版须商业授权。见[两版许可协议](https://guotao0628.github.io/GeoAgent-Studio/license/)。协议文本、品牌、书稿、插图及第三方内容独立管理。仓库只存放获准公开的网站材料。请遵守[公开内容规约](PUBLIC_CONTENT_POLICY.md)。
 
 联系邮箱为 [guotao3s@163.com](mailto:guotao3s@163.com)。

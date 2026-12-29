@@ -1,5 +1,5 @@
 export const prerender = true;
-import { siteMeta } from '../../data/site';
+import { products, siteMeta } from '../../data/site';
 
 export function GET() {
   return new Response(JSON.stringify({
@@ -12,12 +12,15 @@ export function GET() {
     stage: siteMeta.stage,
     bookStatus: siteMeta.bookStatus,
     softwareStatus: siteMeta.softwareStatus,
+    softwareLicense:siteMeta.softwareLicense,
+    websiteLicense:siteMeta.websiteLicense,
+    products: products.map(({name,role,roleEn,status})=>({name,role,roleEn,status})),
     plannedEditions: siteMeta.plannedEditions,
     releaseStatus: siteMeta.releaseStatus,
     updatedAt: siteMeta.updatedAt,
     contact: siteMeta.contact,
     download: null,
-    note: 'GeoAgent Studio is in development. No official installer, portable package or CLI release is available yet.',
+    note: 'GeoAgentBuddy is in development. No official installer, portable package or CLI release is available yet.',
   }, null, 2), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }
 

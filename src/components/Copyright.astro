@@ -3,18 +3,39 @@ import { siteMeta } from '../data/site';
 import PortalPage from './PortalPage.astro';
 interface Props { en: boolean }
 const { en } = Astro.props;
+import eduZh from '../legal/EULA-EDUCATION-ZH.md?raw';
+import eduEn from '../legal/EULA-EDUCATION-EN.md?raw';
+import comZh from '../legal/EULA-COMMERCIAL-ZH.md?raw';
+import comEn from '../legal/EULA-COMMERCIAL-EN.md?raw';
+const agreements = [en?eduEn:eduZh,en?comEn:comZh].map(raw=>raw.trim().split(/\r?\n\s*\r?\n/));
 const t = (zh: string, english: string) => en ? english : zh;
 ---
-<PortalPage active="license" lang={en ? 'en' : 'zh'} eyebrow="GeoAgent Studio"
+<PortalPage active="license" lang={en ? 'en' : 'zh'} eyebrow="GeoAgentBuddy"
   title={t('版权与许可', 'Copyright and license')} description={t('官网、软件与内容的使用说明。', 'Terms for the website, software and content.')}>
   <section class="inner-content">
     <div class="container">
       <article class="content-wide">
-        <h2>{t('官网与品牌', 'Website and brand')}</h2>
-        <p>{en ? siteMeta.copyrightEn : siteMeta.copyrightZh}</p>
-        <p>{t('官网源码采用 Apache License 2.0。品牌标识、书稿、插图和第三方材料各自适用相应的授权条件。', 'The website source uses Apache License 2.0. Separate permissions apply to the brand, manuscript, illustrations and third-party materials.')}</p>
-        <h2>{t('软件使用', 'Software use')}</h2>
-        <p>{t('GeoAgent Studio 正在开发。软件许可、使用条件与第三方声明以未来正式发行版随附的文件为准。', 'GeoAgent Studio is in development. The release will include its terms of use, license and third-party notices.')}</p>
+        <h2>{t('软件授权','Software licensing')}</h2>
+        <p>{en?siteMeta.termsEn:siteMeta.termsZh}</p>
+        <p>{t('软件尚未发行。下方可查阅两版协议全文，安装时须主动同意对应协议。','Proprietary source code is private. The software has not been released. Review the proposed agreements below. Installation requires explicit acceptance of the applicable agreement.')}</p>
+        <div class="options">
+          <div><h3>GeoAgentBuddy</h3><strong>{t('教育版 · 免费闭源','Education · Free and closed source')}</strong>
+            <p>{t('发布后公开下载。个人学习、高校正常收费的学历教育、校内教学实验室部署和非商业科研可免费使用，提供基础支持。禁止企业生产、商业项目和二次销售。','Public download after release. Study, ordinary tuition-based degree courses, teaching labs and non-commercial research qualify for free use and basic support. No production, commercial projects or resale.')}</p>
+          </div>
+          <div><h3>GeoAgentBuddy Studio</h3><strong>{t('企业版 · 商业闭源','Enterprise · Paid and closed source')}</strong>
+            <p>{t('发布后授权下载。各用途均须商业授权，可依合同用于生产、商业项目及私有化部署，提供商业支持。二次销售须另行授权。','Authorized download after release. All uses require a paid license. Production, commercial projects, private deployment and support follow the contract. Resale requires separate authorization.')}</p>
+          </div>
+        </div>
+        <p>{t('两版均允许发表论文，用户成果归相关权利人。再分发软件须取得许可，第三方组件按其各自许可证使用。','Both editions allow publication. Results remain with their lawful owners. Redistribution requires permission. Third-party licenses remain in force.')}</p>
+        {agreements.map(([title,...blocks],i)=><details id={i?'commercial':'education'}>
+          <summary>{title.replace(/^# /,'')}</summary>
+          {blocks.map(block=>block.startsWith('## ')?<h3>{block.slice(3)}</h3>:
+            <p>{block.split('**').map((text,j)=>j%2?<strong>{text}</strong>:text)}</p>)}
+        </details>)}
+        <h2>{t('官网源码、品牌与图书','Website source, brand and books')}</h2>
+        <p>{t('Apache License 2.0 仅适用于官网自有源代码，不授予软件源码、标识、教材或插图的使用权。此前依法取得的许可继续按原条款执行。','Apache License 2.0 applies to the website source only. It grants no rights to proprietary software, logos, books or illustrations. Prior lawful grants continue on their original terms.')}</p>
+        <h2>{t('数据与隐私','Data and privacy')}</h2>
+        <p>{t('本地实验可离线进行。启用外部服务前请核对接收方和数据范围。受管部署的账号、用量和审计记录由所在机构按其告知管理。隐私请求可联系管理员或下方邮箱。','Local experiments can run offline. Check recipients and scope before sharing data with external services. Organizations manage identity, usage and audit data under their notices. Contact your administrator or the address below for privacy requests.')}</p>
         <p>{t('使用地理数据、模型或其他服务时，请遵守相应的使用条件。核验数据来源、坐标系、分析参数和输出结果。重要决策应结合独立资料与专业判断。', 'Observe the terms for each dataset, model and service. Check sources, coordinates, parameters and results. Use independent evidence and professional judgment for important decisions.')}</p>
         <h2>{t('联系与反馈', 'Contact')}</h2>
         <a class="text-action" href={'mailto:' + siteMeta.contact}>{siteMeta.contact}</a>
@@ -22,3 +43,22 @@ const t = (zh: string, english: string) => en ? english : zh;
     </div>
   </section>
 </PortalPage>
+<script>
+  function openAgreement(){
+    const panel=document.getElementById(location.hash.slice(1));
+    if(panel instanceof HTMLDetailsElement){
+      panel.open=true;
+      panel.scrollIntoView({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange',openAgreement);
+  openAgreement();
+</script>
+
+<style>
+  .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;margin:24px 0}
+  .options div,details{background:#0c2438;border:1px solid #2c4c60;border-radius:12px;padding:20px;overflow-wrap:anywhere}
+  h2{margin:32px 0 12px}h3{margin:16px 0 10px}.options h3{margin-top:0}
+  details{margin:14px 0}summary{cursor:pointer;color:var(--mint);font-weight:650;line-height:1.6}
+  strong{color:#ffdb91}p{line-height:1.8}
+</style>

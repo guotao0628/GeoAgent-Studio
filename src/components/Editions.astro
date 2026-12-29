@@ -1,4 +1,5 @@
 ---
+import {products} from '../data/site';
 import Icon from './Icon.astro';
 interface Props { en: boolean }
 const { en } = Astro.props;
@@ -15,7 +16,7 @@ const matrix = [
   [t('科研协作','Research'),t('个人项目','Individual projects'),t('团队项目','Team projects')],
   [t('成果管理','Results'),t('个人成果','Personal records'),t('集中审批与归档','Approval and archiving')],
   [t('计算资源','Compute'),t('本机资源','Local resources'),t('共享计算资源','Shared resources')],
-  [t('软件费用','Software fees'),t('免费','Free'),t('商业授权，待公布','Commercial, price pending')],
+  [t('软件费用','Software fees'),t('非商业教育科研免费','Free for eligible non-commercial use'),t('商业授权，价格待定','Commercial, price pending')],
 ];
 const editions = [
   {
@@ -42,7 +43,16 @@ const editions = [
 ---
 <section class="inner-content">
   <div class="container">
-    <h2>{t('同一段河岸，两种研究方式', 'One riverbank, two ways to study it')}</h2>
+    <div class="family" id="family" role="list" aria-label={t('产品系列','Product family')}>
+      {products.map((p,i)=><div role="listitem">
+        <div class="family-role">{en?p.roleEn:p.role}
+          <span class:list={{planned:p.status==='planned'}}>{p.status==='planned'?t('规划中','Planned'):t('开发中','In development')}</span>
+        </div>
+        <h2>{i<2?<a href={base+(i?'enterprise/':'education/')}>{p.name} →</a>:p.name}</h2>
+        <p>{en?p.en:p.zh}</p>
+      </div>)}
+    </div>
+    <h2 id="compare">{t('同一段河岸，两种研究方式', 'One riverbank, two ways to study it')}</h2>
     <p>{t('两版都计划提供遥感、GIS 和地理智能体分析，采用相同的计算精度和质量标准。选择版本时，关键在于是否需要多人协作和统一管理。', 'Both editions are designed for remote sensing, GIS and geographic agents, with the same standards for precision and quality. The main difference is how teams share and review work.')}</p>
     <div class="pair">
       {editions.map(({ title, scope, example, items }) => (
@@ -59,7 +69,8 @@ const editions = [
       <thead><tr><th scope="col">{t('功能方向','Capability')}</th>{editions.map((item,i)=><th scope="col"><a href={base+(i?'enterprise/':'education/')}>{item.title} →</a></th>)}</tr></thead>
       <tbody>{matrix.map(([label,edu,org])=><tr><th scope="row">{label}</th><td>{edu}</td><td>{org}</td></tr>)}</tbody>
     </table>
-    <p>{t('教育版计划免收软件使用费。第三方模型、数据和云资源可能另行收费。企业版定价和许可条款待公布。', 'Education is planned to be free to use. Third-party models, data and cloud resources may incur charges. Enterprise pricing and license terms are pending.')}</p>
+    <p>{t('两版均为闭源软件。教育版仅限符合许可条件的非商业用途。企业生产与商业项目须商业授权。第三方资源可能另行收费。','Both editions are closed source. Education is limited to qualifying non-commercial use. Production and commercial projects require a commercial license. Third-party fees may apply.')}</p>
+    <a class="text-action" href={base+'license/'}>{t('对照两版许可协议','Compare end user agreements')} →</a>
     <div class="links">
       <a class="text-action" href={base + 'workflow/'}>{t('查看河岸分析流程', 'Explore the riverbank study')} <Icon name="arrow" /></a>
       <a class="text-action" href={base + 'download/'}>{t('查看发行状态', 'Check release status')} <Icon name="arrow" /></a>
@@ -88,4 +99,14 @@ const editions = [
   li::marker { color: var(--accent); }
   .links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 24px; }
   @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
+  .family{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 48px}
+  .family>div{background:linear-gradient(135deg,#102d43,#0a2033);border:1px solid #294c61;border-radius:14px;padding:22px}
+  .family-role{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;color:#c3dbed;font-size:.92rem}
+  .family-role span{color:var(--mint);font-size:.8rem}
+  .family-role span.planned{color:var(--gold)}
+  .family h2{margin:14px 0 6px;font-size:clamp(1.06rem,1.5vw,1.36rem);overflow-wrap:anywhere}
+  .family a:hover{color:var(--mint)}
+  .family p{font-size:.94rem;line-height:1.65;margin:0}
+  @media(max-width:1040px){.family{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:680px){.family{grid-template-columns:1fr;gap:10px;margin-bottom:32px}.family>div{padding:16px}.family h2{margin-top:8px}}
 </style>

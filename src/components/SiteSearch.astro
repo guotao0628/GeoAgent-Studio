@@ -1,7 +1,7 @@
 ---
 import { sectionNames, sections, sectionsEn } from '../data/sections';
 import {getVolumes,engineeringStages} from '../data/announcements';
-import { siteMeta } from '../data/site';
+import { products, siteMeta } from '../data/site';
 import { conceptScreens } from '../data/screens';
 import { productCopy } from '../data/portal';
 
@@ -28,7 +28,7 @@ entries.push({
   path: 'license',
   title: en ? 'License and copyright' : '版权与许可',
   description: en ? 'Website license, book and brand rights, contact details.' : '官网许可、书稿与品牌版权、联系方式。',
-  keywords: siteMeta.license,
+  keywords: [siteMeta.websiteLicense,siteMeta.softwareLicense,'Educational EULA Commercial EULA'].join(' '),
 });
 ---
 <section class="inner-content">
@@ -39,7 +39,7 @@ entries.push({
         placeholder={en ? 'Try NDVI, GIS, CLI or license' : '例如 NDVI、GIS、智能体、CLI、许可'} />
     </div>
     <h2>{en ? 'Matching pages' : '匹配页面'}</h2>
-    <div id="search-results" class="search-results">
+    <div id="search-results" class="search-results" data-family={JSON.stringify(products.slice(2).map(p=>p.name.toLowerCase()))}>
       <p role="status" id="search-empty" hidden>{en ? 'No results. Try another keyword.' : '没有找到相关内容，请换个关键词。'}</p>
       {entries.map(({path, title, description, keywords}) => (
         <a class="search-result" data-search-path={path} data-search-item={title + ' ' + description + ' ' + keywords} href={base + path + '/'}>
@@ -54,6 +54,7 @@ entries.push({
   const input = document.querySelector<HTMLInputElement>('#site-search')!;
   const empty = document.querySelector<HTMLElement>('#search-empty')!;
   const items = [...document.querySelectorAll<HTMLAnchorElement>('[data-search-item]')];
+  const family:string[]=JSON.parse(empty.parentElement!.dataset.family!);
   function filterResults() {
     const normalize=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/[《》]/g,'').trim();
     const query=normalize(input.value);
@@ -62,7 +63,7 @@ entries.push({
       const text=normalize(item.dataset.searchItem!);
       const title=normalize(item.querySelector('h3')!.textContent!);
       item.hidden=!terms.every(term=>text.includes(term));
-      return {item,rank: !query?0:title===query?3:title.includes(query)?2:
+      return {item,rank: !query?0:item.dataset.searchPath==='editions' && family.includes(query)?4:title===query?3:title.includes(query)?2:
         text.includes(query)?1:0};
     });
     empty.parentElement!.append(...ranked.sort((a,b)=>b.rank-a.rank).map(row=>row.item));

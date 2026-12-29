@@ -90,7 +90,13 @@ for (const path of files) {
   if (!/\.(html|js|json|xml|svg|txt|css)$/i.test(path)) continue;
   const text = read(path);
   if (path.startsWith('en/')) assert.ok(!/\p{Script=Han}/u.test(text), 'Chinese in English output: ' + path);
-  const rest = bookRemainders.get(path) ?? normalizeSpaces(text);
+  let rest = bookRemainders.get(path) ?? normalizeSpaces(text);
+  if(path.endsWith('.html') && rest.includes('<footer')){
+    const credit=path.startsWith('en/')?'Copyright © 2026 Wang Xuegong, Guo Tao and Bai Jie. All rights reserved.':'© 2026 王学恭、郭涛、白洁。保留所有权利。';
+    const mark=rest.match(/<footer\b[\s\S]*?<span class="software-credit"[^>]*>([^<]+)<\/span>/);
+    assert.equal(mark?.[1],credit,path);
+    rest=rest.replace(mark[0],()=>mark[0].replace(credit,''));
+  }
   assert.ok(!limited.some(value => rest.includes(value)), 'Unexpected book details in ' + path);
 }
 if (site.bookStatus === 'writing') {
@@ -119,6 +125,28 @@ if (site.releaseStatus === 'not-released') {
   assert.ok(![...files].some(file => /\.(exe|msi|zip|7z)$/i.test(file)));
 }
 assert.equal(release.websiteVersion, version);
+assert.equal(site.name,'GeoAgentBuddy');
+assert.equal(site.softwareLicense,'Proprietary');
+assert.equal(site.websiteLicense,'Apache License 2.0');
+for(const locale of ['','en/']){
+  const terms=read(locale+'license/index.html');
+  for(const key of ['education','commercial']){
+    assert.ok(terms.includes('id="'+key+'"'));
+    const original=read('../src/legal/EULA-'+key.toUpperCase()+'-'+(locale?'EN':'ZH')+'.md');
+    for(const block of original.trim().split(/\r?\n\s*\r?\n/)){
+      assert.ok(terms.replace(/<[^>]*>/g,'').includes(block.replace(/^#+ /,'').replaceAll('**','')),key+' incomplete');
+    }
+  }
+}
+assert.deepEqual(site.products,release.products);
+assert.deepEqual(site.products.map(p=>[p.name,p.role]),[["GeoAgentBuddy","教育版"],["GeoAgentBuddy Studio","企业版"],["GeoAgentBuddy CLI","命令行工具"],["GeoAgentBuddy SDK","二次开发工具包"],["GeoAgentBuddy Server","服务端"],["GeoAgentBuddy Cloud","云服务"]]);
+for(const lang of ['','en/']){
+  const family=read(lang+'editions/index.html');
+  for(const p of site.products){
+    assert.ok(family.includes(p.name)&&family.includes(lang?p.roleEn:p.role));
+    assert.equal(p.status,['GeoAgentBuddy SDK','GeoAgentBuddy Cloud'].includes(p.name)?'planned':'development');
+  }
+}
 assert.deepEqual(site.plannedEditions, ['Education', 'Enterprise']);
 assert.deepEqual(release.plannedEditions, site.plannedEditions);
 for (const prefix of ['', 'en/']) {

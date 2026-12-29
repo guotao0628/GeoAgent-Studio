@@ -20,10 +20,10 @@ const groups = [
     ['architecture', '产品蓝图', 'Product blueprint'],
     ['screens', '概念界面', 'Concept screens'],
   ] },
-  { key: 'editions', name: en ? 'Editions' : '产品版本', links: [
+  { key: 'editions', name: en ? 'Editions' : '产品系列', links: [
     ['education', '免费教育版', 'Education'],
     ['enterprise', '商业企业版', 'Enterprise'],
-    ['editions', '版本对比', 'Compare editions'],
+    ['editions', '全系列与版本对比', 'Family and editions'],
   ] },
   { key: 'applications', name: en ? 'Applications' : '应用场景', links: [
     ['applications', '全部场景', 'All applications'],
@@ -64,9 +64,9 @@ const groups = [
 ---
 <header class="portal-nav">
   <div class="container portal-nav-inner">
-    <a class="brand" href={base} aria-label={en ? 'GeoAgent Studio official website' : 'GeoAgent Studio 官网'}>
+    <a class="brand" href={base} aria-label={en ? 'GeoAgentBuddy official website' : 'GeoAgentBuddy 官网'}>
       <img class="brand-mark-image" src={root + 'brand/geoagent-mark.svg'} alt="" />
-      <span>GeoAgent <em>Studio</em></span>
+      <span>GeoAgent<em>Buddy</em></span>
     </a>
     <nav id="portal-navigation" class="portal-nav-links" aria-label={en ? 'Main navigation' : '主导航'}>
       <a class="portal-home-link" data-nav="home" href={base} aria-current={!active ? 'page' : undefined}>{en ? 'Home' : '首页'}</a>

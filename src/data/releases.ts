@@ -1,5 +1,12 @@
 export const releases = [
   {
+    version:'0.10.0', date:'2026-12-29', status:'development',
+    title:'GeoAgentBuddy 产品系列与软件许可',
+    titleEn:'GeoAgentBuddy products and licensing',
+    notes:['教育版命名为 GeoAgentBuddy，企业版命名为 GeoAgentBuddy Studio。产品系列页列出命令行工具、二次开发工具包、服务端和云服务的定位与进展。版权与许可页可查阅教育版和企业版协议。'],
+    notesEn:['GeoAgentBuddy is the education edition. GeoAgentBuddy Studio is the enterprise edition. Explore the CLI, SDK, Server and Cloud plans in the family overview. Read both end user agreements on the license page.'],
+  },
+  {
     version:'0.9.0', date:'2026-12-29', status:'development',
     title:'选书指南与移动阅读体验',
     titleEn:'Reading guide and mobile browsing',
@@ -74,7 +81,7 @@ export const releases = [
     title: '修复双语站内搜索、栏目切换和移动端菜单',
     titleEn: 'Search, language switching and mobile navigation fixes',
     notesEn: ['Expanded the English pages. Aligned release notices and subscription links across both languages.'],
-    notes: ['补齐英文栏目，统一发行状态和订阅链接。', 'GeoAgent Studio 仍在开发中，暂无正式安装包。'],
+    notes: ['补齐英文栏目，统一发行状态和订阅链接。', 'GeoAgentBuddy 仍在开发中，暂无正式安装包。'],
   },
   {
     version: '0.1.5', date: '2026-12-25', status: 'development',

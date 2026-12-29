@@ -37,7 +37,7 @@ const topics = {
       [t('离线开始','Start offline'),t('计划提供 Windows 桌面端、命令行工具（CLI）和离线教学样例。基础本机实验无需账号、服务器或独立显卡。','Plans include a Windows desktop app, command-line tools (CLI) and offline teaching examples. Basic local exercises require no account, server or dedicated GPU.')],
       [t('从课堂练习到个人科研','Move from class to research'),t('在同一工作区比较两期植被指数，修改云量筛选条件并复现实验。教师可演示选区与参数如何改变统计结果。','Use the same workspace to compare vegetation indices across dates and repeat the run with a different cloud filter. Teachers can demonstrate how area and parameter choices affect the results.')],
       [t('组织个人研究','Organize independent work'),t('规划支持本机多智能体协作、个人知识库、地理技能创作和批量分析。可选用个人远程模型，也可手动运行监测任务。','Plans include local multi-agent collaboration, a personal knowledge base, geographic skill creation and batch analysis. Remote models are optional. Monitoring tasks can be started manually.')],
-      [t('带走实验与报告','Keep the experiment and report'),t('计划支持离线实验包及 HTML、Markdown 报告。软件免使用费，不设试用期限、水印或导出次数限制。第三方数据、模型和云资源可能收费。','Plans include offline packages and HTML and Markdown reports. The software is intended to be free without trial periods, watermarks or export quotas. Third-party data, models and cloud services may cost extra.')],
+      [t('带走实验与报告','Keep the experiment and report'),t('计划支持离线实验包及 HTML、Markdown 报告。教育版限符合协议的非商业教学、学习与科研免费，不设试用期限、水印或导出次数限制。第三方数据、模型和云资源可能收费。','Plans include offline packages and HTML and Markdown reports. Use is free for eligible non-commercial teaching, study and research without trial periods, watermarks or export quotas. Third-party data, models and cloud services may cost extra.')],
     ],
     links: ['practice','editions','download'],
   },
@@ -48,7 +48,7 @@ const topics = {
       [t('高校与科研院所','Universities and research institutes'),t('教师集中管理班级和评阅实验。课题组按项目共享资料，安排不同成员独立核验同一项研究发现。','Manage classes and grade experiments centrally. Research groups can share project material and assign independent reviews of the same finding.')],
       [t('自然资源、规划与遥感企业','Planning, natural resources and imagery teams'),t('分配调查范围与任务，汇总各地块的复核意见，审批后归档成果。计划提供网页管理与审阅入口，专业地图编辑以桌面端为主。','Assign survey areas, collect parcel reviews and archive approved results. A web console is planned for management and review, with detailed map editing on desktop.')],
       [t('农业、生态与水利监测','Agriculture, ecology and water monitoring'),t('安排周期监测，收到告警后回到原始影像判断是否需要现场核查。共享计算资源可用于跨区域批量处理。','Schedule monitoring and inspect source imagery after an alert to decide whether a site visit is needed. Shared computing resources can support regional batches.')],
-      [t('组织管理','Organization controls'),t('规划支持组织知识库、统一模型预算、权限管理和离线使用。商业授权、服务范围与定价待公布。','Plans cover shared knowledge bases, model budgets, access management and offline use. Commercial terms, service scope and pricing are pending.')],
+      [t('组织管理','Organization controls'),t('规划支持组织知识库、统一模型预算、权限管理和离线使用。企业版须商业授权，服务范围按合同确定。','Plans cover shared knowledge bases, model budgets, access management and offline use. A commercial license is required. Support follows the contract.')],
     ],
     links: ['editions','applications','download'],
   },
@@ -77,6 +77,7 @@ const labels = en ? sectionsEn : sections;
       <span class="eyebrow">{t('工作场景示意 · 软件尚未发布','Illustrative workflow · Software not released')}</span>
       <h2>{topic.title}</h2>
       <ol>{topic.steps.map(([name, body]) => <li><h3>{name}</h3><p>{body}</p></li>)}</ol>
+      {['education','enterprise'].includes(section)&&<p><a class="text-action" href={base+'license/#'+(section==='education'?'education':'commercial')}>{section==='education'?t('教育版许可协议','Educational EULA'):t('企业版商业许可协议','Commercial EULA')} →</a></p>}
       <div class="related">{topic.links.map(key => <a class="text-action" href={base + key + '/'}>{labels[key][0]} <Icon name="arrow" size={16}/></a>)}</div>
     </div>
   </div>

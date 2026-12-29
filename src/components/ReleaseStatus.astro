@@ -2,23 +2,24 @@
 import { siteMeta } from '../data/site';
 const { en = false } = Astro.props;
 const packages = en ? [
-  ['GeoAgent Studio Installer', 'Windows x64 installer'],
-  ['GeoAgent Studio Portable', 'Windows x64 portable package'],
-  ['GeoAgent CLI', 'Command-line tool for batch tasks'],
+  ['GeoAgentBuddy Installer', 'Windows x64 installer'],
+  ['GeoAgentBuddy Portable', 'Windows x64 portable package'],
+  ['GeoAgentBuddy CLI', 'Command-line tool for batch tasks'],
 ] : [
-  ['GeoAgent Studio 安装包', 'Windows x64 标准安装包'],
-  ['GeoAgent Studio 便携包', 'Windows x64 便携包'],
-  ['GeoAgent 命令行工具', '面向批量实验与自动化的命令行工具'],
+  ['GeoAgentBuddy 安装包', 'Windows x64 标准安装包'],
+  ['GeoAgentBuddy 便携包', 'Windows x64 便携包'],
+  ['GeoAgentBuddy CLI', '面向批量实验与自动化的命令行工具'],
 ];
 ---
 <section class="inner-content">
   <div class="container">
     <div class="content-wide">
-      <h2>{en ? 'Education · Windows x64 · Not released' : '免费教育版 · Windows x64 · 尚未发布'}</h2>
-      <p>{en ? 'GeoAgent Studio is in development. Download links, SHA-256 checksums and release notes will be available after verification.' : 'GeoAgent Studio 仍在开发中。下载地址、SHA-256 校验值和版本说明将在软件完成验收后公开。'}</p>
-      <p>{en ? 'Education is planned first for Windows x64. Enterprise pricing, licensing and release dates have yet to be announced.' : '免费教育版计划优先支持 Windows x64。商业企业版的定价、许可条款和发行时间待公布。'}</p>
+      <h2>{en ? 'GeoAgentBuddy · Education · Windows x64 · Not released' : 'GeoAgentBuddy · 免费教育版 · Windows x64 · 尚未发布'}</h2>
+      <p>{en ? 'GeoAgentBuddy is in development. Download links, SHA-256 checksums and release notes will be available after verification.' : 'GeoAgentBuddy 仍在开发中。下载地址、SHA-256 校验值和版本说明将在软件完成验收后公开。'}</p>
+      <p>{en ? 'Education is planned first for Windows x64. Public download is planned for Education. Enterprise downloads will require commercial authorization.' : '免费教育版计划优先支持 Windows x64。发布后教育版可公开下载，企业版须商业授权下载。'}</p>
       <a class="text-action" href={import.meta.env.BASE_URL + (en ? 'en/' : '') + 'editions/'}>{en ? 'Compare planned editions' : '查看两版规划'} →</a>
       <p>{en ? 'Offline teaching examples are also planned. The final selection will be announced at release.' : '另计划提供离线教学资源，具体内容以发行公告为准。'}</p>
+      <a class="text-action" href={import.meta.env.BASE_URL+(en?'en/':'')+'license/'}>{en?'Review licensing before installation':'查看安装与使用许可'} →</a>
       {packages.map(([name, description]) => (
         <div class="download-row">
           <div><b>{name}</b><span>{description}</span></div>
@@ -35,8 +36,8 @@ const packages = en ? [
       </div>
     </div>
     <div class="content-wide">
-      <h2>{en ? 'Enterprise · Not released' : '商业企业版 · 尚未发布'}</h2>
-      <p>{en ? 'Plans include an enterprise client, team projects, centralized review and shared resources. Licensing and service terms are pending.' : '规划提供企业客户端、团队项目管理、集中评审和资源共享。企业授权方式和服务范围待公布。'}</p>
+      <h2>{en ? 'GeoAgentBuddy Studio · Enterprise · Not released' : 'GeoAgentBuddy Studio · 商业企业版 · 尚未发布'}</h2>
+      <p>{en ? 'Plans include GeoAgentBuddy Server, an enterprise client, team projects, centralized review and shared resources. Commercial support follows the contract.' : '规划通过 GeoAgentBuddy Server 提供企业服务，支持企业客户端、团队项目管理、集中评审和资源共享。商业支持按合同提供。'}</p>
       <a class="text-action" href={import.meta.env.BASE_URL + (en ? 'en/' : '') + 'enterprise/'}>{en ? 'Explore Enterprise' : '了解企业版'} →</a>
     </div>
     <div class="content-wide">

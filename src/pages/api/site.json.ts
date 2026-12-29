@@ -1,5 +1,5 @@
 export const prerender = true;
-import { siteMeta } from '../../data/site';
+import { products, siteMeta } from '../../data/site';
 
 export function GET() {
   return new Response(JSON.stringify({
@@ -10,6 +10,9 @@ export function GET() {
     status: siteMeta.stage,
     bookStatus: siteMeta.bookStatus,
     softwareStatus: siteMeta.softwareStatus,
+    softwareLicense:siteMeta.softwareLicense,
+    websiteLicense:siteMeta.websiteLicense,
+    products: products.map(({name,role,roleEn,status})=>({name,role,roleEn,status})),
     plannedEditions: siteMeta.plannedEditions,
     releaseStatus: siteMeta.releaseStatus,
     updatedAt: siteMeta.updatedAt,

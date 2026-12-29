@@ -3,7 +3,7 @@ const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const t = (zh: string, english: string) => (en ? english : zh);
 const modules = [
-  ['workbench', t('GeoAgent 工作台', 'GeoAgent workspace'), t('地图 · 搜索 · 审阅', 'Map · Search · Review'), t('产品', 'Product'), '面向遥感与 GIS 研究的统一工作入口，帮助用户查看地理信息、提出问题并审阅结果。', 'A unified entry point for remote sensing and GIS research to explore information, ask questions and review findings.'],
+  ['workbench', t('GeoAgentBuddy 工作台', 'GeoAgentBuddy workspace'), t('地图 · 搜索 · 审阅', 'Map · Search · Review'), t('产品', 'Product'), '面向遥感与 GIS 研究的统一工作入口，帮助用户查看地理信息、提出问题并审阅结果。', 'A unified entry point for remote sensing and GIS research to explore information, ask questions and review findings.'],
   ['sensing', t('遥感与 GIS', 'Remote sensing and GIS'), t('栅格 · 矢量 · 时间', 'Raster · Vector · Time'), t('能力', 'Capability'), '连接影像、图层和时空信息，服务变化分析、空间关系理解和地理表达等场景。', 'Connect imagery, layers and spatiotemporal information for change analysis, spatial understanding and geospatial communication.'],
   ['agent', t('地理智能体', 'Geographic agent'), t('提问 · 规划 · 辅助', 'Ask · Plan · Assist'), t('能力', 'Capability'), '从地图选区生成可修改的计划。规划中的多智能体协作支持分工分析和独立复核。', 'Review a plan for a map selection. Planned multi-agent workflows divide tasks and allow independent checks.'],
   ['models', t('大模型能力', 'Foundation models'), t('多模态 · 可选', 'Multimodal · Optional'), t('能力', 'Capability'), '探索大模型在地理理解、知识检索和报告生成中的应用，具体接入方式以后续产品公告为准。', 'Explore models for geospatial understanding, retrieval and report generation; concrete integrations will follow public product announcements.'],
@@ -23,7 +23,7 @@ const bands = [
     <h2>{t('从地图到团队复核','From map to team review')}</h2>
     <div class="architecture-workbench">
       <div class="architecture-canvas">
-        <div class="architecture-canvas-head"><b>GeoAgent Studio / {t('产品地图', 'Product map')}</b><span>{t('公开概念', 'Concept')}</span></div>
+        <div class="architecture-canvas-head"><b>GeoAgentBuddy / {t('产品地图', 'Product map')}</b><span>{t('公开概念', 'Concept')}</span></div>
         <div class="architecture-diagram">
           {bands.map(([label, ids], index) => (
             <>
