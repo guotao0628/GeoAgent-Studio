@@ -3,40 +3,88 @@
     "zh": "大模型与智能体前沿",
     "en": "Frontiers in Foundation Models and AI Agents",
     "chapters": [
-      { "zh": "大模型的基本原理与发展", "en": "Principles and Evolution of Foundation Models" },
-      { "zh": "多模态大模型与推理能力", "en": "Multimodal Foundation Models and Reasoning" },
-      { "zh": "智能体的感知、推理与行动", "en": "Perception, Reasoning and Action in AI Agents" },
-      { "zh": "多智能体协作与判断的可靠性", "en": "Multi-Agent Collaboration and the Reliability of Judgments" }
+      {
+        "zh": "大模型的基本原理与知识更新",
+        "en": "Principles and Knowledge Updating in Foundation Models"
+      },
+      {
+        "zh": "多模态大模型与推理",
+        "en": "Multimodal Foundation Models and Reasoning"
+      },
+      {
+        "zh": "智能体的感知、推理与行动",
+        "en": "Perception, Reasoning and Action in AI Agents"
+      },
+      {
+        "zh": "多智能体协作与独立判断",
+        "en": "Multi-Agent Collaboration and Independent Judgment"
+      }
     ]
   },
   {
     "zh": "地理时空大模型与地理智能体",
     "en": "Geospatial Foundation Models and Geographic Agents",
     "chapters": [
-      { "zh": "地理语言模型与时空认知", "en": "Geographic Language Models and Spatiotemporal Cognition" },
-      { "zh": "遥感基础模型与影像理解", "en": "Remote Sensing Foundation Models and Image Understanding" },
-      { "zh": "时空基础模型与地球系统预测", "en": "Spatiotemporal Foundation Models and Earth System Prediction" },
-      { "zh": "地理时空智能体的空间推理", "en": "Spatial Reasoning in Geospatial Agents" }
+      {
+        "zh": "地理语言模型与时空认知",
+        "en": "Geographic Language Models and Spatiotemporal Cognition"
+      },
+      {
+        "zh": "遥感基础模型与影像理解",
+        "en": "Remote Sensing Foundation Models and Image Understanding"
+      },
+      {
+        "zh": "时空基础模型与区域预测",
+        "en": "Spatiotemporal Foundation Models and Regional Prediction"
+      },
+      {
+        "zh": "地理时空智能体的空间推理",
+        "en": "Spatial Reasoning in Geospatial Agents"
+      }
     ]
   },
   {
-    "zh": "地理问题的智能分析与评价",
-    "en": "AI-Assisted Analysis and Evaluation of Geographic Problems",
+    "zh": "地理智能分析的设计与验证",
+    "en": "Design and Validation of Intelligent Geographic Analysis",
     "chapters": [
-      { "zh": "地理问题的表达与模型选择", "en": "Formulating Geographic Questions and Choosing Models" },
-      { "zh": "地理知识检索与证据追溯", "en": "Retrieving Geographic Knowledge and Tracing Evidence" },
-      { "zh": "地理分析中的任务规划与动态调整", "en": "Task Planning and Adaptation in Geographic Analysis" },
-      { "zh": "地理智能体的协作与评价", "en": "Collaboration and Evaluation of Geographic Agents" }
+      {
+        "zh": "地理任务表达与模型选择",
+        "en": "Formulating Geographic Tasks and Selecting Models"
+      },
+      {
+        "zh": "地理知识检索与证据追溯",
+        "en": "Retrieving Geographic Knowledge and Tracing Evidence"
+      },
+      {
+        "zh": "地理智能体的任务规划与动态调整",
+        "en": "Task Planning and Dynamic Adaptation in Geographic Agents"
+      },
+      {
+        "zh": "地理智能体的协作与评价",
+        "en": "Collaboration and Evaluation of Geographic Agents"
+      }
     ]
   },
   {
-    "zh": "地理时空智能体综合研究",
-    "en": "Integrated Research with Geospatial Agents",
+    "zh": "地理专题研究与创新实践",
+    "en": "Thematic Geographic Research and Innovative Practice",
     "chapters": [
-      { "zh": "历史地名的智能辨识与考证", "en": "AI-Assisted Identification and Verification of Historical Place Names" },
-      { "zh": "遥感影像解译中的智能推理与求证", "en": "AI Reasoning and Verification in Remote Sensing Image Interpretation" },
-      { "zh": "跨区域预测中的模型推荐与审查", "en": "Model Recommendation and Review for Cross-Regional Prediction" },
-      { "zh": "多智能体协作下的地理专题研究", "en": "Thematic Geographic Research through Multi-Agent Collaboration" }
+      {
+        "zh": "历史地名的智能辨识与考证",
+        "en": "AI-Assisted Identification and Verification of Historical Place Names"
+      },
+      {
+        "zh": "冬小麦遥感影像的智能解译与求证",
+        "en": "AI-Assisted Interpretation and Verification of Winter Wheat Imagery"
+      },
+      {
+        "zh": "跨区域土壤水分预测与模型推荐",
+        "en": "Cross-Regional Soil Moisture Prediction and Model Recommendation"
+      },
+      {
+        "zh": "多智能体协作下的黄河流域水沙研究",
+        "en": "Multi-Agent Research on Runoff and Sediment in the Yellow River Basin"
+      }
     ]
   }
 ]

@@ -1,52 +1,57 @@
 ---
-import { siteMeta } from '../data/site';
-import byline from '../data/book-byline.json';
-import Icon from './Icon.astro';
-interface Props { en: boolean; compact?: boolean }
-const { en, compact = false } = Astro.props;
-const credit = en ? { label: 'Authors', separator: ', ' } : { label: '作者', separator: '、' };
-const names = byline.map(person => en ? person.en.replaceAll(' ', '\u00a0') : person.zh);
-const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
+import {getVolumes} from '../data/announcements';
+import BookOutline from './BookOutline.astro';
+import Cover from './Cover.astro';
+import CoverReader from './CoverReader.astro';
+interface Props {en:boolean;section:string}
+const {en,section}=Astro.props;
+const base=import.meta.env.BASE_URL+(en?'en/':'');
+const t=(zh:string,english:string)=>en?english:zh;
+const volumes=getVolumes(en);
+const v=volumes.find(item=>item.path===section)!;
+const stages=en?['Requirements analysis','Architecture','Coding','Software testing','Quality assessment','Deployment and operations']:['需求分析','架构设计','代码编写','软件测试','质量评估','部署运维'];
 ---
-<div class="book-notice">
-  {compact ? <Icon name="book" size={34} /> : <a class="draft" href={import.meta.env.BASE_URL+'images/series/01-1200.webp'}>
-    <img width="480" height="720" src={import.meta.env.BASE_URL+'images/series/01-480.webp'} alt={en?'Chinese cover design':'配套书稿封面设计稿'}/>
-    {en?'Cover draft · Enlarge':'封面设计稿 · 放大查看'}
-  </a>}
-  <div>
-    {compact && <span class="eyebrow">{en ? 'Companion book · In progress' : '配套书稿 · 编写中'}</span>}
-    <h2>{en ? siteMeta.bookTitleEn : '《' + siteMeta.bookTitle + '》'}</h2>
-    {!compact && (
-      <div class="book-byline">
-        <span class="byline-label">{credit.label}</span>
-        <span class="byline-names" lang={en ? 'en' : 'zh-CN'}>{names.join(credit.separator)}</span>
-      </div>
-    )}
-    <p>{en ? 'How do AI agents use maps and imagery to identify changes over time? This book introduces foundation models and geographic agents through questions that students can investigate with geospatial data.' : '智能体如何从不同时期的影像中辨认地表变化？本书从地图和影像中的地理问题出发，介绍大模型的原理、地理智能体的推理方法与证据核验。'}</p>
-    {!compact && <a class="text-action" href={base+'announcements/'}>{en?'Explore the series':'查看系列出版规划'} →</a>}
-    {!compact && <p>{en ? 'GeoAgent Studio is being developed as a companion workspace where students can select a study area, review an analysis plan and check findings against the original layers.' : 'GeoAgent Studio 是为本书配套开发的地理智能工作台。学生可以围绕同一研究区，练习选择图层、审阅分析计划，并对照原始资料核验结论。'}</p>}
+<div class="inner-content"><div class="container">
+  <div class="book-notice">
+    <div class="jacket"><Cover {en} volume={v}/><p>{t('封面设计稿 · 点击放大','Cover draft · Select to enlarge')}</p></div>
+    <div>
+      <span class="focus">{v.focus} · {v.status}</span>
+      <h2>{t('内容简介','About the book')}</h2>
+      <div class="credit">{t('作者','Authors')}　{v.id==='01'?<span class="byline-names" lang={en?'en':'zh-CN'}>{v.credit}</span>:<span class="series-credit">{v.credit}</span>}</div>
+      <p>{v.detail}</p>
+      {v.id==='02'&&<><h3>{t('AI 参与软件工程的六个环节','Six stages of AI-assisted software engineering')}</h3><ol>{stages.map(stage=><li>{stage}</li>)}</ol></>}
+      <h3>{t('学习方向','Topics')}</h3><p>{v.topics}</p>
+      <h3>{t('适用读者','Who it’s for')}</h3><p>{v.audience}</p>
+      <a class="text-action" href={base+v.link}>{v.action} →</a>
+    </div>
   </div>
-  <a class="text-action" href={base + (compact ? 'book/' : 'software/')}>
-    {compact ? (en ? 'Book and outline' : '书稿与目录') : (en ? 'Explore the product' : '了解产品')}
-    <Icon name="arrow" size={16} />
-  </a>
-</div>
+  {v.id==='01'&&<>
+    <p class="note">{t('GeoAgent Studio 面向地理空间分析、大模型实验与地理智能体应用。待软件开发完成且书稿确定后，再启动教材配套工作。案例、操作指导与学习资源的提供范围将另行公布。','GeoAgent Studio is designed for geospatial analysis, model experiments and agent workflows. Work on book-specific materials will begin after the product is complete and the manuscript is confirmed. Examples, guides and learning resources will be announced separately.')}</p>
+    <BookOutline {en}/>
+  </>}
+  <p class="note">{t('本书尚未出版，封面与出版信息以正式公告为准。','This book is unpublished. The cover and publication details are subject to confirmation.')}</p>
+  <h2>{t('系列其他图书','Also in the series')}</h2>
+  <div class="related">
+    {volumes.filter(b=>b.path!==section).map(b=><a href={base+b.path+'/'}><img src={import.meta.env.BASE_URL+'images/series/'+b.id+'-480.webp'} width="80" height="120" loading="lazy" alt=""/><span>{b.id} · {b.focus}<strong>{b.title} →</strong></span></a>)}
+  </div>
+  <a class="text-action" href={base+'books/#volume-'+v.id}>{t('返回系列总览','All volumes')} →</a>
+</div></div>
+<CoverReader {en}/>
 <style>
-  .draft {width:clamp(150px,18vw,215px);display:grid;gap:10px;font-size:.86rem;color:var(--mint)}
-  .draft img {width:100%;height:auto}
-  .book-notice { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 18px 26px; align-items: start; }
-  .book-notice > :global(svg) { color: var(--mint); margin-top: 4px; }
-  .book-notice h2 { font-size: clamp(1.24rem, 2.1vw, 1.65rem); margin: 0 0 10px; line-height: 1.4; text-wrap: balance; }
-  .eyebrow + h2 { margin-top: 8px; }
-  .book-byline { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 20px; line-height: 1.8; }
-  .byline-label { flex: none; font-size: .9rem; color: var(--mint); font-weight: 600; }
-  .byline-names { color: var(--white); word-break: keep-all; text-wrap: balance; }
-  .byline-names:lang(en) { word-break: normal; }
-  .book-notice p { margin: 0; color: var(--ink-soft); line-height: 1.8; max-width: 54em; }
-  .book-notice p + p { margin-top: 12px; }
-  a { align-self: center; }
-  @media(max-width:760px) {
-    .book-notice { grid-template-columns: 1fr; }
-    .book-notice > :global(svg) { display: none; }
-  }
+  .book-notice{display:grid;grid-template-columns:minmax(240px,360px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+  .jacket{margin:auto;width:100%;text-align:center}
+  .jacket p{font-size:.9rem}
+  .focus,.credit,.related span{color:var(--mint)}
+  .credit span{color:#edf6ff;line-height:1.85;word-break:keep-all;text-wrap:balance}
+  h2{font-size:clamp(1.4rem,2vw,1.8rem);margin:12px 0}
+  h3{font-size:1.12rem;margin:22px 0 6px}
+  p{line-height:1.8;color:var(--ink-soft);max-width:78ch;margin:8px 0 16px}
+  ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-left:24px;gap:10px 32px;color:#c5ddea}
+  li::marker{color:var(--mint)}
+  .note{border-left:2px solid var(--mint);padding-left:18px;margin:32px 0}
+  .related{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
+  .related a{display:flex;gap:18px;align-items:center;line-height:1.6}
+  strong{display:block;color:#f3fbff}
+  @media(max-width:740px){.book-notice,.related{grid-template-columns:1fr}.jacket{width:210px}.book-notice{gap:14px}}
+  @media(max-width:480px){ol{grid-template-columns:1fr}}
 </style>

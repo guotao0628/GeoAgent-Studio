@@ -1,3 +1,5 @@
+import { getVolumes } from './announcements';
+const zhBooks=getVolumes(false), enBooks=getVolumes(true);
 export const sections = {
   agents: ["地理智能体","了解产品","从地图提问到多智能体协作，探索如何编排、审阅和复用地理分析流程。"],
   geoai: ["大模型与 GeoAI","了解产品","结合地理时空大模型、遥感影像和现场观测，设计可比较的模型实验。"],
@@ -20,7 +22,10 @@ export const sections = {
   download: ["发行状态", "公开路线", "Windows x64 是计划首发平台。安装包、便携包和 CLI 暂未公开发行。"],
   about: ["关于 GeoAgent Studio", "关于", "让更多人借助地理数据、大模型与智能体理解身边的变化。"],
   announcements: ["规划预告", "关于", "了解地理智能系列图书的编写进展与出版计划。"],
-  book: ["配套书稿", "关于", "书稿正在编写，尚未出版。可查看作者与分篇目录。"],
+  books: ["地理智能系列图书", "系列图书", "从认识大模型，到用 AI 开发 GIS 智能体，再到用 GeoAgent Studio 开展地理实验。"],
+  book: [zhBooks[0].title, "系列图书 · 01", zhBooks[0].summary],
+  'gis-agents': [zhBooks[1].title, "系列图书 · 02", zhBooks[1].summary],
+  'studio-guide': [zhBooks[2].title, "系列图书 · 03", zhBooks[2].summary],
   resources: ["资源动态", "关于", "查看配套书稿的公开信息，订阅产品与网站更新。"],
   downloads: ["发行状态", "公开路线", "Windows x64 是计划首发平台。安装包、便携包和 CLI 暂未公开发行。"],
 } as const;
@@ -50,7 +55,10 @@ export const sectionsEn = {
   download: ["Release status", "Roadmap", "Windows x64 is the first target. No installer, portable package or CLI is available yet."],
   about: ["About GeoAgent Studio", "About", "Explore how geospatial data, foundation models and AI agents can help people understand a changing world."],
   announcements: ["Announcements", "About", "Follow writing progress and plans for the Geospatial Intelligence series."],
-  book: ["Companion book", "About", "The book is still in progress. Preview the authors and chapter outline."],
+  books: ["Geospatial Intelligence Series", "Books", "Explore the foundations, build GIS agents with AI and run geographic experiments in GeoAgent Studio."],
+  book: [enBooks[0].title, "Books · 01", enBooks[0].summary],
+  'gis-agents': [enBooks[1].title, "Books · 02", enBooks[1].summary],
+  'studio-guide': [enBooks[2].title, "Books · 03", enBooks[2].summary],
   resources: ["Resource updates", "About", "Find information about the companion book and subscribe to product and website updates."],
   downloads: ["Release status", "Roadmap", "Windows x64 is the first target. No installer, portable package or CLI is available yet."],
 } as const satisfies Record<Section, readonly [string, string, string]>;

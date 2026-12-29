@@ -7,7 +7,7 @@ import ProductBlocks from './ProductBlocks.astro';
 import Icon from './Icon.astro';
 import ScreenViewer from './ScreenViewer.astro';
 import Announcements from './Announcements.astro';
-import BookIntro from './BookIntro.astro';
+import BookShelf from './BookShelf.astro';
 import MilestoneList from './MilestoneList.astro';
 import { siteMeta, siteRoot } from '../data/site';
 import '../styles/global.css';
@@ -83,13 +83,6 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
             <ProductBlocks block="capabilities" en={en} />
           </div>
         </section>
-        <section class="home-section" id="values" data-nav-section="product">
-          <div class="container">
-            <span class="eyebrow">{en ? 'Product strengths' : '产品特色'}</span>
-            <h2>{en ? 'AI assistance with human judgment' : '智能辅助，专业判断'}</h2>
-            <ProductBlocks block="strengths" en={en} />
-          </div>
-        </section>
         <section class="home-section" id="workflow" data-nav-section="explore">
           <div class="container">
             <span class="eyebrow">{en ? 'Analysis workflow' : '智能分析流程'}</span>
@@ -106,6 +99,16 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
             <h2>{en ? 'From coastal wetlands to city streets' : '从河口湿地到城市街区'}</h2>
             <p>{en ? 'Illustrations of planned uses in education, research and industry.' : '以下场景展示教学、科研与行业应用方向，配图均为示意。'}</p>
             <ProductBlocks block="scenarios" en={en} compact />
+          </div>
+        </section>
+        <section class="home-section" id="book" data-nav-section="books">
+          <div class="container"><BookShelf {en} compact /></div>
+        </section>
+        <section class="home-section" id="values" data-nav-section="product">
+          <div class="container">
+            <span class="eyebrow">{en ? 'Product strengths' : '产品特色'}</span>
+            <h2>{en ? 'AI assistance with human judgment' : '智能辅助，专业判断'}</h2>
+            <ProductBlocks block="strengths" en={en} />
           </div>
         </section>
         <section class="home-section" id="trust" data-nav-section="explore">
@@ -128,12 +131,10 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
             <MilestoneList en={en} compact />
           </div>
         </section>
-        <section class="home-section" id="announcements" data-nav-section="about">
+        <section class="home-section" id="announcements" data-nav-section="books">
           <div class="container"><Announcements {en} compact /></div>
         </section>
-        <section class="home-section" id="book" data-nav-section="about">
-          <div class="container"><BookIntro en={en} compact /></div>
-        </section>
+
       </main>
 
       <SiteFooter en={en} />

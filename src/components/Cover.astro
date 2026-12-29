@@ -1,0 +1,24 @@
+---
+interface Props {en:boolean;volume:{id:string;title:string}}
+const {en,volume:v}=Astro.props;
+const src=import.meta.env.BASE_URL+'images/series/'+v.id+'-';
+---
+<a class="volume" href={src+'1200.webp'} data-volume={v.id} aria-haspopup="dialog" aria-label={(en?'Enlarge cover of ':'放大封面 ')+v.title}>
+  <img src={src+'480.webp'} srcset={src+'480.webp 480w, '+src+'1200.webp 1200w'} sizes="(max-width:740px) 204px, 320px" width="480" height="720" alt={v.title+(en?' · Chinese cover draft':' · 封面设计稿')} loading="lazy"/>
+  <span aria-hidden="true">＋</span>
+</a>
+<style>
+  .volume{display:block;width:100%;position:relative;margin:auto;isolation:isolate;box-shadow:0 14px 22px #0006;cursor:zoom-in}
+  img{width:100%;height:auto;display:block;outline:1px solid #fff3}
+  span{position:absolute;right:8px;bottom:9%;display:grid;place-items:center;color:white;background:#001526df;border-radius:50%;width:32px;height:32px;border:1px solid #ffffff99;font-size:20px}
+  .volume:is(:hover,:focus-visible) span{background:#146963}
+  @media(min-width:901px){
+    .volume{transform:perspective(1400px) rotateY(-6deg);transform-origin:left center}
+    .volume:before{content:'';position:absolute;inset:0 auto 0 0;width:5%;background:linear-gradient(90deg,#0006,#fff1 35%,#0004 65%,transparent)}
+    .volume:after{content:'';position:absolute;left:100%;top:0;width:9px;height:100%;background:repeating-linear-gradient(90deg,#aeb4bb,#ece8dd 2px);clip-path:polygon(0 0,100% 1.7%,100% 98.3%,0 100%)}
+  }
+  @media(hover:hover) and (prefers-reduced-motion:no-preference){
+    .volume{transition:transform .22s}
+    .volume:hover{transform:translateY(-5px)}
+  }
+</style>

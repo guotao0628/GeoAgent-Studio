@@ -8,7 +8,7 @@ import ArchitectureMap from './ArchitectureMap.astro';
 import ScreenViewer from './ScreenViewer.astro';
 import Announcements from './Announcements.astro';
 import BookIntro from './BookIntro.astro';
-import BookOutline from './BookOutline.astro';
+import BookShelf from './BookShelf.astro';
 import SiteSearch from './SiteSearch.astro';
 import ReleaseStatus from './ReleaseStatus.astro';
 import ProductBlocks from './ProductBlocks.astro';
@@ -29,10 +29,8 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
   {['agents','geoai','education','enterprise','reproduction'].includes(section) && <Topic {section} {en} />}
   {section === 'editions' && <Editions {en} />}
   {section === 'announcements' && <div class="inner-content"><div class="container"><Announcements {en}/></div></div>}
-  {section === 'book' && <div class="inner-content"><div class="container">
-    <BookIntro {en} />
-    <BookOutline {en} />
-  </div></div>}
+  {section === 'books' && <div class="inner-content"><div class="container"><BookShelf {en}/></div></div>}
+  {['book','gis-agents','studio-guide'].includes(section) && <BookIntro {en} {section}/>}
 
   {section === 'software' && (
     <section class="inner-content">

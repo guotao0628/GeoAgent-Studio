@@ -61,17 +61,30 @@ function checkBookPage(html, path) {
 }
 const bookRemainders = new Map([...bookPages].map(path => [path, checkBookPage(normalizeSpaces(read(path)), path)]));
 for (const prefix of ['', 'en/']) {
-  const path = prefix+'announcements/index.html';
-  const html = normalizeSpaces(read(path));
-  const expectedCredit = localized([byline[2],byline[0],byline[1]], prefix?'en':'zh').join(prefix?', ':'、');
-  const credit = /<span class="series-credit"[^>]*>([^<]+)<\/span>/g;
-  assert.deepEqual([...html.matchAll(credit)].map(m=>m[1]),[expectedCredit,expectedCredit]);
-  bookRemainders.set(path,html.replace(credit,''));
+  const html=read(prefix+'announcements/index.html');
+  const lang=prefix?'en':'zh';
+  const creditNames = people=>localized(people,lang).join(prefix?', ':'、');
+  const trio=creditNames([byline[2],byline[0],byline[1]]);
+  const all=[creditNames(byline),trio,trio];
+  for(const slug of ['', 'books/', 'book/', 'gis-agents/', 'studio-guide/', 'announcements/']){
+    const path=prefix+slug+'index.html';
+    const body=bookRemainders.get(path)??normalizeSpaces(read(path));
+    const credit=/<span class="series-credit"[^>]*>([^<]+)<\/span>/g;
+    const expected=slug==='book/'?all:['gis-agents/','studio-guide/'].includes(slug)?[trio,...all]:[...all,...all];
+    assert.deepEqual([...body.matchAll(credit)].map(m=>m[1]),expected,path);
+    assert.ok(body.includes('id="cover-reader"'),path);
+    bookRemainders.set(path,body.replace(credit,''));
+    if(slug){
+      const share=slug==='announcements/'?'books':slug.slice(0,-1);
+      const image='images/series/share-'+share+(prefix?'-en':'')+'.jpg';
+      assert.ok(files.has(image)&&body.includes(image),image);
+    }
+  }
   for (const id of ['01','02','03']) {
     assert.ok(html.includes('id="series-01-'+id+'"'));
     for (const width of [480,1200]) assert.ok(files.has('images/series/'+id+'-'+width+'.webp'));
   }
-  assert.ok(read(prefix+'search/index.html').includes(prefix?'GIS Agent Development':'GIS智能体开发设计与实践'));
+  assert.ok(read(prefix+'search/index.html').includes(prefix?'GIS Agent Design':'GIS智能体开发设计与实践'));
 }
 for (const path of files) {
   if (!/\.(html|js|json|xml|svg|txt|css)$/i.test(path)) continue;
@@ -183,6 +196,14 @@ for (const lang of ['', 'en/']) {
   assert.equal(page('screens').match(/class="preview-image"/g)?.length, 5);
   assert.equal(page('editions').match(/scope="row"/g)?.length,17);
   assert.ok(page('workflow').includes('data-experiment'));
+  for(const id of ['01','02','03']){
+    assert.ok(page('books').includes('id="volume-'+id+'"'));
+    assert.ok(home.includes('data-volume="'+id+'"'));
+  }
+  for(const route of ['book','gis-agents','studio-guide']){
+    assert.ok(page('search').includes('data-search-path="'+route+'"'));
+    assert.ok(page(route).includes('id="cover-reader"'));
+  }
   for (const term of ['HTML','Markdown','GeoAI',lang?'knowledge base':'知识库',lang?'multi-agent':'多智能体']) {
     assert.ok([...page('search').matchAll(/data-search-item="([^"]+)"/g)].some(m=>m[1].toLowerCase().includes(term.toLowerCase())),term);
   }

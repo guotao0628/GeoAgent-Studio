@@ -1,0 +1,109 @@
+---
+import { getVolumes } from '../data/announcements';
+interface Props { en:boolean }
+const {en}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+---
+<dialog id="cover-reader" aria-labelledby="cover-name">
+  <div class="toolbar">
+    <button data-prev aria-label={t('上一本','Previous book')}>←</button>
+    <button data-next aria-label={t('下一本','Next book')}>→</button>
+    <button data-minus aria-label={t('缩小','Zoom out')}>−</button>
+    <button data-reset aria-label={t('重置大小','Reset zoom')}>100%</button>
+    <button data-plus aria-label={t('放大','Zoom in')}>＋</button>
+    <button data-full aria-label={t('切换全屏','Toggle fullscreen')}>⛶</button>
+    <button data-close aria-label={t('关闭','Close')}>×</button>
+  </div>
+  <div class="stage"><img alt="" draggable="false"/></div>
+  <div aria-live="polite">
+    <strong id="cover-name"></strong>
+    {getVolumes(en).map(v=><div hidden data-caption={v.title} data-src={import.meta.env.BASE_URL+'images/series/'+v.id+'-1200.webp'}>
+      <span class="series-credit">{v.credit}</span>
+      <span>{v.status} · {t('封面设计稿','Cover draft')}</span>
+    </div>)}
+  </div>
+</dialog>
+<style>
+  dialog {width:min(1080px,98vw);height:94dvh;max-height:100dvh;max-width:100vw;background:#061725;color:#fff;border:1px solid #375b77;border-radius:14px;padding:10px;overflow:hidden;margin:auto}
+  dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;text-align:center}
+  dialog::backdrop{background:#000d}
+  dialog:fullscreen,dialog.expanded{width:100vw;height:100dvh;border-radius:0}
+  .toolbar{display:flex;justify-content:center;gap:clamp(2px,1vw,12px)}
+  button{background:#173347;color:white;font-size:20px;min-width:0;width:44px;height:44px;border:0;border-radius:8px;padding:0;cursor:pointer}
+  button:hover{background:#266082}
+  [data-reset]{font-size:14px;width:64px}
+  .stage{display:grid;place-items:center;touch-action:none;overflow:hidden;user-select:none}
+  img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0;cursor:grab}
+  strong,span{line-height:1.5;display:block;text-wrap:balance}
+  span{font-size:.9rem;color:#ccddea}
+  span+span{color:#6ce6c3}
+</style>
+<script>
+  const dialog=document.querySelector<HTMLDialogElement>('#cover-reader')!;
+  const stage=dialog.querySelector<HTMLElement>('.stage')!;
+  const image=stage.querySelector('img')!;
+  const captions=[...dialog.querySelectorAll<HTMLElement>('[data-caption]')];
+  const btn=(key:string)=>dialog.querySelector<HTMLButtonElement>('[data-'+key+']')!;
+  let current=0,zoom=1,x=0,y=0,swipe:number|null=null;
+  const touches=new Map<number,{x:number;y:number}>();
+  function draw(level=zoom){
+    zoom=Math.min(5,Math.max(1,level));
+    const clamp=(n:number,dim:number)=>Math.sign(n)*Math.min(Math.abs(n),dim*(zoom-1)/2);
+    x=clamp(x,stage.clientWidth);y=clamp(y,stage.clientHeight);
+    image.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';
+    btn('reset').textContent=Math.round(zoom*100)+'%';
+  }
+  function show(index:number){
+    current=(index+captions.length)%captions.length;
+    captions.forEach((el,i)=>el.hidden=i!==current);
+    const item=captions[current].dataset;
+    image.src=item.src!;
+    image.alt=item.caption!;
+    dialog.querySelector('strong')!.textContent=(current+1)+' / '+captions.length+' · '+image.alt;
+    draw(1);
+  }
+  document.querySelectorAll<HTMLAnchorElement>('[data-volume]').forEach(link=>link.addEventListener('click',event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey)return;
+    event.preventDefault();dialog.showModal();show(Number(link.dataset.volume)-1);btn('close').focus();
+  }));
+  btn('next').onclick=()=>show(current+1);
+  btn('prev').onclick=()=>show(current-1);
+  btn('plus').onclick=()=>draw(zoom+.5);
+  btn('minus').onclick=()=>draw(zoom-.5);
+  btn('reset').onclick=()=>draw(1);
+  btn('close').onclick=()=>dialog.close();
+  const updateSize=()=>dialog.classList.toggle('expanded',document.fullscreenElement===document.documentElement);
+  document.addEventListener('fullscreenchange',updateSize);
+  btn('full').onclick=async()=>{
+    // A modal dialog cannot itself be the fullscreen target.
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else try{await document.documentElement.requestFullscreen()}catch{dialog.classList.toggle('expanded')}
+  };
+  dialog.addEventListener('close',()=>{
+    if(document.fullscreenElement===document.documentElement)void document.exitFullscreen();
+    dialog.classList.remove('expanded');touches.clear();swipe=null;
+  });
+  dialog.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))}
+  });
+  stage.addEventListener('wheel',e=>{e.preventDefault();draw(zoom-Math.sign(e.deltaY)*.25)},{passive:false});
+  const gap=()=>{const [a,b]=[...touches.values()];return b?Math.hypot(a.x-b.x,a.y-b.y):0};
+  stage.onpointerdown=e=>{
+    stage.setPointerCapture(e.pointerId);
+    touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    swipe=touches.size===1&&zoom===1?e.clientX:null;
+  };
+  stage.onpointermove=e=>{
+    const old=touches.get(e.pointerId);if(!old)return;
+    const before=gap();
+    touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(before>0)draw(zoom*gap()/before);
+    else if(zoom>1){x+=e.clientX-old.x;y+=e.clientY-old.y;draw()}
+  };
+  stage.onpointerup=e=>{
+    touches.delete(e.pointerId);
+    if(swipe!==null&&Math.abs(swipe-e.clientX)>55)show(current+Math.sign(swipe-e.clientX));
+    swipe=null;
+  };
+  stage.onpointercancel=e=>{touches.delete(e.pointerId);swipe=null};
+</script>

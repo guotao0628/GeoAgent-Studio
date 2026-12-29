@@ -16,6 +16,8 @@ GeoAgent Studio 是面向遥感与 GIS 的地理智能工作台，正在开发�
 
 ## 配套书稿
 
+[系列图书](https://guotao0628.github.io/GeoAgent-Studio/books/)提供三册介绍、读者指南和高清封面。
+
 [规划预告](https://guotao0628.github.io/GeoAgent-Studio/announcements/)展示地理智能系列三册设计稿和出版规划。
 
 《地理时空大模型导论》正在编写，尚未出版。可在[配套书稿页](https://guotao0628.github.io/GeoAgent-Studio/book/)查看简介、署名与分篇目录。
@@ -86,7 +88,11 @@ SITE_ORIGIN=https://guotao0628.github.io
 
 ### 版本上传规约
 
-当前官网版本为 **0.7.0**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致。GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
+当前官网版本为 **0.8.0**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致。GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
+
+## 目录校对
+
+在本地运行 `pwsh -File scripts/check-outline.ps1 -Document <目录文件路径>` 核对中文篇名与章名。文档保留在仓库外。校对结果仅列出差异位置，英文标题另行审阅。
 
 ## 公开边界与许可
 

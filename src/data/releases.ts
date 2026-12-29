@@ -1,5 +1,12 @@
 export const releases = [
   {
+    version:'0.8.0', date:'2026-12-29', status:'development',
+    title:'系列图书与高清封面阅读器',
+    titleEn:'Book series and cover viewer',
+    notes:['新增系列总览、开发与实践分册详情，更新导论目录。可独立搜索图书、切换高清封面并放大查看。'],
+    notesEn:['Explore the series, browse two new book pages and read the revised outline. Find each volume in search and zoom in on its cover.'],
+  },
+  {
     version: '0.7.0', date: '2026-12-29', status: 'development',
     title: '新增规划预告与系列图书展示',
     titleEn: 'Announcements and book previews',

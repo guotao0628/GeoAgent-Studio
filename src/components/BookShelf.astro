@@ -1,0 +1,92 @@
+---
+import {getVolumes} from '../data/announcements';
+import Cover from './Cover.astro';
+import CoverReader from './CoverReader.astro';
+interface Props { en:boolean; compact?:boolean; legacy?:boolean }
+const {en,compact=false,legacy=false}=Astro.props;
+const volumes=getVolumes(en);
+const base=import.meta.env.BASE_URL+(en?'en/':'');
+const t=(zh:string,english:string)=>en?english:zh;
+const key=(id:string)=>(legacy?'series-01-':'volume-')+id;
+---
+<div class="shelf">
+  <div class="heading">
+    <h2>{compact?t('地理智能系列图书','Geospatial Intelligence Series'):t('从理论到开发与实践','From theory to development and practice')}</h2>
+    <a class="text-action" href={base+(compact||legacy?'books/':'announcements/')}>{compact||legacy?t('系列总览','Series overview'):t('出版动态','Announcements')} →</a>
+  </div>
+  <p>{t('三册均未出版，封面为设计稿。点击封面可放大，出版信息以正式公告为准。','All three books are unpublished. Select a cover to enlarge the design draft. Publication details are pending.')}</p>
+  <nav aria-label={t('选择图书','Choose a volume')}>{volumes.map(v=><a href={'#'+key(v.id)}>{v.id} <span>{v.focus}</span><b>{en?['Theory','Build','Practice'][Number(v.id)-1]:v.focus}</b></a>)}</nav>
+  <div class="shelf-grid">
+    {volumes.map(v=><section id={key(v.id)} class="entry">
+      <div class="jacket"><Cover {en} volume={v}/></div>
+      <div class="copy">
+        <span class="focus">{v.id}　{v.focus} · {v.status}</span>
+        <h3><a href={base+v.path+'/'}>{v.title}</a></h3>
+        <span class="series-credit">{v.credit}</span>
+        <p>{v.summary}</p>
+        {!compact && <details><summary>{t('内容与适用读者','About this book and its readers')}</summary><p>{v.detail}</p><p>{v.audience}</p></details>}
+        <a class="text-action" href={base+v.path+'/'}>{v.id==='01'?t('介绍与目录','About and outline'):t('查看分册介绍','Explore this volume')} →</a>
+      </div>
+    </section>)}
+  </div>
+</div>
+<CoverReader {en}/>
+<script>
+  const mark=(useHash:boolean)=>{
+    const cards=[...document.querySelectorAll<HTMLElement>('.entry')];
+    const line=window.innerHeight*.5;
+    const index=Math.max(0,useHash?cards.findIndex(el=>'#'+el.id===location.hash):cards.filter(el=>el.getBoundingClientRect().top<=line).length-1);
+    cards.forEach((el,i)=>{
+      const link=document.querySelector('.shelf nav a[href="#'+el.id+'"]');
+      if(index===i)link?.setAttribute('aria-current','true');else link?.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('hashchange',()=>mark(true));
+  const observer=new IntersectionObserver(()=>mark(false),{rootMargin:'-45% 0px -45% 0px'});
+  document.querySelectorAll('.shelf .entry').forEach(card=>observer.observe(card));
+  mark(true);
+</script>
+<style>
+  .heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .shelf h2{font-size:clamp(1.5rem,3vw,2.3rem);margin:0;line-height:1.25}
+  .shelf p{line-height:1.75;color:var(--ink-soft);margin:12px 0}
+  .shelf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px);margin-top:30px;align-items:start}
+  .entry{--tone:#89d8ff;scroll-margin-top:24px;min-width:0}
+  .entry:nth-child(2){--tone:#70ebc7}
+  .entry:last-child{--tone:#c5baff}
+  .entry:target{outline:2px solid var(--tone);outline-offset:10px;border-radius:5px;background:#12324755}
+  .jacket{width:min(90%,320px);margin:0 auto 28px}
+  .focus,.entry .text-action{color:var(--tone)}
+  .focus{font-size:.94rem}
+  .series-credit{display:block;color:#c6d8e8;line-height:1.7;font-size:.94rem;text-wrap:balance;word-break:keep-all}
+  h3{margin:10px 0;font-size:clamp(1.08rem,1.6vw,1.4rem);line-height:1.4;text-wrap:balance}
+  summary{cursor:pointer;padding:10px 0;color:#deeff7}
+  .entry .text-action{min-height:44px}
+  nav,nav b{display:none}
+  .copy>p{text-wrap:balance}
+  @media(max-width:400px){nav a span{display:none} nav a b{display:inline;font-weight:inherit}}
+  @media(min-width:1001px){
+    .entry{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0}
+    .copy{display:flex;flex-direction:column;align-items:start}
+    .copy .text-action{margin-top:auto}
+  }
+  @media(max-width:1000px){
+    .shelf-grid{grid-template-columns:1fr;gap:36px}
+    .entry{display:grid;grid-template-columns:215px 1fr;gap:24px;align-items:center}
+    .jacket{margin:0 auto}
+    nav{display:flex;gap:6px;flex-wrap:wrap}
+    nav a{color:#cbe5f0;padding:12px 8px;background:#102e43;border-radius:6px;font-size:.9rem}
+    nav a[aria-current]{color:#062239;background:var(--mint)}
+  }
+  @media(max-width:620px){
+    .entry{display:block}
+    .jacket{width:clamp(180px,54vw,220px);margin:0 auto 20px}
+    .shelf-grid{gap:42px}
+    .copy{text-align:center}
+    h3{font-size:1.27rem}
+    details p{text-align:left}
+    nav{justify-content:center;position:sticky;top:66px;z-index:2;background:#071d30;padding:5px 0}
+    nav a{font-size:.8rem;padding:12px 5px}
+    .entry{scroll-margin-top:60px}
+  }
+</style>

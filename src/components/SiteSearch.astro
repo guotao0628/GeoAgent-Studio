@@ -1,12 +1,13 @@
 ---
 import { sectionNames, sections, sectionsEn } from '../data/sections';
+import {getVolumes} from '../data/announcements';
 import { siteMeta } from '../data/site';
 import { conceptScreens } from '../data/screens';
 import { productCopy } from '../data/portal';
 
 const { en = false } = Astro.props;
 const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
-const book = en ? siteMeta.bookTitleEn : siteMeta.bookTitle;
+const volumes=getVolumes(en);
 const { capabilities, strengths, scenarios, workflow, trust, faq } = productCopy(en);
 const topics: Record<string, string> = {
   editions: en ? 'class management grading offline experiments monitoring reports' : '班级管理 集中评阅 离线实验 周期监测 报告',
@@ -19,8 +20,9 @@ const entries: { path: string; title: string; description: string; keywords: str
   .filter(path => path !== 'search' && path !== 'downloads')
   .map(path => {
     const [name, , description] = (en ? sectionsEn : sections)[path];
-    const keywords = topics[path] ?? '';
-    return { path, title: path === 'book' ? book : name, description, keywords };
+    const v=volumes.find(item=>item.path===path);
+    const keywords=v?[en?'book textbook guide':'图书 教材 新书', v.focus,v.topics,v.detail,v.audience,v.status].join(' '):topics[path]??'';
+    return { path, title: name, description, keywords };
   });
 entries.push({
   path: 'license',
