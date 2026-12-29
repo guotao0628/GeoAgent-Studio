@@ -1,4 +1,4 @@
-# GeoAgentBuddy Educational End User License Agreement
+# GeoAgentBuddy Education End User License Agreement
 
 Educational EULA · Version 1.0 · Applies only to copies supplied with these terms.
 
@@ -10,7 +10,7 @@ The licensor is the rights holder or authorized supplier identified in the accom
 
 ## 2. Permitted use
 
-GeoAgentBuddy is licensed without a software fee, on a limited, non-exclusive, non-transferable basis to individuals and educational or research institutions. Once released, the installer may be downloaded publicly. Permitted uses include personal study, university teaching, textbook exercises, graduation projects, non-commercial academic research, publications and non-commercial educational demonstrations. Ordinary tuition for degree programs is allowed. Institutions may install in teaching laboratories and privately deploy within the campus teaching environment solely for these purposes. Basic support is offered through published channels. External models, data or services may have separate fees.
+GeoAgentBuddy Education is licensed without a software fee, on a limited, non-exclusive, non-transferable basis to individuals and educational or research institutions. Once released, the installer may be downloaded publicly. Permitted uses include personal study, university teaching, textbook exercises, graduation projects, non-commercial academic research, publications and non-commercial educational demonstrations. Ordinary tuition for degree programs is allowed. Institutions may install in teaching laboratories and privately deploy within the campus teaching environment solely for these purposes. Basic support is offered through published channels. External models, data or services may have separate fees.
 
 ## 3. Restrictions
 

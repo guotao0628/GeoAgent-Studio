@@ -1,6 +1,6 @@
 export const products = [
-  {name:'GeoAgentBuddy', role:'教育版', roleEn:'Education', status:'development', zh:'面向课堂教学与个人研究，在本机设计和验证地理智能体。', en:'Design and test geographic agents locally for teaching and research.'},
-  {name:'GeoAgentBuddy Studio', role:'企业版', roleEn:'Enterprise', status:'development', zh:'面向高校和行业团队，协作完成地理分析、复核与成果管理。', en:'Coordinate analysis, review and delivery across teams.'},
+  {name:'GeoAgentBuddy Education', role:'教育版', roleEn:'Education', status:'development', zh:'面向课堂教学与个人研究，在本机设计和验证地理智能体。', en:'Design and test geographic agents locally for teaching and research.'},
+  {name:'GeoAgentBuddy Enterprise', role:'企业版', roleEn:'Enterprise', status:'development', zh:'面向高校和行业团队，协作完成地理分析、复核与成果管理。', en:'Coordinate analysis, review and delivery across teams.'},
   {name:'GeoAgentBuddy CLI', role:'命令行工具', roleEn:'Command-line tool', status:'development', zh:'通过命令行批量执行任务，复现实验流程。', en:'Run batch tasks and repeat experiments from the command line.'},
   {name:'GeoAgentBuddy SDK', role:'二次开发工具包', roleEn:'Software development kit', status:'planned', zh:'规划供开发者将地理智能能力集成到自己的应用中。', en:'Planned tools for adding geospatial AI to other applications.'},
   {name:'GeoAgentBuddy Server', role:'服务端', roleEn:'Server', status:'development', zh:'为企业版提供项目协作和集中任务管理服务。', en:'Support team projects and manage jobs for the enterprise edition.'},
@@ -12,7 +12,7 @@ export const siteMeta = {
   siteUrl: 'https://guotao0628.github.io',
   bookTitle: '地理时空大模型导论',
   bookTitleEn: 'Introduction to Geospatial Foundation Models',
-  version: '0.10.0',
+  version: '0.10.1',
   updatedAt: '2026-12-29',
   contact: 'guotao3s@163.com',
   copyright: 'Copyright © 2026 Wang Xuegong, Guo Tao and Bai Jie. All rights reserved.',

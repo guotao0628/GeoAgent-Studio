@@ -3,8 +3,8 @@ const zhBooks=getVolumes(false), enBooks=getVolumes(true);
 export const sections = {
   agents: ["地理智能体","了解产品","从地图提问到多智能体协作，探索如何编排、审阅和复用地理分析流程。"],
   geoai: ["大模型与 GeoAI","了解产品","结合地理时空大模型、遥感影像和现场观测，设计可比较的模型实验。"],
-  education: ["GeoAgentBuddy","免费教育版","面向本科生、研究生、教师与个人研究者，在统一工作区开展离线实验。"],
-  enterprise: ["GeoAgentBuddy Studio","商业企业版","面向高校、科研院所与行业团队，规划从项目协作到成果审批的工作流程。"],
+  education: ["GeoAgentBuddy Education","免费教育版","面向本科生、研究生、教师与个人研究者，在统一工作区开展离线实验。"],
+  enterprise: ["GeoAgentBuddy Enterprise","商业企业版","面向高校、科研院所与行业团队，规划从项目协作到成果审批的工作流程。"],
   reproduction: ["实验复现与成果核验","探索","回放一次分析，重新运行实验，再用独立资料核验结论。"],
   editions: ["产品系列与版本对比", "了解产品", "优先开发免费教育版，随后拓展商业企业版。以下为产品规划，两版均尚未发布。"],
   software: ["产品概览", "了解产品", "融合遥感与 GIS 分析、地理时空大模型实验和地理智能体编排，服务教学与科研。"],
@@ -36,8 +36,8 @@ export const sectionNames = Object.keys(sections) as Section[];
 export const sectionsEn = {
   agents: ["Geographic agents","Product","Explore how to plan, review and reuse map-based work with one or more agents."],
   geoai: ["Models and GeoAI","Product","Design comparable experiments with geospatial foundation models, imagery and field observations."],
-  education: ["GeoAgentBuddy","Education","An offline workspace for undergraduates, graduate students, educators and individual researchers."],
-  enterprise: ["GeoAgentBuddy Studio","Enterprise","Planned project collaboration and review for universities, research institutes and industry teams."],
+  education: ["GeoAgentBuddy Education","Education","An offline workspace for undergraduates, graduate students, educators and individual researchers."],
+  enterprise: ["GeoAgentBuddy Enterprise","Enterprise","Planned project collaboration and review for universities, research institutes and industry teams."],
   reproduction: ["Reproduction and verification","Explore","Review an earlier run, repeat the experiment and test the conclusion against independent evidence."],
   editions: ["Product family and editions", "Product", "The free Education edition is planned first, followed by the commercial Enterprise edition. Neither has been released."],
   software: ["Product overview", "Product", "A teaching and research workspace for remote sensing, GIS, geospatial foundation models and agent workflows."],

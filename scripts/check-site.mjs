@@ -139,7 +139,7 @@ for(const locale of ['','en/']){
   }
 }
 assert.deepEqual(site.products,release.products);
-assert.deepEqual(site.products.map(p=>[p.name,p.role]),[["GeoAgentBuddy","教育版"],["GeoAgentBuddy Studio","企业版"],["GeoAgentBuddy CLI","命令行工具"],["GeoAgentBuddy SDK","二次开发工具包"],["GeoAgentBuddy Server","服务端"],["GeoAgentBuddy Cloud","云服务"]]);
+assert.deepEqual(site.products.map(p=>[p.name,p.role]),[["GeoAgentBuddy Education","教育版"],["GeoAgentBuddy Enterprise","企业版"],["GeoAgentBuddy CLI","命令行工具"],["GeoAgentBuddy SDK","二次开发工具包"],["GeoAgentBuddy Server","服务端"],["GeoAgentBuddy Cloud","云服务"]]);
 for(const lang of ['','en/']){
   const family=read(lang+'editions/index.html');
   for(const p of site.products){

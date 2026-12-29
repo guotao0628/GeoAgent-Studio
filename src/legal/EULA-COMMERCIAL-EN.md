@@ -1,4 +1,4 @@
-# GeoAgentBuddy Studio Commercial End User License Agreement
+# GeoAgentBuddy Enterprise Commercial End User License Agreement
 
 Commercial EULA · Version 1.0 · Applies only to copies supplied with these terms.
 
@@ -10,7 +10,7 @@ The licensor is the rights holder or authorized supplier identified in the accom
 
 ## 2. Permitted use
 
-GeoAgentBuddy Studio is licensed for a fee, on a non-exclusive, non-transferable basis. An effective order or written agreement determines the authorized organization, users, projects, locations, term, fees, usage limits, deployment and commercial support. Within that scope you may download through authorized channels, privately deploy, use in production and commercial projects, conduct research and publish papers. Study and teaching with this edition also require authorization. Specifically agreed written terms prevail over conflicting standard terms to the extent permitted by law.
+GeoAgentBuddy Enterprise is licensed for a fee, on a non-exclusive, non-transferable basis. An effective order or written agreement determines the authorized organization, users, projects, locations, term, fees, usage limits, deployment and commercial support. Within that scope you may download through authorized channels, privately deploy, use in production and commercial projects, conduct research and publish papers. Study and teaching with this edition also require authorization. Specifically agreed written terms prevail over conflicting standard terms to the extent permitted by law.
 
 ## 3. Restrictions
 

@@ -1,10 +1,17 @@
 export const releases = [
   {
+    version:'0.10.1', date:'2026-12-29', status:'development',
+    title:'教育版与企业版统一命名',
+    titleEn:'New edition names',
+    notes:['教育版定名为 GeoAgentBuddy Education，企业版定名为 GeoAgentBuddy Enterprise。下载说明与中英文许可协议已同步更新，授权范围不变。'],
+    notesEn:['The two editions are now GeoAgentBuddy Education and GeoAgentBuddy Enterprise. Download information and both license agreements use the new names. License terms remain unchanged.'],
+  },
+  {
     version:'0.10.0', date:'2026-12-29', status:'development',
     title:'GeoAgentBuddy 产品系列与软件许可',
     titleEn:'GeoAgentBuddy products and licensing',
-    notes:['教育版命名为 GeoAgentBuddy，企业版命名为 GeoAgentBuddy Studio。产品系列页列出命令行工具、二次开发工具包、服务端和云服务的定位与进展。版权与许可页可查阅教育版和企业版协议。'],
-    notesEn:['GeoAgentBuddy is the education edition. GeoAgentBuddy Studio is the enterprise edition. Explore the CLI, SDK, Server and Cloud plans in the family overview. Read both end user agreements on the license page.'],
+    notes:['产品系列页列出教育版、企业版、命令行工具、二次开发工具包、服务端和云服务的定位与进展。版权与许可页可查阅教育版和企业版协议。'],
+    notesEn:['Explore both editions and the CLI, SDK, Server and Cloud plans in the family overview. Read both end user agreements on the license page.'],
   },
   {
     version:'0.9.0', date:'2026-12-29', status:'development',
