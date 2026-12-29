@@ -1,5 +1,12 @@
 export const releases = [
   {
+    version:'0.10.4', date:'2026-12-29', status:'development',
+    title:'新增 EonLociDB 官网入口',
+    titleEn:'EonLociDB website link',
+    notes:['在页脚的“相关资源”中选择 EonLociDB，即可在新标签页了解时空智能体数据库。'],
+    notesEn:['Open EonLociDB from Resources in the footer to explore the spatiotemporal database for agents in a new tab.'],
+  },
+  {
     version:'0.10.3', date:'2026-12-29', status:'development',
     title:'分版下载与首次使用说明',
     titleEn:'Edition downloads and first use',

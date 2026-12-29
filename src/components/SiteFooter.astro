@@ -14,7 +14,7 @@ const columns = [
     ['updates', '公开路线', 'Roadmap'],
     ['download', '发行状态', 'Release status'],
   ] },
-  { name: en ? 'Resources' : '相关资源', items: [
+  { name: en ? 'Resources' : '相关资源', external: true, items: [
     ['books','系列图书','Books'],
     ['book','导论与目录','Introduction and outline'],
     ['announcements', '规划预告', 'Announcements'],
@@ -35,10 +35,14 @@ const columns = [
         <p>{en ? 'Geospatial analysis, model experiments and agent workflows.' : '地理空间分析、大模型实验与智能体编排'}</p>
         <a class="subscribe" href={base + 'rss.xml'}><Icon name="rss" size={16} />{en ? 'Website updates via RSS' : '订阅官网更新'}</a>
       </div>
-      {columns.map(({ name, items }) => (
+      {columns.map(({ name, items, external }) => (
         <nav aria-label={en ? 'Footer · ' + name : '页脚 · ' + name}>
           <h2>{name}</h2>
           {items.map(([slug, zh, english]) => <a href={base + slug + '/'}>{en ? english : zh}</a>)}
+          {external && <a class="related-site" href={siteMeta.eonLociUrl} target="_blank" rel="noopener noreferrer"
+            aria-label={en ? 'EonLociDB · Spatiotemporal database for agents (opens in a new tab)' : 'EonLociDB · 时空智能体数据库（在新标签页打开）'}>
+            EonLociDB <Icon name="external" size={15} />
+          </a>}
         </nav>
       ))}
       <div id="contact" class="footer-contact">
@@ -73,7 +77,7 @@ const columns = [
   .footer-columns a, .footer-contact span { display: inline-flex; gap: 9px; align-items: center; min-height: 34px; }
   .brand { font-size: 1.27rem; color: white; line-height: 1.2; }
   .footer-identity p { margin: 14px 0; max-width: 28ch; line-height: 1.75; text-wrap: balance; }
-  .subscribe, .footer-contact :global(svg) { color: #60d6c2; }
+  .related-site, .subscribe, .footer-contact :global(svg) { color: #60d6c2; }
   .footer-legal { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 26px; padding: 20px 0; color: #9db4c7; font-size: .83rem; border-top: 1px solid #1d394d; }
   .rights{flex-basis:100%;line-height:1.7}.rights p{margin:5px 0;color:#aabdd1;max-width:96ch}.software-credit{color:#d0e0eb}
   .footer-version { margin-left: auto; font-variant-numeric: tabular-nums; }

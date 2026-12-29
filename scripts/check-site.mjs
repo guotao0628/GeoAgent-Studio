@@ -202,6 +202,9 @@ for (const path of pages) {
   assert.equal(current.length, 1, path);
   assert.ok(current[0][0].includes('href="' + new URL(preferred).pathname + '"'), path);
   assert.ok(footer.includes('v' + version), path);
+  const related = footer.match(/<a [^>]*href="https:\/\/guotao0628\.github\.io\/EonLociDB-website\/"[^>]*>/g) ?? [];
+  assert.equal(related.length, 1, path);
+  assert.ok(related[0].includes('target="_blank"') && related[0].includes('rel="noopener noreferrer"'),path);
   assert.ok(footer.includes('href="' + localePath + 'rss.xml"'), path);
   assert.ok(footer.includes('href="' + localePath + 'updates/#history"'), path);
   assert.match(footer, /href="mailto:[^"]+"/);
@@ -219,6 +222,8 @@ for (const path of pages) {
   if (!en) assert.doesNotMatch(content, /FUTURE RELEASE GUIDE|LAB 0\d|>development<|PUBLIC ROADMAP|GEOSPATIAL FOUNDATION MODELS/i, path);
   for (const [, ref] of html.matchAll(/\s(?:href|src|data-src)="([^"]+)"/g)) {
     const target = new URL(ref, url);
+    // Separate GitHub Pages project on the same host.
+    if (ref === 'https://guotao0628.github.io/EonLociDB-website/') continue;
     if (target.origin !== root.origin) continue;
     assert.ok(target.pathname.startsWith(root.pathname), path + ' escapes site base: ' + ref);
     const file = target.pathname.slice(root.pathname.length) + (target.pathname.endsWith('/') ? 'index.html' : '');
