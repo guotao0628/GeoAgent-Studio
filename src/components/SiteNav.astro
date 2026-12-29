@@ -88,6 +88,14 @@ const groups = [
 
 <script>
   const header = document.querySelector<HTMLElement>('.portal-nav')!;
+  const language=header.querySelector<HTMLAnchorElement>('.lang-link')!;
+  function syncAnchor(){
+    const id=location.hash.slice(1);
+    language.hash=id && document.getElementById(id)?id:'';
+  }
+  window.addEventListener('hashchange',syncAnchor);
+  window.addEventListener('pageshow',syncAnchor);
+  syncAnchor();
   const menu = header.querySelector<HTMLElement>('.portal-nav-links')!;
   const button = header.querySelector<HTMLButtonElement>('.portal-nav-menu')!;
   const groups = menu.querySelectorAll('details');

@@ -1,4 +1,5 @@
 ---
+import {getVolumes} from '../data/announcements';
 import Alternates from './Alternates.astro';
 import SiteNav from './SiteNav.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -7,6 +8,7 @@ import '../styles/global.css';
 
 const { lang = 'zh', active = '', title, eyebrow, description } = Astro.props;
 const en = lang === 'en';
+const volume=getVolumes(en).find(v=>v.path===active);
 const siteBase = import.meta.env.BASE_URL;
 const canonicalPath = `${en ? 'en/' : ''}${active === 'downloads' ? 'download' : active}/`;
 const canonical = new URL(canonicalPath, siteRoot).href;
@@ -21,7 +23,17 @@ const structuredData = { '@context': 'https://schema.org', '@type': 'WebPage', n
   <body>
     <div id="top" class="portal-page inner-page">
       <SiteNav en={en} active={active} />
-      <main><section class="inner-hero"><div class="container"><span class="eyebrow">{eyebrow}</span><h1>{title}</h1><slot name="lead" /></div></section><slot /></main>
+      <main>
+        <section class="inner-hero" data-page={active}>
+          <div class="container">
+            {active!=='books'&&<span class="eyebrow">{volume?
+              <a href={siteBase+(en?'en/':'')+'books/#volume-'+volume.id}>← {eyebrow}</a>:eyebrow}</span>}
+            <h1>{!en&&active==='gis-agents'?<>GIS智能体<wbr/><span class="title-unit">开发设计与实践</span></>:title}</h1>
+            <slot name="lead" />
+          </div>
+        </section>
+        <slot />
+      </main>
       <SiteFooter en={en} />
       <script src="../scripts/reveal.ts"></script>
     </div>

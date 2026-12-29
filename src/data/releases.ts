@@ -1,5 +1,12 @@
 export const releases = [
   {
+    version:'0.9.0', date:'2026-12-29', status:'development',
+    title:'选书指南与移动阅读体验',
+    titleEn:'Reading guide and mobile browsing',
+    notes:['首页可直达系列图书。新增选书指南、工程成果和河岸变化流程示例，优化书名搜索、双语定位与横屏阅读。'],
+    notesEn:['Compare volumes and explore engineering outputs and riverbank change. Improved title search, language switching and landscape reading.'],
+  },
+  {
     version:'0.8.0', date:'2026-12-29', status:'development',
     title:'系列图书与高清封面阅读器',
     titleEn:'Book series and cover viewer',

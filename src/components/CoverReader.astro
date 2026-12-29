@@ -20,6 +20,7 @@ const t=(zh:string,english:string)=>en?english:zh;
     {getVolumes(en).map(v=><div hidden data-caption={v.title} data-src={import.meta.env.BASE_URL+'images/series/'+v.id+'-1200.webp'}>
       <span class="series-credit">{v.credit}</span>
       <span>{v.status} · {t('封面设计稿','Cover draft')}</span>
+      <a class="details" href={import.meta.env.BASE_URL+(en?'en/':'')+v.path+'/'}>{t('查看本书详情','View book details')} →</a>
     </div>)}
   </div>
 </dialog>
@@ -37,6 +38,16 @@ const t=(zh:string,english:string)=>en?english:zh;
   strong,span{line-height:1.5;display:block;text-wrap:balance}
   span{font-size:.9rem;color:#ccddea}
   span+span{color:#6ce6c3}
+  .details{display:inline-flex;align-items:center;min-height:44px;color:#92e1ff;font-weight:600}
+  [aria-live]{overflow:auto;max-height:36dvh}
+  @media(orientation:landscape) and (max-height:600px){
+    dialog[open]{grid-template-columns:minmax(0,1fr) minmax(236px,46%);grid-template-rows:auto minmax(0,1fr)}
+    .stage{grid-area:1/1/3/2;min-width:0}
+    .toolbar{grid-column:2;display:grid;gap:4px;grid-template-columns:repeat(3,1fr) 1.4fr repeat(3,1fr)}
+    button,[data-reset]{width:100%}
+    @media(max-width:740px){.toolbar{display:flex;flex-wrap:wrap}.toolbar button{width:44px}.toolbar [data-reset]{width:58px}}
+    [aria-live]{align-self:center;max-height:100%}
+  }
 </style>
 <script>
   const dialog=document.querySelector<HTMLDialogElement>('#cover-reader')!;
@@ -72,6 +83,7 @@ const t=(zh:string,english:string)=>en?english:zh;
   btn('minus').onclick=()=>draw(zoom-.5);
   btn('reset').onclick=()=>draw(1);
   btn('close').onclick=()=>dialog.close();
+  new ResizeObserver(()=>draw()).observe(stage);
   const updateSize=()=>dialog.classList.toggle('expanded',document.fullscreenElement===document.documentElement);
   document.addEventListener('fullscreenchange',updateSize);
   btn('full').onclick=async()=>{

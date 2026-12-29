@@ -60,8 +60,8 @@
 .hero-description { margin: 18px 0 0; color: #c1d3e0; font-size: clamp(1rem, 1.25vw, 1.13rem); line-height: 1.85; max-width: min(52%, 30em); text-wrap: balance; }
 .portal-hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .portal-hero-actions .button { min-height: 48px; border-radius: 9px; padding-inline: 22px; font-size: .96rem; }
-.hero-roadmap { display: inline-flex; align-items: center; gap: 7px; padding: 12px; color: #d9e9f1; font-weight: 600; font-size: .94rem; }
-.hero-roadmap:hover { color: #6de7ce; }
+.hero-books { display: inline-flex; align-items: center; gap: 7px; padding: 12px; color: #d9e9f1; font-weight: 600; font-size: .94rem; }
+.hero-books:hover { color: #6de7ce; }
 .hero-controls:not([hidden]) {
   position: absolute;
   display: flex;
@@ -95,14 +95,12 @@
 .overview-layout { display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.25fr); gap: clamp(36px,6vw,90px); align-items: center; }
 .overview-links { display: flex; gap: 26px; margin-top: 25px; flex-wrap: wrap; }
 .overview-links a + a { color: #b7ccdc; }
-#values, #trust { background: #061422; }
+
 #scenarios, #book { background: #071a2b; }
 #updates { background: #061422; }
 #book { padding: clamp(40px, 4vw, 64px) 0; }
-#values .container > :last-child, #features .container > :last-child,
-#scenarios .container > :last-child, #workflow .container > :last-child { margin-top: 32px; }
-.block-heading { display: flex; gap: 12px 28px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-.block-heading h2 { margin-bottom: 0; }
+#features .capabilities,
+#scenarios .container > :last-child { margin-top: 32px; }
 
 @media (max-width: 1060px) {
   .portal-hero-background::after { background: linear-gradient(90deg, #051627f7 0%, #051627c9 40%, #05162722 95%), linear-gradient(0deg, #051627bd, transparent 38%); }
@@ -120,8 +118,8 @@
   .hero-description { max-width: 28em; font-size: .98rem; color: #d9e6ed; }
   .hero-status { font-size: .78rem; }
   .portal-hero-actions { gap: 8px; margin-top: 25px; }
-  .portal-hero-actions .button, .hero-roadmap { min-height: 44px; font-size: .88rem; gap: 6px; padding-inline: 12px; }
-  .hero-roadmap { padding-inline: 6px; }
+  .portal-hero-actions .button, .hero-books { min-height: 44px; font-size: .88rem; gap: 6px; padding-inline: 12px; }
+  .hero-books { padding-inline: 6px; }
   .hero-controls:not([hidden]) { bottom: 12px; }
   .home-section { padding: 52px 0; }
   .overview-links { margin-top: 18px; }
@@ -134,7 +132,7 @@
 }
 @media (max-width: 374px) {
   .portal-hero-actions { gap: 6px; }
-  .portal-hero-actions .button, .hero-roadmap { font-size: .82rem; padding-inline: 8px; }
+  .portal-hero-actions .button, .hero-books { font-size: .82rem; padding-inline: 8px; }
   .portal-hero-actions .icon { display: none; }
 }
 @media (max-width: 480px) {

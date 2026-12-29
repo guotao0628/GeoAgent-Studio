@@ -70,9 +70,9 @@ for (const prefix of ['', 'en/']) {
     const path=prefix+slug+'index.html';
     const body=bookRemainders.get(path)??normalizeSpaces(read(path));
     const credit=/<span class="series-credit"[^>]*>([^<]+)<\/span>/g;
-    const expected=slug==='book/'?all:['gis-agents/','studio-guide/'].includes(slug)?[trio,...all]:[...all,...all];
+    const expected=slug==='announcements/'?[]:slug==='book/'?all:['gis-agents/','studio-guide/'].includes(slug)?[trio,...all]:[...all,...all];
     assert.deepEqual([...body.matchAll(credit)].map(m=>m[1]),expected,path);
-    assert.ok(body.includes('id="cover-reader"'),path);
+    assert.equal(body.includes('id="cover-reader"'),slug!=='announcements/',path);
     bookRemainders.set(path,body.replace(credit,''));
     if(slug){
       const share=slug==='announcements/'?'books':slug.slice(0,-1);
@@ -199,6 +199,12 @@ for (const lang of ['', 'en/']) {
   for(const id of ['01','02','03']){
     assert.ok(page('books').includes('id="volume-'+id+'"'));
     assert.ok(home.includes('data-volume="'+id+'"'));
+  }
+  assert.ok(home.includes('class="hero-books"'));
+  assert.ok(home.indexOf('id="book"')<home.indexOf('id="features"'));
+  const entry=page('search').match(/data-search-path="gis-agents" data-search-item="([^"]+)"/)?.[1];
+  for(const term of lang?['Requirements analysis','Architecture design','Coding','Software testing','Quality assessment','Deployment and operations']:['需求分析','架构设计','代码编写','软件测试','质量评估','部署运维']){
+    assert.ok(entry?.includes(term)&&page('gis-agents').includes(term),term);
   }
   for(const route of ['book','gis-agents','studio-guide']){
     assert.ok(page('search').includes('data-search-path="'+route+'"'));

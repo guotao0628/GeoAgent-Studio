@@ -1,5 +1,5 @@
 ---
-import {getVolumes} from '../data/announcements';
+import {getVolumes,engineeringStages} from '../data/announcements';
 import BookOutline from './BookOutline.astro';
 import Cover from './Cover.astro';
 import CoverReader from './CoverReader.astro';
@@ -9,19 +9,21 @@ const base=import.meta.env.BASE_URL+(en?'en/':'');
 const t=(zh:string,english:string)=>en?english:zh;
 const volumes=getVolumes(en);
 const v=volumes.find(item=>item.path===section)!;
-const stages=en?['Requirements analysis','Architecture','Coding','Software testing','Quality assessment','Deployment and operations']:['需求分析','架构设计','代码编写','软件测试','质量评估','部署运维'];
+const stages=engineeringStages(en);
 ---
 <div class="inner-content"><div class="container">
   <div class="book-notice">
     <div class="jacket"><Cover {en} volume={v}/><p>{t('封面设计稿 · 点击放大','Cover draft · Select to enlarge')}</p></div>
     <div>
-      <span class="focus">{v.focus} · {v.status}</span>
-      <h2>{t('内容简介','About the book')}</h2>
-      <div class="credit">{t('作者','Authors')}　{v.id==='01'?<span class="byline-names" lang={en?'en':'zh-CN'}>{v.credit}</span>:<span class="series-credit">{v.credit}</span>}</div>
+      <p class="promise">{v.summary}</p>
+      <h2 id="intro">{t('内容简介','About the book')}</h2>
       <p>{v.detail}</p>
-      {v.id==='02'&&<><h3>{t('AI 参与软件工程的六个环节','Six stages of AI-assisted software engineering')}</h3><ol>{stages.map(stage=><li>{stage}</li>)}</ol></>}
-      <h3>{t('学习方向','Topics')}</h3><p>{v.topics}</p>
       <h3>{t('适用读者','Who it’s for')}</h3><p>{v.audience}</p>
+      <h3>{t('学习方向','Topics')}</h3><p>{v.topics}</p>
+      <h3 id="example">{v.id==='02'?t('流域巡查 · AI 辅助开发的六项成果','Watershed inspections · Six outputs of AI-assisted development'):v.id==='03'?t('实践示例 · 河岸变化分析','Example · Riverbank change'):t('教学示例 · 用观测核验模型判断','Teaching example · Test predictions against observations')}</h3>
+      {v.id==='02'?<ol>{stages.map(([stage,result])=><li><strong>{stage}</strong>{result}</li>)}</ol>:
+        <ol class="steps">{v.steps.map(step=><li>{step}</li>)}</ol>}
+      {v.id==='03'&&<p>{t('下方演示使用模拟数据，展示缓冲距离对耕地占比的影响。教材配套案例尚未发布。','The general demo uses simulated data to show how buffer width affects farmland share. Book resources are pending.')}</p>}
       <a class="text-action" href={base+v.link}>{v.action} →</a>
     </div>
   </div>
@@ -41,8 +43,14 @@ const stages=en?['Requirements analysis','Architecture','Coding','Software testi
   .book-notice{display:grid;grid-template-columns:minmax(240px,360px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
   .jacket{margin:auto;width:100%;text-align:center}
   .jacket p{font-size:.9rem}
-  .focus,.credit,.related span{color:var(--mint)}
-  .credit span{color:#edf6ff;line-height:1.85;word-break:keep-all;text-wrap:balance}
+  .related span{color:var(--mint)}
+  .promise{font-size:1.14rem;color:#e2f7ff;text-wrap:pretty;margin:0}
+  .jacket{align-self:start;margin-top:0}
+  li{border-top:1px solid #315064;padding:10px 0;line-height:1.6}
+  .steps{display:flex;flex-wrap:wrap;padding:0;gap:8px;list-style:none}
+  .steps li{border:0;background:#112f44;border-radius:6px;padding:8px 12px}
+  .steps li:not(:last-child)::after{content:' →';color:var(--mint)}
+  @media(max-width:620px){.steps{display:grid;gap:4px}.steps li:not(:last-child)::after{content:' ↓'}}
   h2{font-size:clamp(1.4rem,2vw,1.8rem);margin:12px 0}
   h3{font-size:1.12rem;margin:22px 0 6px}
   p{line-height:1.8;color:var(--ink-soft);max-width:78ch;margin:8px 0 16px}

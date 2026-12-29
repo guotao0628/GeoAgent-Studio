@@ -2,26 +2,34 @@
 import {getVolumes} from '../data/announcements';
 import Cover from './Cover.astro';
 import CoverReader from './CoverReader.astro';
-interface Props { en:boolean; compact?:boolean; legacy?:boolean }
-const {en,compact=false,legacy=false}=Astro.props;
+interface Props { en:boolean; compact?:boolean }
+const {en,compact=false}=Astro.props;
 const volumes=getVolumes(en);
 const base=import.meta.env.BASE_URL+(en?'en/':'');
 const t=(zh:string,english:string)=>en?english:zh;
-const key=(id:string)=>(legacy?'series-01-':'volume-')+id;
+const Heading=compact?'h3':'h2';
+const key=(id:string)=>'volume-'+id;
 ---
 <div class="shelf">
-  <div class="heading">
-    <h2>{compact?t('地理智能系列图书','Geospatial Intelligence Series'):t('从理论到开发与实践','From theory to development and practice')}</h2>
-    <a class="text-action" href={base+(compact||legacy?'books/':'announcements/')}>{compact||legacy?t('系列总览','Series overview'):t('出版动态','Announcements')} →</a>
+  {compact&&<div class="heading">
+    <h2>{t('地理智能系列图书','Geospatial Intelligence Series')}</h2>
+    <a class="text-action" href={base+'books/'}>{t('系列总览','Series overview')} →</a>
+  </div>}
+  <div class="tools">
+    <span>{t('均未出版 · 点击放大封面设计稿','Unpublished · Select a draft cover to enlarge')}</span>
+    {!compact&&<a href={base+'announcements/'}>{t('出版动态','News')} →</a>}
   </div>
-  <p>{t('三册均未出版，封面为设计稿。点击封面可放大，出版信息以正式公告为准。','All three books are unpublished. Select a cover to enlarge the design draft. Publication details are pending.')}</p>
+  {!compact&&<details class="guide">
+    <summary>{t('选书指南 · 哪一本适合我？','Reading guide · Which book fits my needs?')}</summary>
+    {volumes.map(v=><a href={base+v.path+'/'}><strong>{v.id} · {v.focus} →</strong><span>{v.guide}</span><span>{v.question}</span></a>)}
+  </details>}
   <nav aria-label={t('选择图书','Choose a volume')}>{volumes.map(v=><a href={'#'+key(v.id)}>{v.id} <span>{v.focus}</span><b>{en?['Theory','Build','Practice'][Number(v.id)-1]:v.focus}</b></a>)}</nav>
   <div class="shelf-grid">
     {volumes.map(v=><section id={key(v.id)} class="entry">
       <div class="jacket"><Cover {en} volume={v}/></div>
       <div class="copy">
         <span class="focus">{v.id}　{v.focus} · {v.status}</span>
-        <h3><a href={base+v.path+'/'}>{v.title}</a></h3>
+        <Heading class="book-title"><a href={base+v.path+'/'}>{v.title}</a></Heading>
         <span class="series-credit">{v.credit}</span>
         <p>{v.summary}</p>
         {!compact && <details><summary>{t('内容与适用读者','About this book and its readers')}</summary><p>{v.detail}</p><p>{v.audience}</p></details>}
@@ -32,21 +40,45 @@ const key=(id:string)=>(legacy?'series-01-':'volume-')+id;
 </div>
 <CoverReader {en}/>
 <script>
+  const shelf=document.querySelector<HTMLElement>('.shelf')!;
+  const cards=[...shelf.querySelectorAll<HTMLElement>('.entry')];
+  let width=innerWidth;
+  let pinned=false;
+  const target=()=>cards.find(el=>'#'+el.id===location.hash);
+  function remember(){
+    const card=target();
+    pinned=!!card && Math.abs(card.getBoundingClientRect().top-
+      parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)-
+      parseFloat(getComputedStyle(card).scrollMarginTop))<45;
+  }
+  window.addEventListener('scroll',()=>{if(width===innerWidth)remember()},{passive:true});
+  window.addEventListener('resize',()=>{
+    if(width===innerWidth)return;
+    width=innerWidth;
+    if(pinned)target()?.scrollIntoView({behavior:'instant'});
+    mark(true);
+  });
+  window.addEventListener('pageshow',remember);
   const mark=(useHash:boolean)=>{
-    const cards=[...document.querySelectorAll<HTMLElement>('.entry')];
-    const line=window.innerHeight*.5;
+    if(innerWidth>1000||pinned)useHash=true;
+    const line=Math.min(280,window.innerHeight*.5);
     const index=Math.max(0,useHash?cards.findIndex(el=>'#'+el.id===location.hash):cards.filter(el=>el.getBoundingClientRect().top<=line).length-1);
     cards.forEach((el,i)=>{
       const link=document.querySelector('.shelf nav a[href="#'+el.id+'"]');
       if(index===i)link?.setAttribute('aria-current','true');else link?.removeAttribute('aria-current');
     });
   };
-  window.addEventListener('hashchange',()=>mark(true));
-  const observer=new IntersectionObserver(()=>mark(false),{rootMargin:'-45% 0px -45% 0px'});
-  document.querySelectorAll('.shelf .entry').forEach(card=>observer.observe(card));
+  window.addEventListener('hashchange',()=>{remember();mark(true)});
+  window.addEventListener('scroll',()=>mark(false),{passive:true});
   mark(true);
 </script>
 <style>
+  .tools{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#bbd2e2;font-size:.9rem;line-height:1.6;margin:6px 0}
+  .tools a,.guide strong,summary{color:var(--mint)}
+  .guide{margin:0 0 12px;border-bottom:1px solid #27475d}
+  .guide a{display:grid;grid-template-columns:1fr 1.5fr 2fr;padding:12px 0;gap:8px;line-height:1.5}
+  .guide a:hover{background:#14374b}
+  @media(max-width:740px){.guide a{grid-template-columns:1fr;gap:3px}.tools{font-size:.8rem}}
   .heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .shelf h2{font-size:clamp(1.5rem,3vw,2.3rem);margin:0;line-height:1.25}
   .shelf p{line-height:1.75;color:var(--ink-soft);margin:12px 0}
@@ -59,10 +91,13 @@ const key=(id:string)=>(legacy?'series-01-':'volume-')+id;
   .focus,.entry .text-action{color:var(--tone)}
   .focus{font-size:.94rem}
   .series-credit{display:block;color:#c6d8e8;line-height:1.7;font-size:.94rem;text-wrap:balance;word-break:keep-all}
-  h3{margin:10px 0;font-size:clamp(1.08rem,1.6vw,1.4rem);line-height:1.4;text-wrap:balance}
+  .copy .book-title{margin:10px 0;font-size:clamp(1.08rem,1.6vw,1.4rem);line-height:1.4;text-wrap:balance}
   summary{cursor:pointer;padding:10px 0;color:#deeff7}
   .entry .text-action{min-height:44px}
-  nav,nav b{display:none}
+  nav b{display:none}
+  nav{display:flex;gap:18px;flex-wrap:wrap}
+  nav a{display:flex;align-items:center;gap:5px;color:#cbe5f0;min-height:44px}
+  nav a:hover,nav a[aria-current]{color:var(--mint)}
   .copy>p{text-wrap:balance}
   @media(max-width:400px){nav a span{display:none} nav a b{display:inline;font-weight:inherit}}
   @media(min-width:1001px){
@@ -81,12 +116,13 @@ const key=(id:string)=>(legacy?'series-01-':'volume-')+id;
   @media(max-width:620px){
     .entry{display:block}
     .jacket{width:clamp(180px,54vw,220px);margin:0 auto 20px}
-    .shelf-grid{gap:42px}
+    .shelf-grid{gap:42px;margin-top:16px}
     .copy{text-align:center}
-    h3{font-size:1.27rem}
+    .copy .book-title{font-size:1.27rem}
     details p{text-align:left}
     nav{justify-content:center;position:sticky;top:66px;z-index:2;background:#071d30;padding:5px 0}
-    nav a{font-size:.8rem;padding:12px 5px}
+    nav a{font-size:clamp(.7rem,3.3vw,.84rem);padding:8px 4px;justify-content:center;flex:1;gap:3px}
+    nav{flex-wrap:nowrap}
     .entry{scroll-margin-top:60px}
   }
 </style>

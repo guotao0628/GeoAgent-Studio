@@ -51,19 +51,12 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
       <main class="portal-main">
         <Hero en={en} images={heroBackgrounds} />
 
-        <nav class="container pathways" aria-label={en?'Explore the workspace':'探索工作台'}>
-          {[
-            ['features',en?'Geospatial analysis':'地理空间分析',en?'Imagery, spatial analysis and change':'遥感影像、空间统计与时序变化'],
-            ['geoai',en?'Models and GeoAI':'地理时空大模型',en?'Multimodal data and model comparison':'多模态理解、模型对比与评价'],
-            ['agents',en?'Geographic agents':'地理智能体',en?'Plan, collaborate and verify':'任务编排、多智能体协作与复核'],
-          ].map(([path,title,detail])=><a href={base+path+'/'}><strong>{title} <Icon name="arrow" size={17}/></strong><span>{detail}</span></a>)}
-        </nav>
         <section class="home-section" id="software" data-nav-section="product">
           <div class="container overview-layout">
             <div>
               <span class="eyebrow">{en ? 'Product overview' : '产品概览'}</span>
               <h2>{en ? 'One workspace, from question to map' : '从地理问题到地图成果'}</h2>
-              <p>{en ? 'What changed along the river? Start with a study area and dates. Compare imagery, review the agent’s suggestions and present your findings with maps and charts.' : '一条河流的岸线发生了哪些变化？设想在工作台上选定区域与时间，对比多期影像，审阅智能体的建议，再用地图呈现有依据的发现。'}</p>
+              <p>{en ? 'What changed along the river? Start with a study area and dates. Compare imagery, review the agent’s suggestions and present your findings with maps and charts.' : '选定河段与时间，对比多期影像，复核智能体标出的变化，用地图展示判断依据。'}</p>
               <p>{en ? 'The free Education edition will focus on individual experiments. The commercial Enterprise edition will add team collaboration and review.' : '免费教育版面向个人实验与教学，商业企业版计划在此基础上增加团队协作和集中评审。'}</p>
               <div class="overview-links">
                 <a class="text-action" href={base + 'editions/'}>{en ? 'Compare editions' : '版本对比'} <Icon name="arrow" size={16} /></a>
@@ -75,24 +68,23 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
           </div>
         </section>
 
+        <section class="home-section" id="book" data-nav-section="books">
+          <div class="container"><BookShelf {en} compact /></div>
+        </section>
         <section class="home-section" id="features" data-nav-section="product">
           <div class="container">
             <span class="eyebrow">{en ? 'Core capabilities' : '核心能力'}</span>
             <h2>{en ? 'Explore the data and check the findings' : '从数据浏览到实验复现'}</h2>
             <p>{en ? 'These six capabilities are in development or validation.' : '以下六项能力正在开发和验证中。'}</p>
             <ProductBlocks block="capabilities" en={en} />
-          </div>
-        </section>
-        <section class="home-section" id="workflow" data-nav-section="explore">
-          <div class="container">
-            <span class="eyebrow">{en ? 'Analysis workflow' : '智能分析流程'}</span>
-            <div class="block-heading">
-              <h2>{en ? 'Six steps to a reviewable result' : '六步看懂一次地理分析'}</h2>
-              <a class="text-action" href={base + 'workflow/'}>{en ? 'Try the buffer example' : '体验河岸分析'} <Icon name="arrow" /></a>
+            <div class="overview-links">
+              <a class="text-action" id="values" href={base+'software/#strengths'}>{en?'Product strengths':'产品特色'} →</a>
+              <a class="text-action" id="workflow" href={base+'workflow/'}>{en?'Try the buffer demo':'体验缓冲区分析'} →</a>
+              <a class="text-action" id="trust" href={base+'security/'}>{en?'Evidence and review':'证据与复核'} →</a>
             </div>
-            <ProductBlocks block="workflow" en={en} compact />
           </div>
         </section>
+
         <section class="home-section" id="scenarios" data-nav-section="applications">
           <div class="container">
             <span class="eyebrow">{en ? 'Applications' : '应用场景'}</span>
@@ -101,26 +93,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
             <ProductBlocks block="scenarios" en={en} compact />
           </div>
         </section>
-        <section class="home-section" id="book" data-nav-section="books">
-          <div class="container"><BookShelf {en} compact /></div>
-        </section>
-        <section class="home-section" id="values" data-nav-section="product">
-          <div class="container">
-            <span class="eyebrow">{en ? 'Product strengths' : '产品特色'}</span>
-            <h2>{en ? 'AI assistance with human judgment' : '智能辅助，专业判断'}</h2>
-            <ProductBlocks block="strengths" en={en} />
-          </div>
-        </section>
-        <section class="home-section" id="trust" data-nav-section="explore">
-          <div class="container overview-layout">
-            <div>
-              <span class="eyebrow">{en ? 'Trust and data use' : '可信地理智能'}</span>
-              <h2>{en ? 'Check the evidence behind each finding' : '让每个结论都有据可查'}</h2>
-              <a class="text-action" href={base + 'security/'}>{en ? 'Our design principles' : '了解设计原则'} <Icon name="arrow" /></a>
-            </div>
-            <ProductBlocks block="trust" en={en} />
-          </div>
-        </section>
+
         <section class="home-section" id="updates" data-nav-section="updates">
           <div class="container overview-layout">
             <div>

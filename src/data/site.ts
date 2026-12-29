@@ -3,7 +3,7 @@ export const siteMeta = {
   siteUrl: 'https://guotao0628.github.io',
   bookTitle: '地理时空大模型导论',
   bookTitleEn: 'Introduction to Geospatial Foundation Models',
-  version: '0.8.0',
+  version: '0.9.0',
   updatedAt: '2026-12-29',
   contact: 'guotao3s@163.com',
   copyright: '© 2026 GeoAgent Studio. All rights reserved.',
