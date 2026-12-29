@@ -1,5 +1,12 @@
 export const releases = [
   {
+    version:'0.10.2', date:'2026-12-29', status:'development',
+    title:'教育版概念界面与品牌标识',
+    titleEn:'Education concept screens',
+    notes:['五张概念图统一采用 GeoAgentBuddy Education 名称和产品标识。软件仍在开发中，教育版和企业版的许可范围不变。'],
+    notesEn:['All five concept screens now carry the GeoAgentBuddy Education name and logo. Development continues under the existing edition licenses.'],
+  },
+  {
     version:'0.10.1', date:'2026-12-29', status:'development',
     title:'教育版与企业版统一命名',
     titleEn:'New edition names',

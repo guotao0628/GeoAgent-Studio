@@ -32,7 +32,7 @@ const topics = {
   },
   education: {
     title: t('在自己的电脑上完成一次参数实验','Run a parameter study on your own computer'),
-    image: 'studio-concept',
+    image: 'workspace',
     steps: [
       [t('离线开始','Start offline'),t('计划提供 Windows 桌面端、命令行工具（CLI）和离线教学样例。基础本机实验无需账号、服务器或独立显卡。','Plans include a Windows desktop app, command-line tools (CLI) and offline teaching examples. Basic local exercises require no account, server or dedicated GPU.')],
       [t('从课堂练习到个人科研','Move from class to research'),t('在同一工作区比较两期植被指数，修改云量筛选条件并复现实验。教师可演示选区与参数如何改变统计结果。','Use the same workspace to compare vegetation indices across dates and repeat the run with a different cloud filter. Teachers can demonstrate how area and parameter choices affect the results.')],
@@ -70,7 +70,7 @@ const labels = en ? sectionsEn : sections;
 <section class="inner-content">
   <div class="container study">
     <figure>
-      <a href={base + 'screens/'}><img width="1672" height="941" src={import.meta.env.BASE_URL + 'images/geoagent-' + topic.image + '.webp'} alt={topic.title} /></a>
+      <a href={base + 'screens/'}><img width="1672" height="941" src={import.meta.env.BASE_URL + 'images/education-' + topic.image + '.svg'} alt={topic.title} /></a>
       <figcaption>{t('产品概念界面 · 查看全部界面','Concept screen · View all screens')}</figcaption>
     </figure>
     <div>

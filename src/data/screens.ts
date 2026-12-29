@@ -1,6 +1,6 @@
 export const conceptScreens = [
   {
-    image: 'geoagent-studio-concept.webp',
+    image: 'education-workspace.svg',
     labelEn: 'Workspace',
     titleEn: 'Remote sensing and GIS workspace',
     detailEn: 'Review maps, layers, a timeline and a proposed analysis plan together.',
@@ -9,7 +9,7 @@ export const conceptScreens = [
     detail: '地图、图层、时间轴和智能体计划位于同一工作区，作为产品总览界面。',
   },
   {
-    image: 'geoagent-agent-orchestration.webp',
+    image: 'education-agent-orchestration.svg',
     labelEn: 'Geographic agent',
     titleEn: 'Geographic assistant',
     detailEn: 'Ask about a selected area, preview the proposed steps and review the plan before approving it.',
@@ -18,7 +18,7 @@ export const conceptScreens = [
     detail: '围绕选定的研究区提问，预览分析步骤，审阅计划后再确认执行。',
   },
   {
-    image: 'geoagent-llm-result-generation.webp',
+    image: 'education-llm-result-generation.svg',
     labelEn: 'Models',
     titleEn: 'Model-assisted analysis',
     detailEn: 'Compare a summary with its geographic context and visual evidence.',
@@ -27,7 +27,7 @@ export const conceptScreens = [
     detail: '将地理理解、分析摘要和可视化发现放在同一审阅界面中。',
   },
   {
-    image: 'geoagent-change-detection.webp',
+    image: 'education-change-detection.svg',
     labelEn: 'Change detection',
     titleEn: 'Changes across dates',
     detailEn: 'Compare observations using a time slider, change masks, statistics and sources.',
@@ -36,7 +36,7 @@ export const conceptScreens = [
     detail: '对比不同时间的遥感影像，显示变化掩膜、统计指标、时间滑块和证据来源。',
   },
   {
-    image: 'geoagent-reproducibility-evidence.webp',
+    image: 'education-reproducibility-evidence.svg',
     labelEn: 'Review',
     titleEn: 'Review and reporting',
     detailEn: 'Bring maps, charts, summaries and sources together for teaching or research.',

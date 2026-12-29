@@ -126,6 +126,23 @@ if (site.releaseStatus === 'not-released') {
 }
 assert.equal(release.websiteVersion, version);
 assert.equal(site.name,'GeoAgentBuddy');
+const screens = [...files].filter(f => /^images\/education-[a-z-]+\.svg$/.test(f));
+assert.equal(screens.length,5);
+for (const f of screens) {
+  const svg=read(f);
+  assert.ok(svg.includes('>GeoAgentBuddy Education</text>') && svg.includes('data:image/svg+xml;base64,') && svg.includes('clip-path="url(#workspace)"'),f);
+  for (const lang of ['', 'en/']) assert.ok(read(lang+'screens/index.html').includes(f),f);
+}
+for(const f of files) {
+  if (/\.(html|json|xml|svg)$/.test(f)) assert.ok(!/GeoAgentBuddy Studio|GeoAgentBuddy (Education Education|Enterprise Enterprise)/.test(read(f)),f);
+}
+for (const [key,name] of [['EDUCATION','GeoAgentBuddy Education'],['COMMERCIAL','GeoAgentBuddy Enterprise']]) {
+  for(const lang of ['ZH','EN']) {
+    const title=read('../src/legal/EULA-'+key+'-'+lang+'.md').split(/\r?\n/)[0].slice(2);
+    assert.ok(title.startsWith(name+' '),title);
+    assert.ok(read((lang==='EN'?'en/':'')+'license/index.html').includes(title),title);
+  }
+}
 assert.equal(site.softwareLicense,'Proprietary');
 assert.equal(site.websiteLicense,'Apache License 2.0');
 for(const locale of ['','en/']){
