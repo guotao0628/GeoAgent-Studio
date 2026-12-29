@@ -1,5 +1,12 @@
 export const releases = [
   {
+    version:'0.10.3', date:'2026-12-29', status:'development',
+    title:'分版下载与首次使用说明',
+    titleEn:'Edition downloads and first use',
+    notes:['补充 Windows 安装版与便携版的许可确认步骤，说明如何查看协议、切换用户及区分企业商业授权。两个版本仍在开发中。'],
+    notesEn:['See how to review terms for Windows installation and portable use, including shared computers and separate commercial authorization. Both editions remain in development.'],
+  },
+  {
     version:'0.10.2', date:'2026-12-29', status:'development',
     title:'教育版概念界面与品牌标识',
     titleEn:'Education concept screens',

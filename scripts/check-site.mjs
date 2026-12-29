@@ -126,6 +126,11 @@ if (site.releaseStatus === 'not-released') {
 }
 assert.equal(release.websiteVersion, version);
 assert.equal(site.name,'GeoAgentBuddy');
+for(const locale of ['', 'en/']){
+  const download=read(locale+'download/index.html');
+  for(const cmd of ['geoagent eula','geoagent license-accept'])assert.ok(download.includes(cmd),locale+cmd);
+  assert.ok(read(locale+'license/index.html').includes(locale?'First use and shared computers':'首次使用与共享电脑'));
+}
 const screens = [...files].filter(f => /^images\/education-[a-z-]+\.svg$/.test(f));
 assert.equal(screens.length,5);
 for (const f of screens) {

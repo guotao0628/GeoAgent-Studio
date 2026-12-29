@@ -18,6 +18,9 @@ const t = (zh: string, english: string) => en ? english : zh;
         <h2>{t('软件授权','Software licensing')}</h2>
         <p>{en?siteMeta.termsEn:siteMeta.termsZh}</p>
         <p>{t('软件尚未发行。下方可查阅两版协议全文，安装时须主动同意对应协议。','Proprietary source code is private. The software has not been released. Review the proposed agreements below. Installation requires explicit acceptance of the applicable agreement.')}</p>
+        <h3>{t('首次使用与共享电脑','First use and shared computers')}</h3>
+        <p>{t('计划发行的 Windows 版本会在安装或升级时展示对应协议。首次使用时，每位用户还需以自己的 Windows 账户阅读并主动勾选同意。拒绝或关闭窗口将停止操作。便携包不携带其他用户的同意记录。','The planned Windows releases will show the applicable agreement during installation and upgrades. On first use, each Windows user must read the terms and actively select the acceptance box. Declining or closing stops the operation. Portable packages do not carry another user’s consent.')}</p>
+        <p>{t('更换版本、账户或协议内容后需重新确认。接受协议不代表已获得企业版商业授权。桌面端可通过“关于与许可”查看协议和第三方声明。','A different edition, version, account or changed terms require confirmation again. Acceptance does not grant commercial rights. Open About and licenses in the desktop app to review terms and third-party notices.')}</p>
         <div class="options">
           <div><h3>GeoAgentBuddy Education</h3><strong>{t('教育版 · 免费闭源','Free and closed source')}</strong>
             <p>{t('发布后公开下载。个人学习、高校正常收费的学历教育、校内教学实验室部署和非商业科研可免费使用，提供基础支持。禁止企业生产、商业项目和二次销售。','Public download after release. Study, ordinary tuition-based degree courses, teaching labs and non-commercial research qualify for free use and basic support. No production, commercial projects or resale.')}</p>

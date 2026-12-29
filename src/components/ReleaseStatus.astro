@@ -20,6 +20,8 @@ const packages = en ? [
       <a class="text-action" href={import.meta.env.BASE_URL + (en ? 'en/' : '') + 'editions/'}>{en ? 'Compare planned editions' : '查看两版规划'} →</a>
       <p>{en ? 'Offline teaching examples are also planned. The final selection will be announced at release.' : '另计划提供离线教学资源，具体内容以发行公告为准。'}</p>
       <a class="text-action" href={import.meta.env.BASE_URL+(en?'en/':'')+'license/'}>{en?'Review licensing before installation':'查看安装与使用许可'} →</a>
+      <h3>{en ? 'Before first use on Windows' : 'Windows 首次使用'}</h3>
+      <p>{en ? 'For the planned portable edition, open the desktop app with your own Windows account to review and accept the terms. In a terminal, read them with ' : '计划发行的便携版需要每位用户使用自己的 Windows 账户打开桌面端，阅读并确认协议。命令行用户可通过 '}<code>geoagent eula</code>{en ? ' and open the confirmation window with ' : ' 查看条款，通过 '}<code>geoagent license-accept</code>{en ? '. MCP and Server require prior confirmation under the account running them.' : ' 打开确认窗口。MCP 和服务端需要提前用运行账户完成确认。'}</p>
       {packages.map(([name, description]) => (
         <div class="download-row">
           <div><b>{name}</b><span>{description}</span></div>
