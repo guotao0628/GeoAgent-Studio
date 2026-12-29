@@ -10,7 +10,7 @@ const t=(zh:string,english:string)=>en?english:zh;
 const Heading=compact?'h3':'h2';
 const key=(id:string)=>'volume-'+id;
 ---
-<div class="shelf">
+<div class="shelf" data-compact={compact}>
   {compact&&<div class="heading">
     <h2>{t('地理智能系列图书','Geospatial Intelligence Series')}</h2>
     <a class="text-action" href={base+'books/'}>{t('系列总览','Series overview')} →</a>
@@ -42,6 +42,48 @@ const key=(id:string)=>'volume-'+id;
 <script>
   const shelf=document.querySelector<HTMLElement>('.shelf')!;
   const cards=[...shelf.querySelectorAll<HTMLElement>('.entry')];
+  if(shelf.dataset.compact==='true'){
+    const small=matchMedia('(max-width:740px)');
+    const tabs=[...shelf.querySelectorAll<HTMLAnchorElement>('nav a')];
+    const grid=shelf.querySelector<HTMLElement>('.shelf-grid')!;
+    function sync(){
+      const current=Math.max(0,cards.findIndex(card=>'#'+card.id===location.hash));
+      cards.forEach((card,i)=>{
+        card.hidden=small.matches && i!==current;
+        if(i===current)tabs[i].setAttribute('aria-current','true');
+        else tabs[i].removeAttribute('aria-current');
+      });
+    }
+    function select(index:number){
+      const tab=tabs[(index+tabs.length)%tabs.length];
+      if(location.hash!==tab.hash)history.pushState(null,'',tab.hash);
+      sync();
+      tab.focus({preventScroll:true});
+      if(tab.getBoundingClientRect().bottom<0||grid.getBoundingClientRect().top<70)
+        grid.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    tabs.forEach((tab,i)=>{
+      tab.addEventListener('click',e=>{
+        if(!small.matches||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();select(i);
+      });
+      tab.addEventListener('keydown',e=>{
+        if(!small.matches||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+        e.preventDefault();select(i+(e.key==='ArrowRight'?1:-1));
+      });
+    });
+    let point:Touch|undefined;
+    grid.addEventListener('touchstart',e=>{point=e.touches.length===1?e.touches[0]:undefined},{passive:true});
+    grid.addEventListener('touchend',e=>{
+      if(!point||!small.matches)return;
+      const dx=e.changedTouches[0].clientX-point.clientX,dy=e.changedTouches[0].clientY-point.clientY;
+      point=undefined;
+      if(Math.abs(dx)>Math.max(44,2*Math.abs(dy)))select(cards.findIndex(card=>!card.hidden)+(dx<0?1:-1));
+    },{passive:true});
+    small.addEventListener('change',sync);
+    for(const event of ['hashchange','popstate','pageshow'])window.addEventListener(event,sync);
+    sync();
+  }else{
   let width=innerWidth;
   let pinned=false;
   const target=()=>cards.find(el=>'#'+el.id===location.hash);
@@ -71,6 +113,7 @@ const key=(id:string)=>'volume-'+id;
   window.addEventListener('hashchange',()=>{remember();mark(true)});
   window.addEventListener('scroll',()=>mark(false),{passive:true});
   mark(true);
+  }
 </script>
 <style>
   .tools{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#bbd2e2;font-size:.9rem;line-height:1.6;margin:6px 0}
@@ -125,4 +168,7 @@ const key=(id:string)=>'volume-'+id;
     nav{flex-wrap:nowrap}
     .entry{scroll-margin-top:60px}
   }
+  .entry[hidden]{display:none!important}
+  nav a{min-height:44px;align-content:center}
+  .shelf-grid{scroll-margin-top:64px}
 </style>

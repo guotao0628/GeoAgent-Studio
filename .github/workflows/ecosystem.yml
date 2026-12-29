@@ -1,0 +1,32 @@
+name: Live ecosystem checks
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check public database link
+        run: |
+          curl --fail --silent --show-error --max-time 30 --retry 3 --retry-all-errors https://guotao0628.github.io/EonLociDB-website/ -o "$RUNNER_TEMP/eon.html"
+          grep -qi 'EonLociDB' "$RUNNER_TEMP/eon.html"
+      - name: Install browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" playwright@1.58.2
+          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check navigation and layout
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/ui/node_modules/playwright" LIVE_SITE=1 node scripts/test-ecosystem.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ecosystem-screenshots
+          path: test-results/live
+          retention-days: 14

@@ -1,5 +1,11 @@
 export const releases = [
   {
+    version:'0.11.0', date:'2026-12-29', status:'development',
+    title:'双产品生态与移动端首页',titleEn:'Product ecosystem and mobile homepage',
+    notes:['从首屏、导航和搜索直达 EonLociDB 官网，了解两个产品在河岸监测中的分工。','手机首页可滑动切换三本书，精选场景可进入完整案例列表。'],
+    notesEn:['Reach EonLociDB from the hero, navigation or search and explore the riverbank example.','Swipe between books on mobile and open the complete collection from featured applications.'],
+  },
+  {
     version:'0.10.4', date:'2026-12-29', status:'development',
     title:'新增 EonLociDB 官网入口',
     titleEn:'EonLociDB website link',

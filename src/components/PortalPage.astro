@@ -3,6 +3,7 @@ import {getVolumes} from '../data/announcements';
 import Alternates from './Alternates.astro';
 import SiteNav from './SiteNav.astro';
 import SiteFooter from './SiteFooter.astro';
+import {products} from '../data/ecosystem';
 import { siteMeta, siteRoot } from '../data/site';
 import '../styles/global.css';
 
@@ -15,7 +16,7 @@ const canonical = new URL(canonicalPath, siteRoot).href;
 const share = active==='announcements'?'books':active;
 const hasCover = ['books','book','gis-agents','studio-guide'].includes(share);
 const ogImage = new URL(hasCover?'images/series/share-'+share+(en?'-en':'')+'.jpg':'images/geoagent-satellite-bg.png',siteRoot).href;
-const structuredData = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonical, isPartOf: { '@type': 'WebSite', name: siteMeta.name, url: siteRoot.href }, inLanguage: en ? 'en' : 'zh-CN' };
+const structuredData = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonical, ...(active==='ecosystem'?{mainEntity:products(en).map(({name,url,description,category})=>({'@type':'SoftwareApplication',name,url,description,applicationCategory:category}))}:{}), isPartOf: { '@type': 'WebSite', name: siteMeta.name, url: siteRoot.href }, inLanguage: en ? 'en' : 'zh-CN' };
 ---
 
 <html lang={en ? 'en' : 'zh-CN'}>

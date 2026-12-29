@@ -4,7 +4,7 @@ for (const locale of ['', 'en/']) {
   const file = slug => new URL('../dist/' + locale + slug + '/index.html', import.meta.url);
   const search = readFileSync(file('search'), 'utf8');
   const indexed = search.replace(/data-search-path="([\w-]+)" data-search-item="([^"]*)"/g, (tag, slug, keywords) => {
-    if (['book','gis-agents','studio-guide'].includes(slug)) return tag;
+    if (['eonlocidb','book','gis-agents','studio-guide'].includes(slug)) return tag;
     const html = readFileSync(file(slug), 'utf8');
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     if (!main) throw Error('Missing public page: ' + slug);

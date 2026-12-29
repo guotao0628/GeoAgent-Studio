@@ -242,7 +242,7 @@ for (const lang of ['', 'en/']) {
   assert.match(slides[0], /fetchpriority="high"/);
   assert.ok(slides.every(tag => /data-src="[^"]+\.webp"/.test(tag)));
   assert.equal(home.match(/class="value-card"/g)?.length, 6);
-  assert.equal(home.match(/geoagent-scene-[a-z]+\.webp/g)?.length, 6);
+  assert.equal(home.match(/geoagent-scene-[a-z]+\.webp/g)?.length, 3);
   assert.equal(page('applications').match(/class="scenario-card"/g)?.length, 6);
   assert.ok(page('book').includes('class="book-notice"'));
   assert.ok(page('book').includes('id="outline"'));
@@ -257,6 +257,10 @@ for (const lang of ['', 'en/']) {
   }
   assert.ok(home.includes('class="hero-books"'));
   assert.ok(home.indexOf('id="book"')<home.indexOf('id="features"'));
+  assert.ok(home.indexOf('id="ecosystem"')>home.indexOf('id="software"') && home.indexOf('id="ecosystem"')<home.indexOf('id="book"'));
+  assert.ok(home.match(/<section class="portal-hero"[\s\S]*?<\/section>/)?.[0].includes('EonLociDB-website/'));
+  assert.equal(page('ecosystem').match(/"@type":"SoftwareApplication"/g)?.length,2);
+  assert.ok(page('search').includes('data-search-path="eonlocidb"'));
   const entry=page('search').match(/data-search-path="gis-agents" data-search-item="([^"]+)"/)?.[1];
   for(const term of lang?['Requirements analysis','Architecture design','Coding','Software testing','Quality assessment','Deployment and operations']:['需求分析','架构设计','代码编写','软件测试','质量评估','部署运维']){
     assert.ok(entry?.includes(term)&&page('gis-agents').includes(term),term);

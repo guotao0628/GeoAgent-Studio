@@ -1,4 +1,5 @@
 ---
+import EcoLink from './EcoLink.astro';
 import Icon from './Icon.astro';
 interface Props {
   en: boolean;
@@ -41,6 +42,9 @@ const groups = [
     ['studio-guide','03 GeoAgent Studio智能体实践教程','03 GeoAgent Studio guide'],
     ['announcements','出版规划与动态','Announcements'],
   ] },
+  { key: 'ecosystem', name: en ? 'Ecosystem' : '产品生态', links: [
+    ['ecosystem','双产品生态','Product ecosystem'],
+  ] },
   { key: 'explore', name: en ? 'Explore' : '探索', links: [
     ['workflow', '智能分析流程', 'Analysis workflow'],
     ['reproduction', '实验复现与成果核验', 'Reproduction and verification'],
@@ -48,8 +52,6 @@ const groups = [
     ['docs', '产品说明', 'Product guide'],
     ['faq', '常见问题', 'FAQ'],
     ['search', '站内搜索', 'Search'],
-  ] },
-  { key: 'updates', name: en ? 'Roadmap' : '公开路线', links: [
     ['updates', '产品进展', 'Development status'],
     ['download', '发行状态', 'Release status'],
     ['updates#history', '官网更新', 'Website updates'],
@@ -62,7 +64,7 @@ const groups = [
   ] },
 ];
 ---
-<header class="portal-nav">
+<header class="portal-nav" data-retry={en?'Retry image':'重新加载图片'} data-image-error={en?'Image unavailable':'图片暂不可用'}>
   <div class="container portal-nav-inner">
     <a class="brand" href={base} aria-label={en ? 'GeoAgentBuddy official website' : 'GeoAgentBuddy 官网'}>
       <img class="brand-mark-image" src={root + 'brand/geoagent-mark.svg'} alt="" />
@@ -70,12 +72,15 @@ const groups = [
     </a>
     <nav id="portal-navigation" class="portal-nav-links" aria-label={en ? 'Main navigation' : '主导航'}>
       <a class="portal-home-link" data-nav="home" href={base} aria-current={!active ? 'page' : undefined}>{en ? 'Home' : '首页'}</a>
+      <EcoLink {en} compact/>
       {groups.map(({ key, name, links }) => (
         <details class="portal-nav-group" name="portal-sections">
           <summary data-nav={key}>{name}</summary>
           <div>{links.map(([path, zh, english]) => (
             <a href={base + (path.includes('#') ? path.replace('#', '/#') : path + '/')} aria-current={current === path ? 'page' : undefined}>{en ? english : zh}</a>
-          ))}</div>
+          ))}
+          {key==='ecosystem' && <><a href={base+'software/'}>GeoAgentBuddy</a><EcoLink {en} compact/></>}
+          </div>
         </details>
       ))}
     </nav>
@@ -85,6 +90,38 @@ const groups = [
     </div>
   </div>
 </header>
+<script>
+  for(const img of document.querySelectorAll<HTMLImageElement>('.preview-image img,.volume img,img[src*="geoagent-scene-"]')){
+    const original=img.alt;
+    function update(){
+      img.classList.add('settled');
+      if(!img.naturalWidth){
+        img.alt=document.querySelector<HTMLElement>('.portal-nav')!.dataset.imageError+' · '+img.alt;
+        img.classList.add('unavailable');
+        const retry=document.createElement('button');
+        retry.type='button';
+        retry.className='image-retry';
+        retry.textContent=document.querySelector<HTMLElement>('.portal-nav')!.dataset.retry!;
+        const wrapper=img.closest('a')||img;
+        wrapper.after(retry);
+        retry.addEventListener('click',()=>{
+          retry.remove();
+          img.alt=original;
+          img.classList.remove('unavailable','settled');
+          img.addEventListener('error',update,{once:true});
+          img.addEventListener('load',update,{once:true});
+          img.src=img.src;
+        },{once:true});
+      }
+    }
+    if(img.complete)update();
+    else{
+      img.classList.add('pending');
+      img.addEventListener('load',update,{once:true});
+      img.addEventListener('error',update,{once:true});
+    }
+  }
+</script>
 
 <script>
   const header = document.querySelector<HTMLElement>('.portal-nav')!;

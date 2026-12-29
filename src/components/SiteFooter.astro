@@ -14,7 +14,8 @@ const columns = [
     ['updates', '公开路线', 'Roadmap'],
     ['download', '发行状态', 'Release status'],
   ] },
-  { name: en ? 'Resources' : '相关资源', external: true, items: [
+  { name: en ? 'Resources' : '相关资源', items: [
+    ['ecosystem','产品生态','Ecosystem'],
     ['books','系列图书','Books'],
     ['book','导论与目录','Introduction and outline'],
     ['announcements', '规划预告', 'Announcements'],
@@ -35,14 +36,11 @@ const columns = [
         <p>{en ? 'Geospatial analysis, model experiments and agent workflows.' : '地理空间分析、大模型实验与智能体编排'}</p>
         <a class="subscribe" href={base + 'rss.xml'}><Icon name="rss" size={16} />{en ? 'Website updates via RSS' : '订阅官网更新'}</a>
       </div>
-      {columns.map(({ name, items, external }) => (
+      {columns.map(({ name, items }) => (
         <nav aria-label={en ? 'Footer · ' + name : '页脚 · ' + name}>
           <h2>{name}</h2>
           {items.map(([slug, zh, english]) => <a href={base + slug + '/'}>{en ? english : zh}</a>)}
-          {external && <a class="related-site" href={siteMeta.eonLociUrl} target="_blank" rel="noopener noreferrer"
-            aria-label={en ? 'EonLociDB · Spatiotemporal database for agents (opens in a new tab)' : 'EonLociDB · 时空智能体数据库（在新标签页打开）'}>
-            EonLociDB <Icon name="external" size={15} />
-          </a>}
+
         </nav>
       ))}
       <div id="contact" class="footer-contact">
@@ -57,6 +55,10 @@ const columns = [
       <div class="rights"><span class="software-credit">{en ? siteMeta.copyrightEn : siteMeta.copyrightZh}</span>
         <p>{en?siteMeta.termsEn:siteMeta.termsZh}</p>
       </div>
+      <a class="related-site" href={siteMeta.eonLociUrl} target="_blank" rel="noopener noreferrer"
+            aria-label={en ? 'EonLociDB · Spatiotemporal database for agents (opens in a new tab)' : 'EonLociDB · 时空智能体数据库（在新标签页打开）'}>
+            EonLociDB <Icon name="external" size={15} />
+          </a>
       <a href={base + 'license/'}>{en ? 'Copyright and license' : '版权与许可'}</a>
       <a class="footer-version" href={base + 'updates/#history'}>{en ? 'Website v' : '官网 v'}{siteMeta.version} · <time datetime={siteMeta.updatedAt}>{siteMeta.updatedAt}</time></a>
       <a class="back-top" href="#top" aria-label={en ? 'Back to top' : '返回顶部'}><Icon name="up" /></a>
@@ -89,7 +91,7 @@ const columns = [
     .footer-identity { grid-column: 1 / -1; }
     .footer-identity p { max-width: none; margin: 8px 0; }
     .footer-legal { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; }
-    .back-top { grid-column: 2; grid-row: 1 / 3; }
+    .back-top { grid-column: 2; grid-row: 1; }
     .footer-version { margin: 0; grid-column: 1 / -1; }
     .footer-legal a { justify-self: start; }
   }
@@ -99,4 +101,7 @@ const columns = [
     .footer-columns a { min-height: 40px; }
     h2 { margin-bottom: 6px; }
   }
+  .footer-legal a,.footer-columns a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+  .footer-legal .related-site{color:#79efd4;font-weight:700;scroll-margin-top:85px}
+  @media(max-width:740px){.footer-legal .related-site{grid-column:1/-1}}
 </style>

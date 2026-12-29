@@ -138,3 +138,20 @@
 @media (max-width: 480px) {
   :lang(en) .portal-hero-actions .button { padding-inline: 10px; font-size: .82rem; }
 }
+
+.hero-inner-copy .eco-direct{margin-top:18px;border:1px solid #5ce2bc70;background:#052c35d9;border-radius:10px;padding:6px 14px;font-size:.93rem}
+@media(max-width:740px){
+ .portal-hero{min-height:0;padding:36px 0 74px}
+ .hero-inner-copy .eco-direct{font-size:clamp(.75rem,3.55vw,.92rem);padding:5px 9px;gap:5px;margin-top:12px}
+ .hero-description{margin-top:12px;line-height:1.6}
+ .portal-hero-actions{margin-top:18px}
+ .home-section{padding-block:40px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ .portal-hero{min-height:0;padding:12px 0 52px}
+ .portal-hero #portal-headline{font-size:2.25rem;margin:5px 0}
+ .hero-tagline{font-size:1.05rem}
+ .hero-description{display:none}
+ .portal-hero-actions,.hero-inner-copy .eco-direct{margin-top:8px}
+ .hero-controls:not([hidden]){bottom:4px}
+}

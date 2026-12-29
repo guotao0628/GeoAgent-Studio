@@ -1,5 +1,6 @@
 ---
 import { getVolumes } from '../data/announcements';
+import Ecosystem from './Ecosystem.astro';
 import Editions from './Editions.astro';
 import Topic from './Topic.astro';
 import Experiment from './Experiment.astro';
@@ -37,6 +38,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
       </nav>
     </div>:<p class="inner-lead">{description}</p>}
   </Fragment>
+  {section==='ecosystem' && <div class="inner-content"><div class="container"><Ecosystem {en} detail /></div></div>}
   {['agents','geoai','education','enterprise','reproduction'].includes(section) && <Topic {section} {en} />}
   {section === 'editions' && <Editions {en} />}
   {section === 'announcements' && <div class="inner-content"><div class="container"><Announcements {en}/></div></div>}
@@ -132,6 +134,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
   {section === 'search' && <SiteSearch {en} />}
   {section === 'updates' && <PublicRoadmap {en} />}
   {['download', 'downloads'].includes(section) && <ReleaseStatus {en} />}
+  {['architecture','resources','applications'].includes(section) && <div class="container" style="padding-block:28px"><a class="text-action" href={base+'ecosystem/'}>{t('产品生态','Ecosystem')} · GeoAgentBuddy × EonLociDB →</a></div>}
 </PortalPage>
 
 <style>

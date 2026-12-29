@@ -4,7 +4,7 @@ const {en,volume:v}=Astro.props;
 const src=import.meta.env.BASE_URL+'images/series/'+v.id+'-';
 ---
 <a class="volume" href={src+'1200.webp'} data-volume={v.id} aria-haspopup="dialog" aria-label={(en?'Enlarge cover of ':'放大封面 ')+v.title}>
-  <img src={src+'480.webp'} srcset={src+'480.webp 480w, '+src+'1200.webp 1200w'} sizes="(max-width:740px) 204px, 320px" width="480" height="720" alt={v.title+(en?' · Chinese cover draft':' · 封面设计稿')} loading="lazy"/>
+  <img src={src+'480.webp'} srcset={src+'480.webp 480w, '+src+'1200.webp 1200w'} sizes="(max-width:740px) 204px, 320px" width="480" height="720" alt={v.title+(en?' · Chinese cover draft':' · 封面设计稿')} loading={v.id==='01'?'eager':'lazy'}/>
   <span aria-hidden="true">＋</span>
 </a>
 <style>

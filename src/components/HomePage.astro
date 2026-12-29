@@ -2,6 +2,7 @@
 import Alternates from './Alternates.astro';
 import SiteNav from './SiteNav.astro';
 import SiteFooter from './SiteFooter.astro';
+import Ecosystem from './Ecosystem.astro';
 import Hero from './Hero.astro';
 import ProductBlocks from './ProductBlocks.astro';
 import Icon from './Icon.astro';
@@ -68,6 +69,9 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
           </div>
         </section>
 
+        <section class="home-section" id="ecosystem" data-nav-section="ecosystem">
+          <div class="container"><Ecosystem {en}/></div>
+        </section>
         <section class="home-section" id="book" data-nav-section="books">
           <div class="container"><BookShelf {en} compact /></div>
         </section>
@@ -91,10 +95,11 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
             <h2>{en ? 'From coastal wetlands to city streets' : '从河口湿地到城市街区'}</h2>
             <p>{en ? 'Illustrations of planned uses in education, research and industry.' : '以下场景展示教学、科研与行业应用方向，配图均为示意。'}</p>
             <ProductBlocks block="scenarios" en={en} compact />
+            <a class="text-action" href={base+'applications/'}>{en?'View all six applications':'查看全部六个应用场景'} →</a>
           </div>
         </section>
 
-        <section class="home-section" id="updates" data-nav-section="updates">
+        <section class="home-section" id="updates" data-nav-section="explore">
           <div class="container overview-layout">
             <div>
               <span class="eyebrow">{en ? 'Public roadmap' : '公开路线'}</span>

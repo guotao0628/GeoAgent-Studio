@@ -44,7 +44,7 @@ const base = root + (en ? 'en/' : '');
 )}
 {block === 'scenarios' && (
   <div class:list={['applications', { compact }]}>
-    {scenarios.map(([key, label, title, detail, question]) => {
+    {scenarios.filter(([key])=>!compact||['sensing','urban','teaching'].includes(key)).map(([key, label, title, detail, question]) => {
       const Tag = compact ? 'a' : 'article';
       return (
         <Tag class="scenario-card" id={compact ? undefined : key} href={compact ? base + 'applications/#' + key : undefined}>

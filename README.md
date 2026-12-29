@@ -99,7 +99,7 @@ SITE_ORIGIN=https://guotao0628.github.io
 
 ### 版本上传规约
 
-当前官网版本为 **0.10.4**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致。GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
+当前官网版本为 **0.11.0**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致。GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
 
 ## 目录校对
 
@@ -110,3 +110,9 @@ SITE_ORIGIN=https://guotao0628.github.io
 仅官网自有源代码采用 [Apache License 2.0](LICENSE)。GeoAgentBuddy 软件自有代码闭源，教育版仅限非商业教学、学习与科研，企业版须商业授权。见[两版许可协议](https://guotao0628.github.io/GeoAgent-Studio/license/)。协议文本、品牌、书稿、插图及第三方内容独立管理。仓库只存放获准公开的网站材料。请遵守[公开内容规约](PUBLIC_CONTENT_POLICY.md)。
 
 联系邮箱为 [guotao3s@163.com](mailto:guotao3s@163.com)。
+
+## 产品生态与回归检查
+
+中英文生态页位于 `ecosystem/` 和 `en/ecosystem/`。产品用途与检索别名由 `src/data/ecosystem.ts` 维护，外站地址来自 `siteMeta.eonLociUrl`。EonLociDB 独立于 GeoAgentBuddy 产品系列。案例仅展示两个产品的分工，发布连接能力前须另行核实。后续可由 EonLociDB 官网在相关产品区回链至本页，双方独立维护版本、许可与发行状态。
+
+以 Pages 路径构建后，在可解析 Playwright 的环境执行 `node scripts/test-ecosystem.mjs`。可用 PLAYWRIGHT_MODULE 指定模块路径，BROWSER_CHANNEL 指定浏览器通道。默认测试本地 dist，LIVE_SITE=1 时检查线上站点及外部新标签页。GitHub Actions 每周和手动运行线上检查，保存中英文八档视口截图供视觉比较，独立于发布流程。
