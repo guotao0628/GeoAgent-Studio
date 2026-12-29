@@ -9,7 +9,10 @@ const names = byline.map(person => en ? person.en.replaceAll(' ', '\u00a0') : pe
 const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
 ---
 <div class="book-notice">
-  <Icon name="book" size={34} />
+  {compact ? <Icon name="book" size={34} /> : <a class="draft" href={import.meta.env.BASE_URL+'images/series/01-1200.webp'}>
+    <img width="480" height="720" src={import.meta.env.BASE_URL+'images/series/01-480.webp'} alt={en?'Chinese cover design':'配套书稿封面设计稿'}/>
+    {en?'Cover draft · Enlarge':'封面设计稿 · 放大查看'}
+  </a>}
   <div>
     {compact && <span class="eyebrow">{en ? 'Companion book · In progress' : '配套书稿 · 编写中'}</span>}
     <h2>{en ? siteMeta.bookTitleEn : '《' + siteMeta.bookTitle + '》'}</h2>
@@ -20,6 +23,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
       </div>
     )}
     <p>{en ? 'How do AI agents use maps and imagery to identify changes over time? This book introduces foundation models and geographic agents through questions that students can investigate with geospatial data.' : '智能体如何从不同时期的影像中辨认地表变化？本书从地图和影像中的地理问题出发，介绍大模型的原理、地理智能体的推理方法与证据核验。'}</p>
+    {!compact && <a class="text-action" href={base+'announcements/'}>{en?'Explore the series':'查看系列出版规划'} →</a>}
     {!compact && <p>{en ? 'GeoAgent Studio is being developed as a companion workspace where students can select a study area, review an analysis plan and check findings against the original layers.' : 'GeoAgent Studio 是为本书配套开发的地理智能工作台。学生可以围绕同一研究区，练习选择图层、审阅分析计划，并对照原始资料核验结论。'}</p>}
   </div>
   <a class="text-action" href={base + (compact ? 'book/' : 'software/')}>
@@ -28,6 +32,8 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
   </a>
 </div>
 <style>
+  .draft {width:clamp(150px,18vw,215px);display:grid;gap:10px;font-size:.86rem;color:var(--mint)}
+  .draft img {width:100%;height:auto}
   .book-notice { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 18px 26px; align-items: start; }
   .book-notice > :global(svg) { color: var(--mint); margin-top: 4px; }
   .book-notice h2 { font-size: clamp(1.24rem, 2.1vw, 1.65rem); margin: 0 0 10px; line-height: 1.4; text-wrap: balance; }

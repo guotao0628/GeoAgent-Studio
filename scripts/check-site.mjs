@@ -60,6 +60,19 @@ function checkBookPage(html, path) {
     group => group.replace(titleElement, '').replace(chapterNumber, '')));
 }
 const bookRemainders = new Map([...bookPages].map(path => [path, checkBookPage(normalizeSpaces(read(path)), path)]));
+for (const prefix of ['', 'en/']) {
+  const path = prefix+'announcements/index.html';
+  const html = normalizeSpaces(read(path));
+  const expectedCredit = localized([byline[2],byline[0],byline[1]], prefix?'en':'zh').join(prefix?', ':'、');
+  const credit = /<span class="series-credit"[^>]*>([^<]+)<\/span>/g;
+  assert.deepEqual([...html.matchAll(credit)].map(m=>m[1]),[expectedCredit,expectedCredit]);
+  bookRemainders.set(path,html.replace(credit,''));
+  for (const id of ['01','02','03']) {
+    assert.ok(html.includes('id="series-01-'+id+'"'));
+    for (const width of [480,1200]) assert.ok(files.has('images/series/'+id+'-'+width+'.webp'));
+  }
+  assert.ok(read(prefix+'search/index.html').includes(prefix?'GIS Agent Development':'GIS智能体开发设计与实践'));
+}
 for (const path of files) {
   if (!/\.(html|js|json|xml|svg|txt|css)$/i.test(path)) continue;
   const text = read(path);
@@ -185,7 +198,9 @@ for (const lang of ['', 'en/']) {
     assert.match(planned[1][1], lang ? /Enterprise/ : /商业企业版/);
   }
   assert.ok(updates.includes('id="v' + version + '"'));
-  assert.equal(updates.match(/<details\b[^>]*id="v[\d.]+"/g)?.length, feed.match(/<item>/g)?.length);
+  const newsCount = page('announcements').match(/<article\b[^>]*data-category=/g)?.length;
+  assert.ok(newsCount && feed.includes('announcements/#series-01'));
+  assert.equal(updates.match(/<details\b[^>]*id="v[\d.]+"/g)?.length + newsCount, feed.match(/<item>/g)?.length);
   assert.match(page('search'), /<input [^>]*id="site-search"/);
   assert.match(page('search'), /data-search-item="[^"]*CLI/);
   assert.match(page('search'), /data-search-item="[^"]*NDVI/);

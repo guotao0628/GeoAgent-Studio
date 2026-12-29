@@ -6,6 +6,7 @@ import Hero from './Hero.astro';
 import ProductBlocks from './ProductBlocks.astro';
 import Icon from './Icon.astro';
 import ScreenViewer from './ScreenViewer.astro';
+import Announcements from './Announcements.astro';
 import BookIntro from './BookIntro.astro';
 import MilestoneList from './MilestoneList.astro';
 import { siteMeta, siteRoot } from '../data/site';
@@ -126,6 +127,9 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
             </div>
             <MilestoneList en={en} compact />
           </div>
+        </section>
+        <section class="home-section" id="announcements" data-nav-section="about">
+          <div class="container"><Announcements {en} compact /></div>
         </section>
         <section class="home-section" id="book" data-nav-section="about">
           <div class="container"><BookIntro en={en} compact /></div>

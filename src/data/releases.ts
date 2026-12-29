@@ -1,5 +1,12 @@
 export const releases = [
   {
+    version: '0.7.0', date: '2026-12-29', status: 'development',
+    title: '新增规划预告与系列图书展示',
+    titleEn: 'Announcements and book previews',
+    notes: ['首页和规划预告栏目展示三册封面设计稿及简介。第一册正在编写，后两册处于出版规划阶段。'],
+    notesEn: ['Preview three cover designs and summaries. The first book is in progress and two further books are planned.'],
+  },
+  {
     version: '0.6.0', date: '2026-12-28', status: 'development',
     title: '地理智能体、GeoAI 与实验复现专题',
     titleEn: 'Geographic agents, GeoAI and reproducible experiments',

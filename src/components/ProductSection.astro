@@ -6,6 +6,7 @@ import PortalPage from './PortalPage.astro';
 import PublicRoadmap from './PublicRoadmap.astro';
 import ArchitectureMap from './ArchitectureMap.astro';
 import ScreenViewer from './ScreenViewer.astro';
+import Announcements from './Announcements.astro';
 import BookIntro from './BookIntro.astro';
 import BookOutline from './BookOutline.astro';
 import SiteSearch from './SiteSearch.astro';
@@ -27,6 +28,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
   <Fragment slot="lead"><p class="inner-lead">{description}</p></Fragment>
   {['agents','geoai','education','enterprise','reproduction'].includes(section) && <Topic {section} {en} />}
   {section === 'editions' && <Editions {en} />}
+  {section === 'announcements' && <div class="inner-content"><div class="container"><Announcements {en}/></div></div>}
   {section === 'book' && <div class="inner-content"><div class="container">
     <BookIntro {en} />
     <BookOutline {en} />
@@ -110,6 +112,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
     <div>
       <h2>{t('关注公开动态', 'Follow announcements')}</h2>
       <p>{t('配套书稿已公布篇名和章名。书稿尚未出版，配套教学资料暂不提供下载。软件发行和图书出版将分别公告。', 'The companion book page lists the parts and chapters of the manuscript. The book is still in progress and teaching materials are not available for download. Software and book releases will be announced separately.')}</p>
+      <p><a class="text-action" href={base+'announcements/'}>{t('查看地理智能系列出版规划','Explore the book series')} <Icon name="arrow" /></a></p>
       <p><a class="text-action" href={base + 'book/#outline'}>{t('查看书稿与目录', 'View the book outline')} <Icon name="arrow" /></a></p>
       <a class="text-action" href={base + 'rss.xml'}><Icon name="rss" size={16} />{t('订阅官网更新', 'Subscribe to website updates')}</a>
     </div>

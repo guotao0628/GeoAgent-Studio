@@ -1,0 +1,83 @@
+---
+import { getAnnouncements } from '../data/announcements';
+import byline from '../data/book-byline.json';
+import Icon from './Icon.astro';
+interface Props { en:boolean; compact?:boolean }
+const {en,compact=false}=Astro.props;
+const {issues,categories}=getAnnouncements(en);
+const types=[...new Set(issues.map(i=>i.category))];
+const base=import.meta.env.BASE_URL+(en?'en/':'');
+const images=import.meta.env.BASE_URL+'images/series/';
+const authors=[byline[2],byline[0],byline[1]].map(a=>en?a.en:a.zh).join(en?', ':'、');
+---
+<div class="news">
+  {compact ? <div class="bar">
+    <span class="eyebrow">{en?'Latest announcement':'规划预告'}</span>
+    <a class="text-action" href={base+'announcements/'}>{en?'All announcements':'全部预告'} <Icon name="arrow" size={16}/></a>
+  </div> : <div class="bar">
+    {types.length>1 && <label>{en?'Category':'分类'} <select id="category"><option value="">{en?'All':'全部'}</option>{types.map(type=><option value={type}>{categories[type]}</option>)}</select></label>}
+    <a class="text-action" href={base+'rss.xml'}><Icon name="rss" size={16}/>{en?'Subscribe via RSS':'订阅预告与更新'}</a>
+  </div>}
+  {(compact?issues.slice(0,1):issues).map(issue=><article id={issue.id} data-category={issue.category}>
+    <div class="meta">{categories[issue.category]} · <time datetime={issue.date}>{issue.date}</time></div>
+    <h2>{issue.title}</h2>
+    <p class="intro">{issue.intro}</p>
+    {issue.volumes && <>
+      <p class="notice">{en?'All three books are unpublished. The Chinese covers are design drafts. Publisher details and release dates are subject to formal announcements.':'三册均未出版。封面为设计稿，出版单位与发行时间以正式公告为准。'}</p>
+      <div class="books">{issue.volumes.map(v=>{
+        const anchor=issue.id+'-'+v.id;
+        return <section id={anchor}>
+          <a class="cover" href={compact?base+'announcements/#'+anchor:images+v.id+'-1200.webp'} aria-label={(compact?(en?'Read about ':'查看简介 '):(en?'Enlarge cover of ':'放大封面 '))+v.title}>
+            <img src={images+v.id+'-480.webp'} srcset={images+v.id+'-480.webp 480w, '+images+v.id+'-1200.webp 1200w'} sizes="(max-width:740px) 38vw, 270px" alt={v.title+(en?' · Chinese cover design':' · 封面设计稿')} width="480" height="720" loading="lazy"/>
+          </a>
+          <div class="info">
+            <span class="focus">{v.focus} · {v.status}</span>
+            <h3>{v.title}</h3>
+            {!compact && v.id!=='01' && <span class="series-credit">{authors}</span>}
+            <p>{v.summary}</p>
+          </div>
+          {!compact && <p class="detail">{v.detail}</p>}
+          <a class="text-action" href={compact?base+'announcements/#'+anchor:base+v.link}>{compact?(en?'Read more':'查看介绍'):v.action} <Icon name="arrow" size={16}/></a>
+        </section>
+      })}</div>
+      {!compact && <p class="hint">{en?'Select a cover to view it at full size.':'点击封面可查看高清设计稿。'}</p>}
+    </>}
+  </article>)}
+</div>
+<script>
+  const select=document.querySelector<HTMLSelectElement>('#category');
+  select?.addEventListener('change',()=>{
+    for(const item of document.querySelectorAll<HTMLElement>('[data-category]')) item.hidden=!!select.value && select.value!==item.dataset.category;
+  });
+</script>
+<style>
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  select{color:white;background:#113147;padding:10px;border-radius:6px}
+  article{padding-top:18px;scroll-margin-top:105px}
+  .meta,.notice,.hint,.series-credit{font-size:.92rem;color:#b6ccdc;line-height:1.7}
+  .meta,.focus{color:var(--mint);font-variant-numeric:tabular-nums}
+  .news h2{font-size:clamp(1.5rem,3vw,2.35rem);line-height:1.35;margin:10px 0 14px}
+  p{line-height:1.8;color:var(--ink-soft);margin:10px 0}
+  .intro{max-width:75ch}
+  .books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,46px);margin:28px 0}
+  section{display:flex;flex-direction:column;align-items:start;scroll-margin-top:100px;--tone:#81d4ff}
+  section:nth-child(2){--tone:#6ce6c3}
+  section:nth-child(3){--tone:#c5baff}
+  .cover{display:grid;place-items:center;width:100%;background:linear-gradient(140deg,#183b51,#0b2135);padding:8%;border-radius:12px;margin-bottom:22px}
+  img{display:block;width:100%;max-width:270px;height:auto;box-shadow:0 10px 22px #0007;outline:1px solid #fff2}
+  .cover:is(:hover,:focus-visible) img{outline:2px solid var(--tone)}
+  .focus{color:var(--tone);font-size:.9rem}
+  h3{font-size:clamp(1.12rem,1.65vw,1.48rem);margin:8px 0;line-height:1.45;text-wrap:balance}
+  .detail{margin-top:0}
+  section .text-action{margin-top:auto;padding-top:12px;color:var(--tone)}
+  @media(max-width:740px){
+    .books{grid-template-columns:1fr;gap:28px}
+    section{display:grid;grid-template-columns:36% minmax(0,1fr);gap:12px 16px;border-top:1px solid var(--line);padding-top:22px}
+    .cover{margin:0;padding:0}
+    .detail,section .text-action{grid-column:1/-1}
+    .info p{font-size:.94rem;line-height:1.6;margin:0}
+    .series-credit{display:block;margin-bottom:8px}
+    section .text-action{padding:0}
+    h3{overflow-wrap:anywhere}
+  }
+</style>

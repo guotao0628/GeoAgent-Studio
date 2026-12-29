@@ -8,7 +8,7 @@ for (const locale of ['', 'en/']) {
     const html = readFileSync(file(slug), 'utf8');
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     if (!main) throw Error('Missing public page: ' + slug);
-    const body = main.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    const body = main.replace(/<span class="series-credit"[^>]*>[^<]*<\/span>/g, '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
       .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().replaceAll('"', '&quot;');
     return 'data-search-path="' + slug + '" data-search-item="' + keywords + ' ' + body + '"';
   });
