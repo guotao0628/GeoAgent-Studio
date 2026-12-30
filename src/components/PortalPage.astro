@@ -15,16 +15,16 @@ const canonicalPath = `${en ? 'en/' : ''}${active === 'downloads' ? 'download' :
 const canonical = new URL(canonicalPath, siteRoot).href;
 const share = active==='announcements'?'books':active;
 const hasCover = ['books','book','gis-agents','studio-guide'].includes(share);
-const ogImage = new URL(hasCover?'images/series/share-'+share+(en?'-en':'')+'.jpg':'images/geoagent-satellite-bg.png',siteRoot).href;
+const ogImage = new URL(hasCover?'images/series/share-'+share+(en?'-en':'')+'.jpg':'share/'+(['editions','ecosystem','downloads','scenarios'].includes(active)?active:active==='applications'?'scenarios':'software')+(en?'-en':'')+'.jpg',siteRoot).href;
 const structuredData = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonical, ...(active==='ecosystem'?{mainEntity:products(en).map(({name,url,description,category})=>({'@type':'SoftwareApplication',name,url,description,applicationCategory:category}))}:{}), isPartOf: { '@type': 'WebSite', name: siteMeta.name, url: siteRoot.href }, inLanguage: en ? 'en' : 'zh-CN' };
 ---
 
 <html lang={en ? 'en' : 'zh-CN'}>
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><meta name="theme-color" content="#071A2B" /><link rel="icon" href={`${siteBase}favicon.svg`} type="image/svg+xml" /><link rel="canonical" href={canonical} /><Alternates path={canonicalPath.replace(/^en\//,'')} /><meta property="og:type" content="website" /><meta property="og:title" content={`${title} · GeoAgentBuddy`} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={ogImage} />{hasCover && <><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={title}/></>}<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /><title>{title} · GeoAgentBuddy</title><script type="application/ld+json" set:html={JSON.stringify(structuredData)} /></head>
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><meta name="theme-color" content="#071A2B" /><link rel="icon" href={`${siteBase}favicon.svg`} type="image/svg+xml" /><link rel="canonical" href={canonical} /><Alternates path={canonicalPath.replace(/^en\//,'')} /><meta property="og:type" content="website" /><meta property="og:title" content={`${title} · GeoAgentBuddy`} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={ogImage} />{<><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={title}/></>}<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /><title>{title} · GeoAgentBuddy</title><script type="application/ld+json" set:html={JSON.stringify(structuredData)} /></head>
   <body>
     <div id="top" class="portal-page inner-page">
       <SiteNav en={en} active={active} />
-      <main>
+      <main id="content" tabindex="-1">
         <section class="inner-hero" data-page={active}>
           <div class="container">
             {active!=='books'&&<span class="eyebrow">{volume?

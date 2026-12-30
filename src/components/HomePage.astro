@@ -40,7 +40,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
     <meta property="og:title" content={en ? 'GeoAgentBuddy · Official Website' : 'GeoAgentBuddy · 官网'} />
     <meta property="og:description" content={en ? 'Explore plans for GeoAgentBuddy Education and GeoAgentBuddy Enterprise, a geospatial AI workspace for remote sensing and GIS.' : 'GeoAgentBuddy 是面向遥感与 GIS 的地理智能工作台，了解免费教育版和商业企业版规划。'} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={en?"GeoAgentBuddy terrain illustration":"GeoAgentBuddy 地形示意图"} /><meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <title>{en ? 'GeoAgentBuddy · Official Website' : 'GeoAgentBuddy · 官网'}</title>
@@ -49,7 +49,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
   <body>
     <div id="top" class="portal-page">
       <SiteNav en={en} />
-      <main class="portal-main">
+      <main id="content" tabindex="-1" class="portal-main">
         <Hero en={en} images={heroBackgrounds} />
 
         <section class="home-section" id="software" data-nav-section="product">
@@ -60,7 +60,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
               <p>{en ? 'What changed along the river? Start with a study area and dates. Compare imagery, review the agent’s suggestions and present your findings with maps and charts.' : '选定河段与时间，对比多期影像，复核智能体标出的变化，用地图展示判断依据。'}</p>
               <p>{en ? 'GeoAgentBuddy Education is for individual study and teaching. GeoAgentBuddy Enterprise adds collaboration and review for teams.' : 'GeoAgentBuddy Education 教育版面向个人实验与教学。GeoAgentBuddy Enterprise 企业版支持团队协作和集中评审。'}</p>
               <div class="overview-links">
-                <a class="text-action" href={base + 'editions/'}>{en ? 'Explore all six products' : '查看六款产品'} <Icon name="arrow" size={16} /></a>
+                <a class="text-action" href={base + 'editions/'}>{en ? 'Compare editions and tools' : '比较两个版本与配套工具'} <Icon name="arrow" size={16} /></a>
                 <a class="text-action" href={base + 'software/'}>{en ? 'Explore the product' : '了解产品定位'} <Icon name="arrow" size={16} /></a>
                 <a class="text-action" href={base + 'architecture/'}>{en ? 'Product blueprint' : '产品蓝图'} <Icon name="arrow" size={16} /></a>
               </div>

@@ -1,5 +1,11 @@
 export const releases = [
   {
+    version:'0.13.0',date:'2026-12-30',status:'development',
+    title:'版本与工具导航',titleEn:'Editions and tools',
+    notes:['区分软件版本与配套工具，提供跳至正文、移动端轻量背景和地图英文入口。'],
+    notesEn:['Compare editions and tools, skip to main content and open the English map site. Smaller devices load a lighter background.'],
+  },
+  {
     version:'0.12.1', date:'2026-12-30', status:'development',
     title:'双语错误页与概念图维护',titleEn:'Bilingual error pages and concept images',
     notes:['使用 TypeScript 检查错误页的语言跳转与概念图生成，保留已有网址。'],

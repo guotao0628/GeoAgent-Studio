@@ -45,7 +45,7 @@ const editions = [
   <div class="container">
     <div class="family" id="family" role="list" aria-label={t('产品系列','Product family')}>
       {products.map((p,i)=><div role="listitem">
-        <div class="family-role">{en?p.roleEn:p.role}
+        <div class="family-role">{i<2?t('版本','Edition'):i<4?t('配套工具','Tool'):t('服务','Service')} · {en?p.roleEn:p.role}
           <span class:list={{planned:p.status==='planned'}}>{p.status==='planned'?t('规划中','Planned'):t('开发中','In development')}</span>
         </div>
         <h2>{i<2?<a href={base+(i?'enterprise/':'education/')}>{p.name} →</a>:p.name}</h2>

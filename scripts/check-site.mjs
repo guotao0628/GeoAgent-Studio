@@ -1,3 +1,4 @@
+import './ts-guard.mjs'
 // Run after an Astro build, with either the local or GitHub Pages base path.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -206,7 +207,7 @@ for (const path of pages) {
   assert.equal(current.length, 1, path);
   assert.ok(current[0][0].includes('href="' + new URL(preferred).pathname + '"'), path);
   assert.ok(footer.includes('v' + version), path);
-  const destinations=['GeoAgentNEXT/'+(en?'en.html':''),'EonLociDB-website/'+(en?'en/':''),'EonLociMap-website/'+(en?'?lang=en':'')].map(slug=>'https://guotao0628.github.io/'+slug);
+  const destinations=['GeoAgentNEXT/'+(en?'en.html':''),'EonLociDB-website/'+(en?'en/':''),'EonLociMap-website/'+(en?'en/':'')].map(slug=>'https://guotao0628.github.io/'+slug);
   for(const href of destinations)for(const part of [navigation,footer]){
     const matches=(part.match(/<a [^>]+>/g)??[]).filter(tag=>tag.includes('href="'+href+'"'));
     assert.equal(matches.length,1,path+' '+href);

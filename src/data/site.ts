@@ -12,7 +12,7 @@ export const siteMeta = {
   siteUrl: 'https://guotao0628.github.io',
   bookTitle: '地理时空大模型导论',
   bookTitleEn: 'Introduction to Geospatial Foundation Models',
-  version: '0.12.1',
+  version: '0.13.0',
   updatedAt: '2026-12-30',
   contact: 'guotao3s@163.com',
   copyright: 'Copyright © 2026 Wang Xuegong, Guo Tao and Bai Jie. All rights reserved.',

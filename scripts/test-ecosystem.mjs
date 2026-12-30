@@ -23,7 +23,7 @@ try{
   for(const lang of ['','en/']){
     const url=base+lang;
     const external=database+lang;
-    const map='https://guotao0628.github.io/EonLociMap-website/'+(lang?'?lang=en':'');
+    const map='https://guotao0628.github.io/EonLociMap-website/'+(lang?'en/':'');
     const portal='https://guotao0628.github.io/GeoAgentNEXT/'+(lang?'en.html':'');
     for(const [width,height] of [[320,568],[390,844],[568,320],[844,390],[768,1024],[981,720],[1280,720],[1440,900]]){
       const id=(lang?'en':'zh')+width;

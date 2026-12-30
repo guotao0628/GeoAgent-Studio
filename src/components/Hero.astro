@@ -10,7 +10,7 @@ const scenes = en ? ['Terrain', 'Spatial networks', 'Map layers'] : ['遥感地�
   <div class="portal-hero-background" aria-hidden="true">
     {images.map((src, index) => (
       <img class="portal-hero-background-image" alt="" width="1672" height="941"
-        src={index === 0 ? src : undefined} data-src={src} data-active={index === 0 ? 'true' : 'false'}
+        srcset={index===0?import.meta.env.BASE_URL+"images/terrain-small.webp 800w, "+src+" 1672w":undefined} sizes="100vw" src={index === 0 ? src : undefined} data-src={src} data-active={index === 0 ? 'true' : 'false'}
         fetchpriority={index === 0 ? 'high' : 'low'} decoding={index === 0 ? 'auto' : 'async'} />
     ))}
   </div>
