@@ -8,8 +8,8 @@ export function getStaticPaths() {
 }
 
 // Compile one self-contained screen for thumbnails, fullscreen, and direct links.
-/** @type {import('astro').APIRoute} */
-export const GET = ({params}) => {
+export const GET: import('astro').APIRoute = ({params}) => {
+  if(!params.screen)return new Response(null,{status:404});
   const id = params.screen.slice('education-'.length);
   const source = id === 'workspace' ? 'studio-concept' : id;
   const panel = readFileSync('brand/screens/' + source + '.webp').toString('base64');

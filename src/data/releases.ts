@@ -1,5 +1,11 @@
 export const releases = [
   {
+    version:'0.12.1', date:'2026-12-30', status:'development',
+    title:'双语错误页与概念图维护',titleEn:'Bilingual error pages and concept images',
+    notes:['使用 TypeScript 检查错误页的语言跳转与概念图生成，保留已有网址。'],
+    notesEn:['TypeScript now checks error-page navigation and concept image generation. Existing URLs are unchanged.'],
+  },
+  {
     version:'0.12.0', date:'2026-12-30', status:'development',
     title:'三款产品的用途与发行状态',titleEn:'Three products and their availability',
     notes:['从产品生态菜单、搜索和页脚访问 GeoAgentNEXT、EonLociDB 和 EonLociMap，跨站浏览时保留当前语言。','在产品生态页对比时空数据管理、地图展示与地理分析的用途。GeoAgentBuddy 仍在开发中。'],
