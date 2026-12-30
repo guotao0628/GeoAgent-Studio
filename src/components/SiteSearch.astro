@@ -1,5 +1,5 @@
 ---
-import {aliases} from '../data/ecosystem';
+import {destinations} from '../data/ecosystem';
 import { sectionNames, sections, sectionsEn } from '../data/sections';
 import {getVolumes,engineeringStages} from '../data/announcements';
 import { products, siteMeta } from '../data/site';
@@ -42,9 +42,11 @@ entries.push({
     <h2>{en ? 'Matching pages' : '匹配页面'}</h2>
     <div id="search-results" class="search-results" data-family={JSON.stringify(products.slice(2).map(p=>p.name.toLowerCase()))}>
       <p role="status" id="search-empty" hidden>{en ? 'No results. Try another keyword.' : '没有找到相关内容，请换个关键词。'}</p>
-      <a class="search-result" data-search-path="eonlocidb" data-search-item="EonLociDB" data-aliases={encodeURIComponent(JSON.stringify(aliases))} href={siteMeta.eonLociUrl} target="_blank" rel="noopener noreferrer">
-        <span>{en?'External site':'外部官网'}</span><div><h3>EonLociDB</h3><p>{en?'Spatiotemporal database for agents':'时空智能体数据库'}</p></div><b aria-hidden="true">↗</b>
-      </a>
+      {destinations(en).map(({logo,name,url,aliases,category})=>(
+        <a class="search-result" data-search-path={logo} data-search-item={name+' '+category} data-aliases={encodeURIComponent(JSON.stringify(aliases))} href={url} target="_blank" rel="noopener noreferrer">
+          <span>{en?'External site':'外部官网'}</span><div><h3>{name}</h3><p>{category}</p></div><b aria-hidden="true">↗</b>
+        </a>
+      ))}
       {entries.map(({path, title, description, keywords}) => (
         <a class="search-result" data-search-path={path} data-search-item={title + ' ' + description + ' ' + keywords} href={base + path + '/'}>
           <span>{en ? 'Page' : '站内页面'}</span>
@@ -55,8 +57,12 @@ entries.push({
   </div>
 </section>
 <script>
-  const aliases:string[]=JSON.parse(decodeURIComponent(document.querySelector<HTMLElement>('[data-aliases]')!.dataset.aliases!));
-  document.querySelector<HTMLElement>('[data-search-path="eonlocidb"]')!.dataset.searchItem=aliases.join(' ');
+  const aliases=new Map<HTMLElement,string[]>();
+  for(const item of document.querySelectorAll<HTMLElement>('[data-aliases]')){
+    const terms:string[]=JSON.parse(decodeURIComponent(item.dataset.aliases!));
+    aliases.set(item,terms);
+    item.dataset.searchItem+=' '+terms.join(' ');
+  }
   const input = document.querySelector<HTMLInputElement>('#site-search')!;
   const empty = document.querySelector<HTMLElement>('#search-empty')!;
   const items = [...document.querySelectorAll<HTMLAnchorElement>('[data-search-item]')];
@@ -69,7 +75,7 @@ entries.push({
       const text=normalize(item.dataset.searchItem!);
       const title=normalize(item.querySelector('h3')!.textContent!);
       item.hidden=!terms.every(term=>text.includes(term));
-      return {item,rank: !query?0:item.dataset.searchPath==='eonlocidb'&&aliases.some(a=>normalize(a)===query)?5:item.dataset.searchPath==='editions' && family.includes(query)?4:title===query?3:title.includes(query)?2:
+      return {item,rank: !query?0:aliases.get(item)?.some(a=>normalize(a)===query)?5:item.dataset.searchPath==='editions' && family.includes(query)?4:title===query?3:title.includes(query)?2:
         text.includes(query)?1:0};
     });
     empty.parentElement!.append(...ranked.sort((a,b)=>b.rank-a.rank).map(row=>row.item));

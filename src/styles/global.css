@@ -611,8 +611,9 @@ html:has(#cover-reader[open]){overflow:hidden}
 
 .eco-direct,.portal-nav-links .eco-direct,.portal-nav-group>div a.eco-direct{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:#87f1cf}
 .eco-direct:hover,.eco-direct:focus-visible{color:white;text-decoration:underline}
-@media(min-width:981px){.portal-nav-links>.eco-direct{display:none}}
-@media(max-width:980px){.portal-nav-links>.eco-direct{height:auto;padding:8px 14px}}
+.portal-nav-group:has([data-nav="ecosystem"])>div a.eco-direct{display:flex;min-height:46px}
+.portal-nav .lang-link,.portal-nav-menu{min-height:44px}
+@media(min-width:981px){.portal-nav-group:has([data-nav="ecosystem"])>div{left:auto;right:-16px}}
 .portal-nav-group>div{max-height:calc(100dvh - 100px);overflow-y:auto}
 
 img.pending{background:linear-gradient(120deg,#123852,#185054);opacity:.45;transition:opacity .25s}

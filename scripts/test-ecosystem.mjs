@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base='https://guotao0628.github.io/GeoAgent-Studio/';
-const external='https://guotao0628.github.io/EonLociDB-website/';
+const database='https://guotao0628.github.io/EonLociDB-website/';
 const live=process.env.LIVE_SITE==='1';
 const dir='test-results/'+(live?'live':'local');
 mkdirSync(dir,{recursive:true});
@@ -22,25 +22,41 @@ try{
   const check=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url()+' overflow');
   for(const lang of ['','en/']){
     const url=base+lang;
+    const external=database+lang;
+    const map='https://guotao0628.github.io/EonLociMap-website/'+(lang?'?lang=en':'');
+    const portal='https://guotao0628.github.io/GeoAgentNEXT/'+(lang?'en.html':'');
     for(const [width,height] of [[320,568],[390,844],[568,320],[844,390],[768,1024],[981,720],[1280,720],[1440,900]]){
       const id=(lang?'en':'zh')+width;
       await p.setViewportSize({width,height});
       assert.equal((await p.goto(url)).status(),200);
       await check();
-      const hero=el('.portal-hero .eco-direct');
+      const hero=el('.portal-hero [data-site=db]');
       const box=await hero.boundingBox();
       await p.screenshot({path:dir+'/'+id+'.png'});
       console.log(id,Math.round(box.y+box.height),await p.evaluate(()=>document.documentElement.scrollHeight));
       assert.ok(box.height>=44 && box.y+box.height<=height,id+' hero');
       assert.equal(await hero.getAttribute('href'),external);
+      const mapping=el('.portal-hero [data-site=map]');
+      assert.equal(await mapping.getAttribute('href'),map);
+      const second=await mapping.boundingBox();
+      assert.ok(second.height>=44 && second.y+second.height<=height,id+' map '+JSON.stringify(second));
+      assert.equal((await el('.lang-link').innerText()).trim(),lang?'中文':'EN');
       assert.equal(await el('.entry:visible').count(),width<=740?1:3);
       if(width<=980){
         await el('.portal-nav-menu').click();
-        assert.ok(await el('#portal-navigation > .eco-direct').isVisible());
+        assert.ok(await el('#portal-navigation').isVisible());
       }
       await el('[data-nav="ecosystem"]').click();
-      assert.equal(await el('details[open] .eco-direct').getAttribute('href'),external);
+      for(const [id,href] of Object.entries({portal,db:external,map,buddy:url})){
+        const link=el('details[open] [data-site='+id+']');
+        assert.equal(await link.evaluate(a=>a.href),href);
+        await link.scrollIntoViewIfNeeded();
+        const rect=await link.boundingBox();
+        assert.ok(rect.height>=44&&rect.x>=0&&rect.x+rect.width<=width,id+' menu');
+        if(id!=='buddy')assert.equal(await el('footer [data-site='+id+']').getAttribute('href'),href);
+      }
       await p.keyboard.press('Escape');
+      assert.equal(await el('#portal-navigation details[open]').count(),0);
       if(width===390||width===1440){
         await el('#ecosystem').screenshot({path:dir+'/'+id+'-cards.png'});
       }
@@ -67,14 +83,18 @@ try{
         assert.equal(await current(),'volume-02');
       }
       await p.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
-      const footer=await el('.related-site').boundingBox();
-      assert.ok(footer.height>=44 && footer.y>=65 && footer.y+footer.height<=height+1,id+' footer '+JSON.stringify(footer));
+      for(const link of await el('footer [data-site]').all()){
+        await link.evaluate(a=>a.scrollIntoView({block:'center'}));
+        const footer=await link.boundingBox();
+        assert.ok(footer.height>=44 && footer.y>=55 && footer.y+footer.height<=height+1,id+' footer '+JSON.stringify(footer));
+      }
       await p.goto(url+'ecosystem/');
       await check();
-      assert.equal(await el('.partners a').count(),2);
-      assert.equal(await el('.partners a').last().getAttribute('href'),external);
-      if(live&&width===390&&!lang){
-        const [popup]=await Promise.all([c.waitForEvent('page'),el('.partners a').last().click()]);
+      assert.equal(await el('.partners a').count(),3);
+      assert.equal(await el('.partners a').first().getAttribute('href'),external);
+      assert.equal(await el('.partners a').nth(1).getAttribute('href'),map);
+      if(live&&width===390){
+        const [popup]=await Promise.all([c.waitForEvent('page'),el('.partners a').first().click()]);
         await popup.waitForLoadState();
         assert.equal(popup.url(),external);
         assert.match(await popup.title(),/EonLociDB/i);
@@ -82,6 +102,10 @@ try{
       }
     }
     await p.goto(url+'search/');
+    for(const [query,href] of [['GeoAgentNEXT',portal],['地图引擎',map],['EonLociMap',map],['Mapping library',map]]){
+      await el('#site-search').fill(query);
+      assert.equal(await el('.search-result:visible').first().getAttribute('href'),href,query);
+    }
     for(const key of ['EonLociDB','EonLoci','时空数据库','智能体数据库','时空智能体数据库','时空数据管理','Spatiotemporal Database']){
       await el('#site-search').fill(key);
       assert.equal(await el('.search-result:visible').first().getAttribute('href'),external,key);

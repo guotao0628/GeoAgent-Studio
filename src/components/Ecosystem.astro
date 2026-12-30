@@ -8,12 +8,12 @@ const base=root+(en?'en/':'');
 {!detail && <><span class="eyebrow">{en?'Product ecosystem':'产品生态'}</span>
 <h2>{en?'From observations to analysis':'从时空观测到地理分析'}</h2></>}
 <div class="partners">
-  {products(en).map(({name,logo,category,description,url},i)=>
-    <a href={i?url:base+'software/'} target={i?'_blank':undefined} rel={i?'noopener noreferrer':undefined}>
+  {products(en).map(({name,logo,category,description,url,status,external})=>
+    <a href={external?url:base+'software/'} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}>
       <div><img width="42" height="42" src={root+'brand/'+logo+'.svg'} alt=""/>{name}</div>
       <Heading class="category">{category}</Heading>
-      <p>{description}</p>
-      <strong>{i?(en?'Visit EonLociDB ↗':'访问 EonLociDB 官网 ↗'):(en?'Explore the workbench →':'了解工作台 →')}</strong>
+      <small>{status}</small><p>{description}</p>
+      <strong>{external?(en?'Visit '+name+' ↗':'访问 '+name+' 官网 ↗'):(en?'Explore the workbench →':'了解工作台 →')}</strong>
     </a>)}
 </div>
 {detail ? <article>
@@ -24,15 +24,17 @@ const base=root+(en?'en/':'');
     <li>{en?'Check the original records. Choose images taken at similar water levels and record the source IDs.':'核对原始记录，选取水位相近的两期影像，记下来源编号。'}</li>
     <li>{en?'In GeoAgentBuddy, align the images, compare shorelines and repeat the analysis with a different threshold.':'在 GeoAgentBuddy 中对齐影像，比较岸线位置，调整水体识别阈值后重复分析，检查结论是否稳定。'}</li>
   </ol>
-  <p>{en?'The products are independent. This example assumes manual source checks. No direct connector has been released.':'两个产品各自独立。以上为设想示例，资料由使用者手动核对，尚未发布直连功能。'}</p>
+  <p>{en?'This example focuses on EonLociDB and GeoAgentBuddy. This example assumes manual source checks. No direct connector has been released.':'本例聚焦 EonLociDB 与 GeoAgentBuddy 的分工。以上为设想示例，资料由使用者手动核对，尚未发布直连功能。'}</p>
   <a class="text-action" href={base+'applications/'}>{en?'Explore applications':'查看应用场景'} →</a>
-</article> : <a class="text-action" href={base+'ecosystem/'}>{en?'Explore the ecosystem and riverbank example':'了解双产品分工与河岸监测示例'} →</a>}
+</article> : <a class="text-action" href={base+'ecosystem/'}>{en?'Explore the ecosystem and riverbank example':'查看产品分工与河岸监测示例'} →</a>}
 <style>
-  .partners{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
-  .partners a{--accent:#8ed5ff;display:flex;flex-direction:column;align-items:start;border:1px solid #315975;background:linear-gradient(115deg,#112f49,#0a2034);border-radius:18px;padding:clamp(20px,3vw,38px)}
-  .partners a+a{--accent:#76ebcd;border-color:#22645f;background:linear-gradient(115deg,#0e383b,#092534)}
+  .partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:24px 0}
+  .partners a{--accent:#8ed5ff;display:flex;flex-direction:column;align-items:start;border:1px solid #315975;background:linear-gradient(115deg,#112f49,#0a2034);border-radius:18px;padding:clamp(16px,2vw,28px)}
+  .partners a:first-child{--accent:#76ebcd;border-color:#22645f;background:linear-gradient(115deg,#0e383b,#092534)}
+  .partners a:last-child{--accent:#c4b9ff;border-color:#524a84;background:linear-gradient(115deg,#242947,#10243b)}
+  .partners small{color:var(--accent);margin-top:10px;font-weight:600}
   .partners a:is(:hover,:focus-visible){border-color:var(--accent)}
-  .partners div{display:flex;align-items:center;gap:12px;font-size:clamp(1.13rem,2.2vw,1.85rem);font-weight:750;color:white}
+  .partners div{display:flex;align-items:center;gap:12px;font-size:clamp(1.13rem,1.85vw,1.55rem);font-weight:750;color:white}
   .partners .category{font-size:1.15rem}
   .partners .category,.partners strong{color:var(--accent);margin:16px 0 0}
   .partners strong{margin-top:auto}
@@ -40,5 +42,5 @@ const base=root+(en?'en/':'');
   article{margin-top:48px;max-width:52rem}
   ol{padding-left:1.5rem;list-style:decimal}
   li::marker{color:var(--mint)}
-  @media(max-width:740px){.partners{grid-template-columns:1fr;gap:12px}.partners img{width:32px;height:32px}.partners .category{font-size:1rem;margin-top:10px}.partners p{font-size:.92rem;margin-bottom:10px}}
+  @media(max-width:960px){.partners{grid-template-columns:1fr;gap:12px}.partners img{width:32px;height:32px}.partners .category{font-size:1rem;margin-top:10px}.partners p{font-size:.92rem;margin-bottom:10px}}
 </style>

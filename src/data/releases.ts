@@ -1,5 +1,11 @@
 export const releases = [
   {
+    version:'0.12.0', date:'2026-12-30', status:'development',
+    title:'三款产品的用途与发行状态',titleEn:'Three products and their availability',
+    notes:['从产品生态菜单、搜索和页脚访问 GeoAgentNEXT、EonLociDB 和 EonLociMap，跨站浏览时保留当前语言。','在产品生态页对比时空数据管理、地图展示与地理分析的用途。GeoAgentBuddy 仍在开发中。'],
+    notesEn:['Open GeoAgentNEXT, EonLociDB and EonLociMap in your current language from the ecosystem menu, search or footer.','Compare data management, mapping and geospatial analysis on the ecosystem page. GeoAgentBuddy remains in development.'],
+  },
+  {
     version:'0.11.0', date:'2026-12-29', status:'development',
     title:'双产品生态与移动端首页',titleEn:'Product ecosystem and mobile homepage',
     notes:['从首屏、导航和搜索直达 EonLociDB 官网，了解两个产品在河岸监测中的分工。','手机首页可滑动切换三本书，精选场景可进入完整案例列表。'],

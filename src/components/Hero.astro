@@ -24,7 +24,7 @@ const scenes = en ? ['Terrain', 'Spatial networks', 'Map layers'] : ['遥感地�
       <a class="button button-ghost" href={base + 'screens/'}><Icon name="grid" size={16} />{en ? <><span class="wide-label">Concept screens</span><span class="short-label">Screens</span></> : '概念界面'}</a>
       <a class="hero-books" href={base + 'books/'}>{en ? 'Books' : '系列图书'} <Icon name="arrow" size={16} /></a>
     </div>
-    <EcoLink {en}/>
+    <div class="hero-family"><EcoLink {en} id="db"/><EcoLink {en} id="map"/></div>
   </div>
   <div class="container hero-controls" role="group" aria-label={en ? 'Background images' : '背景底图'} hidden>
     <span class="scene-name">{scenes[0]}</span>

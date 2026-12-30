@@ -1,8 +1,16 @@
 ---
-import { siteMeta } from '../data/site';
-const {en,compact=false}=Astro.props;
+import {destination} from '../data/ecosystem';
+interface Props {en:boolean; id:'portal'|'db'|'map'|'buddy'}
+const {en,id}=Astro.props;
+const {name,logo,url,external}=destination(id,en);
+const root=import.meta.env.BASE_URL;
 ---
-<a class="eco-direct" href={siteMeta.eonLociUrl} target="_blank" rel="noopener noreferrer" title={en?'Open in a new tab':'在新标签页打开'}>
-  <img src={import.meta.env.BASE_URL+'brand/eonlocidb.svg'} width="24" height="24" alt=""/>
-  <strong>EonLociDB</strong>{!compact && <span>· {en?'Database for agents':'时空智能体数据库'}</span>} ↗
+<a class="eco-direct" data-site={id} href={external?url:root+(en?'en/':'')} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}
+   title={external?(en?'Open in a new tab':'在新标签页打开'):undefined}>
+  <img src={root+'brand/'+logo+'.svg'} width="24" height="24" alt=""/>
+  <strong>{id==='portal'?<>GeoAgent<sup>NEXT</sup></>:name}</strong>{external && <span aria-hidden="true">↗</span>}
 </a>
+<style>
+  sup{font-size:.65em;vertical-align:super;line-height:0;margin-left:2px}
+  .eco-direct{white-space:nowrap}
+</style>

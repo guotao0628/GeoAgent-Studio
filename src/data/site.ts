@@ -10,11 +10,10 @@ export const products = [
 export const siteMeta = {
   name: 'GeoAgentBuddy',
   siteUrl: 'https://guotao0628.github.io',
-  eonLociUrl: 'https://guotao0628.github.io/EonLociDB-website/',
   bookTitle: '地理时空大模型导论',
   bookTitleEn: 'Introduction to Geospatial Foundation Models',
-  version: '0.11.0',
-  updatedAt: '2026-12-29',
+  version: '0.12.0',
+  updatedAt: '2026-12-30',
   contact: 'guotao3s@163.com',
   copyright: 'Copyright © 2026 Wang Xuegong, Guo Tao and Bai Jie. All rights reserved.',
   copyrightZh: '© 2026 王学恭、郭涛、白洁。保留所有权利。',

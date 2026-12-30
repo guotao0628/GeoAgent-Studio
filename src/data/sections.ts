@@ -1,7 +1,7 @@
 import { getVolumes } from './announcements';
 const zhBooks=getVolumes(false), enBooks=getVolumes(true);
 export const sections = {
-  ecosystem: ['产品生态','GeoAgentBuddy × EonLociDB','GeoAgentBuddy 负责设计与复核地理分析，EonLociDB 面向时空观测的管理与检索。'],
+  ecosystem: ['产品生态','从时空数据到地理分析','用 EonLociDB 管理观测记录，用 EonLociMap 展示地图。GeoAgentBuddy 面向地理分析实验的设计与复核。'],
   agents: ["地理智能体","了解产品","从地图提问到多智能体协作，探索如何编排、审阅和复用地理分析流程。"],
   geoai: ["大模型与 GeoAI","了解产品","结合地理时空大模型、遥感影像和现场观测，设计可比较的模型实验。"],
   education: ["GeoAgentBuddy Education","免费教育版","面向本科生、研究生、教师与个人研究者，在统一工作区开展离线实验。"],
@@ -35,7 +35,7 @@ export type Section = keyof typeof sections;
 export const sectionNames = Object.keys(sections) as Section[];
 
 export const sectionsEn = {
-  ecosystem: ['Product ecosystem','GeoAgentBuddy × EonLociDB','Design and review spatial analysis with GeoAgentBuddy. Organize and retrieve observations with EonLociDB.'],
+  ecosystem: ['Product ecosystem','From spatial data to analysis','Manage observations with EonLociDB and display maps with EonLociMap. GeoAgentBuddy is designed for planning and reviewing geospatial experiments.'],
   agents: ["Geographic agents","Product","Explore how to plan, review and reuse map-based work with one or more agents."],
   geoai: ["Models and GeoAI","Product","Design comparable experiments with geospatial foundation models, imagery and field observations."],
   education: ["GeoAgentBuddy Education","Education","An offline workspace for undergraduates, graduate students, educators and individual researchers."],

@@ -1,0 +1,55 @@
+{
+  "portal": {
+    "name": "GeoAgentNEXT",
+    "logo": "geoagentnext",
+    "zh": "https://guotao0628.github.io/GeoAgentNEXT/",
+    "en": "https://guotao0628.github.io/GeoAgentNEXT/en.html",
+    "category": {
+      "zh": "地理空间基础软件与智能技术",
+      "en": "Geospatial Software and Intelligence"
+    },
+    "status": null
+  },
+  "db": {
+    "name": "EonLociDB",
+    "logo": "eonlocidb",
+    "zh": "https://guotao0628.github.io/EonLociDB-website/",
+    "en": "https://guotao0628.github.io/EonLociDB-website/en/",
+    "category": {
+      "zh": "时空智能体数据库",
+      "en": "Spatiotemporal Database for AI Agents"
+    },
+    "status": {
+      "zh": "单机 CLI 正式版",
+      "en": "Stable local CLI"
+    }
+  },
+  "map": {
+    "name": "EonLociMap",
+    "logo": "eonlocimap",
+    "zh": "https://guotao0628.github.io/EonLociMap-website/",
+    "en": "https://guotao0628.github.io/EonLociMap-website/?lang=en",
+    "category": {
+      "zh": "二三维一体化前端底层库",
+      "en": "Unified 2D and 3D Mapping Library"
+    },
+    "status": {
+      "zh": "二维预览版",
+      "en": "2D preview"
+    }
+  },
+  "buddy": {
+    "name": "GeoAgentBuddy",
+    "logo": "geoagent-mark",
+    "zh": "https://guotao0628.github.io/GeoAgent-Studio/",
+    "en": "https://guotao0628.github.io/GeoAgent-Studio/en/",
+    "category": {
+      "zh": "地理时空大模型与智能体工作台",
+      "en": "Workbench for Geospatial Models and Agents"
+    },
+    "status": {
+      "zh": "开发中 · 暂未发布",
+      "en": "In development · Not yet released"
+    }
+  }
+}

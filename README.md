@@ -99,7 +99,7 @@ SITE_ORIGIN=https://guotao0628.github.io
 
 ### 版本上传规约
 
-当前官网版本为 **0.11.0**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致。GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
+当前官网版本为 **0.12.0**。每次向 `main` 上传代码，都必须在同一提交中递增 `package.json` 的 `version` 和 `src/data/site.ts` 的 `siteMeta.version`，并同步检查 `updatedAt` 与公开版本记录。`pnpm version:check` 会校验两处版本一致。GitHub Actions 还会校验新版本高于上一个提交，否则阻止发布。详细规则见 [PUBLIC_CONTENT_POLICY.md](PUBLIC_CONTENT_POLICY.md)。
 
 ## 目录校对
 
@@ -113,6 +113,6 @@ SITE_ORIGIN=https://guotao0628.github.io
 
 ## 产品生态与回归检查
 
-中英文生态页位于 `ecosystem/` 和 `en/ecosystem/`。产品用途与检索别名由 `src/data/ecosystem.ts` 维护，外站地址来自 `siteMeta.eonLociUrl`。EonLociDB 独立于 GeoAgentBuddy 产品系列。案例仅展示两个产品的分工，发布连接能力前须另行核实。后续可由 EonLociDB 官网在相关产品区回链至本页，双方独立维护版本、许可与发行状态。
+中英文生态页位于 `ecosystem/` 和 `en/ecosystem/`。导航、页脚、搜索与产品卡片使用 `src/data/family.json` 中的双语地址与产品状态。更新时核对 GeoAgentNEXT 的品牌注册表和图标。三款产品独立发行、独立授权。河岸监测示例描述 EonLociDB 和 GeoAgentBuddy 的分工，尚未发布直连功能。
 
 以 Pages 路径构建后，在可解析 Playwright 的环境执行 `node scripts/test-ecosystem.mjs`。可用 PLAYWRIGHT_MODULE 指定模块路径，BROWSER_CHANNEL 指定浏览器通道。默认测试本地 dist，LIVE_SITE=1 时检查线上站点及外部新标签页。GitHub Actions 每周和手动运行线上检查，保存中英文八档视口截图供视觉比较，独立于发布流程。

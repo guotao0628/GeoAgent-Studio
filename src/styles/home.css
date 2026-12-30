@@ -155,3 +155,10 @@
  .portal-hero-actions,.hero-inner-copy .eco-direct{margin-top:8px}
  .hero-controls:not([hidden]){bottom:4px}
 }
+
+.hero-family{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:400px),(max-height:400px){
+ .hero-family{gap:6px}
+ .hero-family .eco-direct{padding:4px 6px;font-size:.76rem;gap:4px}
+ .hero-family img{width:19px;height:19px}
+}

@@ -134,7 +134,7 @@ const base = import.meta.env.BASE_URL + (en ? 'en/' : '');
   {section === 'search' && <SiteSearch {en} />}
   {section === 'updates' && <PublicRoadmap {en} />}
   {['download', 'downloads'].includes(section) && <ReleaseStatus {en} />}
-  {['architecture','resources','applications'].includes(section) && <div class="container" style="padding-block:28px"><a class="text-action" href={base+'ecosystem/'}>{t('产品生态','Ecosystem')} · GeoAgentBuddy × EonLociDB →</a></div>}
+  {['architecture','resources','applications'].includes(section) && <div class="container" style="padding-block:28px"><a class="text-action" href={base+'ecosystem/'}>{t('产品生态','Ecosystem')} · EonLociDB · EonLociMap · GeoAgentBuddy →</a></div>}
 </PortalPage>
 
 <style>

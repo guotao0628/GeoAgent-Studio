@@ -89,13 +89,17 @@ for (const prefix of ['', 'en/']) {
 for (const path of files) {
   if (!/\.(html|js|json|xml|svg|txt|css)$/i.test(path)) continue;
   const text = read(path);
-  if (path.startsWith('en/')) assert.ok(!/\p{Script=Han}/u.test(text), 'Chinese in English output: ' + path);
+  if (path.startsWith('en/')) assert.ok(!/\p{Script=Han}/u.test(text.replace(/<a class="lang-link"[^>]*>[^<]*(?:<svg[\s\S]*?<\/svg>)?\s*<span lang="zh-CN"[^>]*>中文<\/span>\s*<\/a>/, '')), 'Chinese in English output: ' + path);
   let rest = bookRemainders.get(path) ?? normalizeSpaces(text);
   if(path.endsWith('.html') && rest.includes('<footer')){
     const credit=path.startsWith('en/')?'Copyright © 2026 Wang Xuegong, Guo Tao and Bai Jie. All rights reserved.':'© 2026 王学恭、郭涛、白洁。保留所有权利。';
     const mark=rest.match(/<footer\b[\s\S]*?<span class="software-credit"[^>]*>([^<]+)<\/span>/);
     assert.equal(mark?.[1],credit,path);
-    rest=rest.replace(mark[0],()=>mark[0].replace(credit,''));
+    const maintainer=path.startsWith('en/')?'Website maintainer Guo Tao':'官网维护者 郭涛';
+    const signature=rest.match(/<footer\b[\s\S]*?<span class="maintainer"[^>]*>([^<]+)<\/span>/);
+    assert.equal(signature?.[1],maintainer,path);
+    rest=rest.replace(signature[0],()=>signature[0].replace(maintainer,''));
+    rest=rest.replace(mark[0].replace(maintainer,''),()=>mark[0].replace(maintainer,'').replace(credit,''));
   }
   assert.ok(!limited.some(value => rest.includes(value)), 'Unexpected book details in ' + path);
 }
@@ -202,9 +206,12 @@ for (const path of pages) {
   assert.equal(current.length, 1, path);
   assert.ok(current[0][0].includes('href="' + new URL(preferred).pathname + '"'), path);
   assert.ok(footer.includes('v' + version), path);
-  const related = footer.match(/<a [^>]*href="https:\/\/guotao0628\.github\.io\/EonLociDB-website\/"[^>]*>/g) ?? [];
-  assert.equal(related.length, 1, path);
-  assert.ok(related[0].includes('target="_blank"') && related[0].includes('rel="noopener noreferrer"'),path);
+  const destinations=['GeoAgentNEXT/'+(en?'en.html':''),'EonLociDB-website/'+(en?'en/':''),'EonLociMap-website/'+(en?'?lang=en':'')].map(slug=>'https://guotao0628.github.io/'+slug);
+  for(const href of destinations)for(const part of [navigation,footer]){
+    const matches=(part.match(/<a [^>]+>/g)??[]).filter(tag=>tag.includes('href="'+href+'"'));
+    assert.equal(matches.length,1,path+' '+href);
+    assert.ok(matches[0].includes('target="_blank"')&&matches[0].includes('rel="noopener noreferrer"'),path);
+  }
   assert.ok(footer.includes('href="' + localePath + 'rss.xml"'), path);
   assert.ok(footer.includes('href="' + localePath + 'updates/#history"'), path);
   assert.match(footer, /href="mailto:[^"]+"/);
@@ -223,7 +230,7 @@ for (const path of pages) {
   for (const [, ref] of html.matchAll(/\s(?:href|src|data-src)="([^"]+)"/g)) {
     const target = new URL(ref, url);
     // Separate GitHub Pages project on the same host.
-    if (ref === 'https://guotao0628.github.io/EonLociDB-website/') continue;
+    if (destinations.includes(ref)) continue;
     if (target.origin !== root.origin) continue;
     assert.ok(target.pathname.startsWith(root.pathname), path + ' escapes site base: ' + ref);
     const file = target.pathname.slice(root.pathname.length) + (target.pathname.endsWith('/') ? 'index.html' : '');
@@ -259,7 +266,7 @@ for (const lang of ['', 'en/']) {
   assert.ok(home.indexOf('id="book"')<home.indexOf('id="features"'));
   assert.ok(home.indexOf('id="ecosystem"')>home.indexOf('id="software"') && home.indexOf('id="ecosystem"')<home.indexOf('id="book"'));
   assert.ok(home.match(/<section class="portal-hero"[\s\S]*?<\/section>/)?.[0].includes('EonLociDB-website/'));
-  assert.equal(page('ecosystem').match(/"@type":"SoftwareApplication"/g)?.length,2);
+  assert.equal(page('ecosystem').match(/"@type":"SoftwareApplication"/g)?.length,3);
   assert.ok(page('search').includes('data-search-path="eonlocidb"'));
   const entry=page('search').match(/data-search-path="gis-agents" data-search-item="([^"]+)"/)?.[1];
   for(const term of lang?['Requirements analysis','Architecture design','Coding','Software testing','Quality assessment','Deployment and operations']:['需求分析','架构设计','代码编写','软件测试','质量评估','部署运维']){

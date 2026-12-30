@@ -1,5 +1,6 @@
 ---
 import { siteMeta } from '../data/site';
+import EcoLink from './EcoLink.astro';
 import Icon from './Icon.astro';
 
 interface Props { en: boolean }
@@ -46,6 +47,7 @@ const columns = [
       <div id="contact" class="footer-contact">
         <h2>{en ? 'Contact' : '联系与反馈'}</h2>
         <a href={base + 'about/'}>{en ? 'About GeoAgentBuddy' : '关于 GeoAgentBuddy'}</a>
+        <span class="maintainer">{en?'Website maintainer Guo Tao':'官网维护者 郭涛'}</span>
         <a href={'mailto:' + siteMeta.contact}><Icon name="mail" size={16} />{siteMeta.contact}</a>
         <a href={siteMeta.githubIssuesUrl}><Icon name="feedback" size={16} />{en ? 'Send feedback' : '提交反馈'}</a>
         <a href={siteMeta.githubRepoUrl}><Icon name="external" size={16} />{en ? 'Website on GitHub' : '官网 GitHub 仓库'}</a>
@@ -55,10 +57,7 @@ const columns = [
       <div class="rights"><span class="software-credit">{en ? siteMeta.copyrightEn : siteMeta.copyrightZh}</span>
         <p>{en?siteMeta.termsEn:siteMeta.termsZh}</p>
       </div>
-      <a class="related-site" href={siteMeta.eonLociUrl} target="_blank" rel="noopener noreferrer"
-            aria-label={en ? 'EonLociDB · Spatiotemporal database for agents (opens in a new tab)' : 'EonLociDB · 时空智能体数据库（在新标签页打开）'}>
-            EonLociDB <Icon name="external" size={15} />
-          </a>
+      <div class="related-sites"><EcoLink {en} id="portal"/><EcoLink {en} id="db"/><EcoLink {en} id="map"/></div>
       <a href={base + 'license/'}>{en ? 'Copyright and license' : '版权与许可'}</a>
       <a class="footer-version" href={base + 'updates/#history'}>{en ? 'Website v' : '官网 v'}{siteMeta.version} · <time datetime={siteMeta.updatedAt}>{siteMeta.updatedAt}</time></a>
       <a class="back-top" href="#top" aria-label={en ? 'Back to top' : '返回顶部'}><Icon name="up" /></a>
@@ -79,7 +78,7 @@ const columns = [
   .footer-columns a, .footer-contact span { display: inline-flex; gap: 9px; align-items: center; min-height: 34px; }
   .brand { font-size: 1.27rem; color: white; line-height: 1.2; }
   .footer-identity p { margin: 14px 0; max-width: 28ch; line-height: 1.75; text-wrap: balance; }
-  .related-site, .subscribe, .footer-contact :global(svg) { color: #60d6c2; }
+  .subscribe, .footer-contact :global(svg) { color: #60d6c2; }
   .footer-legal { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 26px; padding: 20px 0; color: #9db4c7; font-size: .83rem; border-top: 1px solid #1d394d; }
   .rights{flex-basis:100%;line-height:1.7}.rights p{margin:5px 0;color:#aabdd1;max-width:96ch}.software-credit{color:#d0e0eb}
   .footer-version { margin-left: auto; font-variant-numeric: tabular-nums; }
@@ -102,6 +101,6 @@ const columns = [
     h2 { margin-bottom: 6px; }
   }
   .footer-legal a,.footer-columns a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
-  .footer-legal .related-site{color:#79efd4;font-weight:700;scroll-margin-top:85px}
-  @media(max-width:740px){.footer-legal .related-site{grid-column:1/-1}}
+  .related-sites{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;grid-column:1/-1}
+  @media(max-width:940px){.rights{grid-column:1/-1;grid-row:2}.related-sites{grid-row:1;grid-column:1}}
 </style>
