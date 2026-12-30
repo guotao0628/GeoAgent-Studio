@@ -34,8 +34,8 @@
       "en": "Unified 2D and 3D Mapping Library"
     },
     "status": {
-      "zh": "二维测试版",
-      "en": "2D Beta"
+      "zh": "二维正式版",
+      "en": "Stable 2D"
     }
   },
   "buddy": {

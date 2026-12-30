@@ -17,7 +17,7 @@ export function destinations(en:boolean){
 export function products(en:boolean) {
   return [
     {...destination('db',en),description:en?'Find observations by place and time. Trace each record back to its source.':'按地点与时间检索观测记录，追溯每条记录的数据来源。'},
-    {...destination('map',en),description:en?'Test 2D maps on Windows and the web. 3D views and native mobile SDKs are planned.':'在 Windows 和浏览器中试用二维地图。三维视图与原生移动 SDK 尚在规划中。'},
+    {...destination('map',en),description:en?'EonLociMap v0.1.0 supports 2D maps on Windows x64 and the web. 3D views and native mobile SDKs are planned.':'EonLociMap v0.1.0 支持 Windows x64 和 Web 二维地图。三维视图与原生移动 SDK 尚在规划中。'},
     {...destination('buddy',en),url:new URL(en?'en/software/':'software/',siteRoot).href,
       description:en?'Plan remote sensing and GIS experiments, review each step and verify the results.':'面向遥感与 GIS 分析，设计实验、审阅分析步骤并复核结果。'},
   ];

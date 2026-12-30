@@ -1,5 +1,11 @@
 export const releases = [
   {
+    version:'0.13.1',date:'2026-12-30',status:'development',
+    title:'EonLociMap 地图卡片',titleEn:'EonLociMap card',
+    notes:['中英文地图卡片已更新为 EonLociMap v0.1.0 二维正式版。'],
+    notesEn:['The map card in both languages now shows the EonLociMap v0.1.0 stable 2D release.'],
+  },
+  {
     version:'0.13.0',date:'2026-12-30',status:'development',
     title:'版本与工具导航',titleEn:'Editions and tools',
     notes:['区分软件版本与配套工具，提供跳至正文、移动端轻量背景和地图英文入口。'],
