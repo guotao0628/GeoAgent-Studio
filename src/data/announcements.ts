@@ -38,13 +38,13 @@ export function getVolumes(en:boolean) {
       link:'education/',action:t('了解教育版实验规划','Explore education plans'),
     },
     {
-      title:t('GIS智能体开发设计与实践','GIS Agent Design, Development and Practice'),focus:t('工程开发','Development'),status:planned,credit:team,
-      summary:t('借助 AI 贯穿软件工程全过程，构建面向复杂生产场景的 GIS 智能体，解决实际业务难题，创造社会价值。','Use AI to build GIS agents that solve complex operational problems and benefit communities.'),
-      detail:t('如何将流域巡查人员的业务需求转化为可交付的 GIS 智能体？本书拟以农业生产、自然资源管理、生态保护、水利和城市治理为背景，介绍 AI 如何参与软件工程全过程。读者将学习组织多智能体协作、调用专业工具、核验分析成果，并从系统可靠性、维护成本、生产效率和公共服务成效评估经济与社会价值。','How can a watershed inspection team turn field requirements into a working GIS agent? Planned examples span agriculture, natural resources, conservation, water management and cities. Readers will learn to coordinate agents, use specialist tools, verify results and assess reliability, maintenance costs, productivity and public benefit.'),
+      title:t('时空智能体开发设计与实践','Spatiotemporal Agent Design, Development and Practice'),focus:t('工程开发','Development'),status:planned,credit:team,
+      summary:t('借助 AI 贯穿软件工程全过程，构建面向复杂生产场景的时空智能体，解决实际业务难题，创造社会价值。','Use AI to build spatiotemporal agents that solve complex operational problems and benefit communities.'),
+      detail:t('如何将流域巡查人员的业务需求转化为可交付的时空智能体？本书拟以农业生产、自然资源管理、生态保护、水利和城市治理为背景，介绍 AI 如何参与软件工程全过程。读者将学习组织多智能体协作、调用专业工具、核验分析成果，并从系统可靠性、维护成本、生产效率和公共服务成效评估经济与社会价值。','How can a watershed inspection team turn field requirements into a working spatiotemporal agent? Planned examples span agriculture, natural resources, conservation, water management and cities. Readers will learn to coordinate agents, use specialist tools, verify results and assess reliability, maintenance costs, productivity and public benefit.'),
       audience:t('GIS 软件开发人员、人工智能工程师、系统架构师、行业技术人员及相关专业师生。','GIS developers, AI engineers, software architects, domain specialists, students and educators.'),
       topics:t('AI 原生软件工程 · GIS 开发 · 复杂生产场景 · 社会价值','AI-native software engineering · GIS development · Operations · Public value'),
       guide:t('GIS 开发者、软件工程师','GIS developers and software engineers'),
-      question:t('如何把巡查需求转化为可靠的 GIS 智能体？','How do you build a reliable GIS agent for inspections?'),
+      question:t('如何把巡查需求转化为可靠的时空智能体？','How do you build a reliable spatiotemporal agent for inspections?'),
       steps:[],
       link:'agents/',action:t('了解地理智能体','Explore geographic agents'),
     },
@@ -69,7 +69,7 @@ export function getAnnouncements(en:boolean) {
   const issues:Issue[]=[{
     id:'series-01',date:'2026-12-29',category:'books',series:true,
     title:en?'Introducing the Geospatial Intelligence series':'地理智能系列图书出版规划',
-    intro:en?'Two further books are planned on GIS agent development and practical experiments in GeoAgentBuddy.':'继《地理时空大模型导论》之后，我们计划陆续推出 GIS 智能体开发与 GeoAgentBuddy 实践两部新书。',
+    intro:en?'Two further books are planned on spatiotemporal agent development and practical experiments in GeoAgentBuddy.':'继《地理时空大模型导论》之后，我们计划陆续推出《时空智能体开发设计与实践》《GeoAgent Studio智能体实践教程》。',
   }];
   return {categories,issues:issues.sort((a,b)=>b.date.localeCompare(a.date))};
 }

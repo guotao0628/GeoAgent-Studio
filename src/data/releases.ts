@@ -1,5 +1,11 @@
 export const releases = [
   {
+    version:'0.13.5',date:'2027-01-01',status:'development',
+    title:'系列图书第二册更名',titleEn:'New title for the second book',
+    notes:['第二册定名为《时空智能体开发设计与实践》。中英文介绍、封面设计稿和分享图已同步更新。'],
+    notesEn:['The second book is now titled Spatiotemporal Agent Design, Development and Practice. Both language editions of the site feature the revised description, draft cover and sharing images.'],
+  },
+  {
     version:'0.13.4',date:'2026-12-30',status:'development',
     title:'EonLociMap 版本更新',titleEn:'EonLociMap release update',
     notes:['中英文地图卡片现显示 EonLociMap v0.1.3。'],

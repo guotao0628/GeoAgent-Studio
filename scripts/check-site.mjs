@@ -85,7 +85,7 @@ for (const prefix of ['', 'en/']) {
     assert.ok(html.includes('id="series-01-'+id+'"'));
     for (const width of [480,1200]) assert.ok(files.has('images/series/'+id+'-'+width+'.webp'));
   }
-  assert.ok(read(prefix+'search/index.html').includes(prefix?'GIS Agent Design':'GIS智能体开发设计与实践'));
+  assert.ok(read(prefix+'search/index.html').includes(prefix?'Spatiotemporal Agent Design':'时空智能体开发设计与实践'));
 }
 for (const path of files) {
   if (!/\.(html|js|json|xml|svg|txt|css)$/i.test(path)) continue;
